@@ -104,6 +104,26 @@ describe("VendorUserFormPage", () => {
     expect(getVendorUser).toHaveBeenCalledWith(5);
   });
 
+  it("fetches vendor-scoped branches and vaults when a vendor is selected (Req 3.2)", async () => {
+    vi.mocked(getVendorUserOptions).mockImplementation(async (vendorId?: number) =>
+      vendorId === undefined ? { ...OPTIONS, branches: [], vaults: [] } : OPTIONS,
+    );
+    const user = renderPage();
+
+    const vendorSelect = await screen.findByLabelText(/^Vendor/);
+    await user.selectOptions(vendorSelect, "1");
+
+    await waitFor(() => expect(getVendorUserOptions).toHaveBeenCalledWith(1));
+    const branchSelect = screen.getByLabelText(/^Cabang/);
+    expect(
+      await within(branchSelect).findByRole("option", { name: "Medan (MDN)" }),
+    ).toBeInTheDocument();
+
+    await user.selectOptions(branchSelect, "10");
+    await user.click(screen.getByRole("radio", { name: "Pilih vault tertentu" }));
+    expect(await screen.findByRole("checkbox", { name: /Vault Medan 1/ })).toBeInTheDocument();
+  });
+
   it("shows a load error and retries", async () => {
     vi.mocked(getVendorUserOptions).mockRejectedValueOnce({ status: 500, message: "x" });
     const user = renderPage();

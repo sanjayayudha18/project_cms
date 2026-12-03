@@ -273,3 +273,51 @@ func equalCalls(a, b []branchCall) bool {
 	}
 	return true
 }
+
+func TestUserAdminHelpers_VendorAndLocalRules(t *testing.T) {
+	vID, bID := int64(5), int64(7)
+
+	if err := vendorFields("VENDOR-USER", "ldap", &vID, nil); err == nil {
+		t.Error("expected validation error for vendor role with ldap")
+	}
+	if err := vendorFields("VENDOR-USER", "local", nil, nil); err == nil {
+		t.Error("expected validation error for vendor role without vendor_id")
+	}
+	if err := vendorFields("VENDOR-USER", "local", &vID, &bID); err != nil {
+		t.Errorf("unexpected error for valid vendorFields: %v", err)
+	}
+
+	var calls []branchCall
+	svc := NewUserAdminService(recordingBranchRepo(true, nil, &calls), nil, nil)
+	if err := svc.checkVendorBranch(context.Background(), nil, &bID); err == nil {
+		t.Error("expected reference error when branchID set without vendorID")
+	}
+	if err := svc.checkVendorBranch(context.Background(), &vID, &bID); err != nil {
+		t.Errorf("unexpected error when branch belongs to vendor: %v", err)
+	}
+	svcNotBelong := NewUserAdminService(recordingBranchRepo(false, nil, &calls), nil, nil)
+	if err := svcNotBelong.checkVendorBranch(context.Background(), &vID, &bID); err == nil {
+		t.Error("expected reference error when branch does not belong to vendor")
+	}
+	svcErr := NewUserAdminService(recordingBranchRepo(false, errors.New("db err"), &calls), nil, nil)
+	if err := svcErr.checkVendorBranch(context.Background(), &vID, &bID); err == nil {
+		t.Error("expected wrapped error from repo")
+	}
+
+	if _, err := localCredentials("local", nil, "Passw0rd1"); err == nil {
+		t.Error("expected validation error for local without vendor_id")
+	}
+	if _, err := localCredentials("local", &vID, ""); err == nil {
+		t.Error("expected validation error for local without temporary_password")
+	}
+	if _, err := localCredentials("local", &vID, "weak"); err == nil {
+		t.Error("expected validation error for weak temporary_password")
+	}
+	if h, err := localCredentials("local", &vID, "Passw0rd1"); err != nil || h == nil || *h == "" {
+		t.Errorf("localCredentials valid = %v, %v", h, err)
+	}
+	if err := remapPasswordFieldError(errors.New("plain")); err == nil || err.Error() != "plain" {
+		t.Errorf("remapPasswordFieldError non-validation = %v", err)
+	}
+}
+

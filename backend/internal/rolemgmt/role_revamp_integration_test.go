@@ -160,3 +160,48 @@ func TestListRoles_ActiveUserCount(t *testing.T) {
 		t.Fatalf("active_user_count fresh=%d admin=%d (want 0 and %d>=1)", gotFresh, gotAdmin, wantAdmin)
 	}
 }
+
+func TestRepository_PartyScope_ListVendorRolesForParty_And_ListRoleFeatureKeys(t *testing.T) {
+	svc, adminUserID, catalogIDs, tag := harness(t)
+	ctx := context.Background()
+	repo := svc.repo.(*Repository)
+
+	roleName := "VENDOR-SCOPE-" + tag
+	created, err := svc.CreateRole(ctx, adminUserID, "ADMIN",
+		CreateRoleRequest{Role: roleName, Portal: PortalVendor, PartyScope: []string{"vault"}}, "")
+	if err != nil {
+		t.Fatalf("CreateRole: %v", err)
+	}
+
+	scope, err := repo.PartyScope(ctx, roleName)
+	if err != nil || len(scope) != 1 || scope[0] != "vault" {
+		t.Fatalf("PartyScope(%q) = %v, %v, want [vault]", roleName, scope, err)
+	}
+	unknownScope, err := repo.PartyScope(ctx, "NO-SUCH-ROLE-"+tag)
+	if err != nil || unknownScope != nil {
+		t.Fatalf("PartyScope(unknown) = %v, %v, want nil, nil", unknownScope, err)
+	}
+
+	vaultRoles, err := repo.ListVendorRolesForParty(ctx, "vault")
+	if err != nil || !containsFold(vaultRoles, roleName) {
+		t.Fatalf("ListVendorRolesForParty(vault) = %v, %v, want containing %q", vaultRoles, err, roleName)
+	}
+
+	vKey := vendorKeyID(t, ctx, svc)
+	if _, err := svc.UpdateRolePermissions(ctx, adminUserID, "ADMIN", created.ID, []int64{vKey}, ""); err != nil {
+		t.Fatalf("UpdateRolePermissions: %v", err)
+	}
+	keys, err := repo.ListRoleFeatureKeys(ctx, roleName)
+	if err != nil || len(keys) != 1 || keys[0] != "vendor-orders" {
+		t.Fatalf("ListRoleFeatureKeys(%q) = %v, %v, want [vendor-orders]", roleName, keys, err)
+	}
+
+	mainRole, err := svc.CreateRole(ctx, adminUserID, "ADMIN", CreateRoleRequest{Role: "TROLE-KEYS-" + tag, Portal: PortalMain}, "")
+	if err != nil {
+		t.Fatalf("CreateRole main: %v", err)
+	}
+	if _, err := svc.UpdateRolePermissions(ctx, adminUserID, "ADMIN", mainRole.ID, []int64{catalogIDs[0], catalogIDs[0]}, ""); err != nil {
+		t.Fatalf("UpdateRolePermissions main: %v", err)
+	}
+}
+

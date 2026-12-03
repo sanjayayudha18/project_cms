@@ -3,10 +3,10 @@ import type { ApiError } from "@/lib/api/client";
 import { useToast } from "@/lib/hooks/useToast";
 import { applyServerFieldError } from "@/lib/utils/applyServerFieldError";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { type ReactNode, useRef, useState } from "react";
 import { type FieldErrors, useForm } from "react-hook-form";
-import { createVendorUser, updateVendorUser } from "../api";
+import { createVendorUser, getVendorUserOptions, updateVendorUser } from "../api";
 import { type VendorUserFormValues, buildVendorUserFormSchema } from "../lib/vendorUserFormSchema";
 import type { VendorUser, VendorUserCreated, VendorUserOptions, VendorUserRequest } from "../types";
 import { VaultPicker } from "./VaultPicker";
@@ -111,8 +111,17 @@ export function VendorUserForm({
   const branchId = form.watch("vendor_branch_id");
   const vaultMode = form.watch("vault_mode");
   const vaultIds = form.watch("vault_ids");
-  const branches = options.branches.filter((b) => b.vendor_id === vendorId);
-  const vaults = options.vaults.filter((v) => v.vendor_branch_id === branchId);
+  const hasPreloadedVendorOptions =
+    vendorId !== null && options.branches.some((b) => b.vendor_id === vendorId);
+  const vendorOptionsQuery = useQuery({
+    queryKey: ["admin-vendor-users", "options", vendorId],
+    queryFn: () => getVendorUserOptions(vendorId as number),
+    enabled: vendorId !== null && !hasPreloadedVendorOptions,
+  });
+  const sourceBranches = vendorOptionsQuery.data?.branches ?? options.branches;
+  const sourceVaults = vendorOptionsQuery.data?.vaults ?? options.vaults;
+  const branches = sourceBranches.filter((b) => b.vendor_id === vendorId);
+  const vaults = sourceVaults.filter((v) => v.vendor_branch_id === branchId);
   const vendorName = options.vendors.find((v) => v.id === vendorId)?.name ?? user?.vendor?.name;
 
   function focusSummary(): void {

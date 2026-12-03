@@ -3,14 +3,19 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createVendorUser, updateVendorUser } from "../api";
+import { createVendorUser, getVendorUserOptions, updateVendorUser } from "../api";
 import { VendorUserForm } from "../components/VendorUserForm";
 import type { VendorUser, VendorUserOptions } from "../types";
 import { OPTIONS, vendorUser } from "./fixtures";
 
-vi.mock("../api", () => ({ createVendorUser: vi.fn(), updateVendorUser: vi.fn() }));
+vi.mock("../api", () => ({
+  createVendorUser: vi.fn(),
+  getVendorUserOptions: vi.fn(),
+  updateVendorUser: vi.fn(),
+}));
 
 const create = vi.mocked(createVendorUser);
+const getOptions = vi.mocked(getVendorUserOptions);
 const update = vi.mocked(updateVendorUser);
 
 function renderForm(user: VendorUser | null = null, options: VendorUserOptions = OPTIONS) {
@@ -38,6 +43,8 @@ async function fillRequired(user: ReturnType<typeof userEvent.setup>) {
 
 beforeEach(() => {
   create.mockReset();
+  getOptions.mockReset();
+  getOptions.mockResolvedValue(OPTIONS);
   update.mockReset();
   useToastStore.setState({ toasts: [] });
 });

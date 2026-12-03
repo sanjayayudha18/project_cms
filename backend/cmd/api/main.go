@@ -100,6 +100,10 @@ func main() {
 	slog.Info("connected to Redis")
 
 	smtpMailer, notifyInterval := loadNotificationConfig()
+	if _, err := loadFinalOrderConfig(); err != nil {
+		slog.Error("failed to load final order config", "error", err)
+		os.Exit(1)
+	}
 	r, err := buildRouter(routerDeps{
 		Cfg:        cfg,
 		DB:         dbPool,

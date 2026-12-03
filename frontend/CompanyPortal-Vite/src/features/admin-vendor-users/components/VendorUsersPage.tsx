@@ -118,8 +118,9 @@ export function VendorUsersPage() {
       }),
   });
   const optionsQuery = useQuery({
-    queryKey: ["admin-vendor-users", "options"],
-    queryFn: () => getVendorUserOptions(),
+    queryKey: ["admin-vendor-users", "options", params.vendor_id],
+    queryFn: () => getVendorUserOptions(params.vendor_id),
+    placeholderData: (prev) => prev,
     staleTime: 5 * 60_000,
   });
 

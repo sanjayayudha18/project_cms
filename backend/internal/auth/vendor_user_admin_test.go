@@ -569,4 +569,18 @@ func TestVendorUserAdmin_VaultTriggerErrorMapsToVaultIDs(t *testing.T) {
 	if pool.txs[0].committed || len(aud.entries) != 0 {
 		t.Error("failed vault write must roll back with no audit row")
 	}
+
+	if svc := NewVendorUserAdminService(&vuReader{}, pool, aud); svc == nil || svc.queries == nil {
+		t.Error("NewVendorUserAdminService must initialize fields")
+	}
+	if err := mapVendorUserWriteError(&pgconn.PgError{Code: pgUniqueViolation, ConstraintName: "users_username_key"}, "op"); err == nil {
+		t.Error("expected ConflictError for unique violation")
+	}
+	if err := mapVendorUserWriteError(&pgconn.PgError{Code: pgForeignKeyViolation, ConstraintName: usersBranchOwnerFK}, "op"); err == nil {
+		t.Error("expected ReferenceError for branch owner FK")
+	}
+	if err := mapVendorUserWriteError(errors.New("other"), "op"); err == nil {
+		t.Error("expected wrapped error")
+	}
 }
+

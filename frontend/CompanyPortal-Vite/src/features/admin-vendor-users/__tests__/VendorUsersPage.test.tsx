@@ -130,7 +130,7 @@ describe("VendorUsersPage — four states (Req 2.1)", () => {
 });
 
 describe("VendorUsersPage — filters and paging (Req 2.2)", () => {
-  it("passes the query-string filters to the API", async () => {
+  it("passes the query-string filters to the API and fetches vendor-scoped branch options", async () => {
     search = { status: "all", vendor_id: 1, q: "bud", page: 2 };
     renderPage();
 
@@ -138,6 +138,7 @@ describe("VendorUsersPage — filters and paging (Req 2.2)", () => {
     expect(list).toHaveBeenCalledWith(
       expect.objectContaining({ status: "all", vendor_id: 1, q: "bud", page: 2 }),
     );
+    expect(getVendorUserOptions).toHaveBeenCalledWith(1);
   });
 
   it("writes a debounced search to the URL", async () => {

@@ -217,88 +217,98 @@ export function VendorUserForm({
         </div>
       )}
 
-      <Field name="username" label="Nama Pengguna" required error={errors.username?.message}>
-        <input
-          {...form.register("username")}
-          {...describe("username")}
-          readOnly={mode === "edit"}
-          autoComplete="off"
-          className={mode === "edit" ? readOnlyClass : inputClass}
-        />
-      </Field>
-
-      <Field name="full_name" label="Nama lengkap" required error={errors.full_name?.message}>
-        <input {...form.register("full_name")} {...describe("full_name")} className={inputClass} />
-      </Field>
-
-      <Field name="email" label="Email" required error={errors.email?.message}>
-        <input
-          type="email"
-          autoComplete="off"
-          {...form.register("email")}
-          {...describe("email")}
-          className={inputClass}
-        />
-      </Field>
-
-      <Field name="vendor_id" label="Vendor" required error={errors.vendor_id?.message}>
-        {mode === "edit" ? (
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Field name="username" label="Nama Pengguna" required error={errors.username?.message}>
           <input
-            value={vendorName ?? ""}
-            readOnly
-            id={fieldId("vendor_id")}
-            className={readOnlyClass}
+            {...form.register("username")}
+            {...describe("username")}
+            readOnly={mode === "edit"}
+            autoComplete="off"
+            className={`${mode === "edit" ? readOnlyClass : inputClass} font-mono`}
           />
-        ) : (
+        </Field>
+
+        <Field name="full_name" label="Nama lengkap" required error={errors.full_name?.message}>
+          <input
+            {...form.register("full_name")}
+            {...describe("full_name")}
+            className={inputClass}
+          />
+        </Field>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Field name="email" label="Email" required error={errors.email?.message}>
+          <input
+            type="email"
+            autoComplete="off"
+            {...form.register("email")}
+            {...describe("email")}
+            className={inputClass}
+          />
+        </Field>
+
+        <Field name="vendor_id" label="Vendor" required error={errors.vendor_id?.message}>
+          {mode === "edit" ? (
+            <input
+              value={vendorName ?? ""}
+              readOnly
+              id={fieldId("vendor_id")}
+              className={readOnlyClass}
+            />
+          ) : (
+            <select
+              value={vendorId ?? ""}
+              onChange={(e) => handleVendorChange(e.target.value)}
+              onBlur={() => form.trigger("vendor_id")}
+              {...describe("vendor_id")}
+              className={inputClass}
+            >
+              <option value="">Pilih vendor</option>
+              {options.vendors.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.name}
+                </option>
+              ))}
+            </select>
+          )}
+        </Field>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Field
+          name="vendor_branch_id"
+          label="Cabang"
+          error={errors.vendor_branch_id?.message}
+          hint="Kosongkan agar user mengurus seluruh cabang vendor."
+        >
           <select
-            value={vendorId ?? ""}
-            onChange={(e) => handleVendorChange(e.target.value)}
-            onBlur={() => form.trigger("vendor_id")}
-            {...describe("vendor_id")}
+            value={branchId ?? ""}
+            onChange={(e) => handleBranchChange(e.target.value)}
+            disabled={vendorId === null}
+            {...describe("vendor_branch_id")}
             className={inputClass}
           >
-            <option value="">Pilih vendor</option>
-            {options.vendors.map((v) => (
-              <option key={v.id} value={v.id}>
-                {v.name}
+            <option value="">Tanpa cabang (semua cabang)</option>
+            {branches.map((b) => (
+              <option key={b.id} value={b.id}>
+                {b.branch_name} ({b.branch_code})
               </option>
             ))}
           </select>
-        )}
-      </Field>
+        </Field>
 
-      <Field
-        name="vendor_branch_id"
-        label="Cabang"
-        error={errors.vendor_branch_id?.message}
-        hint="Kosongkan agar user mengurus seluruh cabang vendor."
-      >
-        <select
-          value={branchId ?? ""}
-          onChange={(e) => handleBranchChange(e.target.value)}
-          disabled={vendorId === null}
-          {...describe("vendor_branch_id")}
-          className={inputClass}
-        >
-          <option value="">Tanpa cabang (semua cabang)</option>
-          {branches.map((b) => (
-            <option key={b.id} value={b.id}>
-              {b.branch_name} ({b.branch_code})
-            </option>
-          ))}
-        </select>
-      </Field>
-
-      <Field name="role" label="Role" required error={errors.role?.message}>
-        <select {...form.register("role")} {...describe("role")} className={inputClass}>
-          <option value="">Pilih role</option>
-          {options.roles.map((r) => (
-            <option key={r.id} value={r.role}>
-              {r.role}
-            </option>
-          ))}
-        </select>
-      </Field>
+        <Field name="role" label="Role" required error={errors.role?.message}>
+          <select {...form.register("role")} {...describe("role")} className={inputClass}>
+            <option value="">Pilih role</option>
+            {options.roles.map((r) => (
+              <option key={r.id} value={r.role}>
+                {r.role}
+              </option>
+            ))}
+          </select>
+        </Field>
+      </div>
 
       <VaultPicker
         fieldId={fieldId("vault_ids")}
@@ -318,13 +328,22 @@ export function VendorUserForm({
         }}
       />
 
-      <div className="flex justify-end gap-3 pt-2">
-        <Button type="button" variant="secondary" disabled={isPending} onClick={onCancel}>
-          Batal
-        </Button>
-        <Button type="submit" disabled={isPending}>
-          {isPending ? "Menyimpan…" : mode === "create" ? "Daftarkan" : "Simpan"}
-        </Button>
+      <div className="-mx-6 -mb-6 mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--n-200)] bg-[var(--n-50)] px-6 py-4">
+        <span className="text-xs text-[var(--n-500)]">
+          Tekan{" "}
+          <kbd className="rounded border border-[var(--n-300)] bg-[var(--n-0)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--n-700)]">
+            Esc
+          </kbd>{" "}
+          atau Batal untuk kembali
+        </span>
+        <div className="flex items-center gap-3">
+          <Button type="button" variant="secondary" disabled={isPending} onClick={onCancel}>
+            Batal
+          </Button>
+          <Button type="submit" disabled={isPending}>
+            {isPending ? "Menyimpan…" : mode === "create" ? "Daftarkan" : "Simpan"}
+          </Button>
+        </div>
       </div>
     </form>
   );
@@ -352,12 +371,9 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <label
-        htmlFor={fieldId(name)}
-        className="text-xs font-medium uppercase tracking-wider text-[var(--n-600)]"
-      >
+      <label htmlFor={fieldId(name)} className="text-sm font-medium text-[var(--n-800)]">
         {label}
-        {required && <span className="ml-1 normal-case tracking-normal">(wajib)</span>}
+        {required && <span className="ml-1 font-normal text-xs text-[var(--n-500)]">(wajib)</span>}
       </label>
       {children}
       {hint && !error && <span className="text-xs text-[var(--n-500)]">{hint}</span>}

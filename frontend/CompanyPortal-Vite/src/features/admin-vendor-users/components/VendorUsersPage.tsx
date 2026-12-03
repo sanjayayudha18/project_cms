@@ -1,4 +1,3 @@
-import { BackLink } from "@/components/ui/BackLink";
 import { Button } from "@/components/ui/Button";
 import { ConfirmActionDialog } from "@/components/ui/ConfirmActionDialog";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -168,11 +167,11 @@ export function VendorUsersPage() {
 
   return (
     <div className="flex flex-col gap-6 p-6">
-      <div className="self-start">
-        <BackLink to="/settings" label="Kembali ke Pengaturan" />
-      </div>
       <PageHeader
-        eyebrow="Pengaturan"
+        breadcrumbs={[
+          { label: "Pengaturan", to: "/settings", ariaLabel: "Kembali ke Pengaturan" },
+          { label: "User Vendor" },
+        ]}
         title="User Vendor"
         actions={<Button onClick={goCreate}>Daftarkan User Vendor</Button>}
       />

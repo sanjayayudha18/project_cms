@@ -138,7 +138,7 @@ describe("RoleManagementPage", () => {
   it("lists only the active portal's roles and auto-selects the first", () => {
     render(<RoleManagementPage />);
 
-    const list = screen.getByRole("list");
+    const list = within(screen.getByRole("region", { name: "Daftar peran" })).getByRole("list");
     expect(within(list).getByText("ADMIN")).toBeInTheDocument();
     expect(within(list).getByText("Administrator sistem")).toBeInTheDocument();
     expect(within(list).getByText("Belum ada deskripsi")).toBeInTheDocument();
@@ -152,7 +152,8 @@ describe("RoleManagementPage", () => {
     render(<RoleManagementPage />);
 
     expect(screen.getByTestId("editor")).toHaveTextContent("editor AUDITOR");
-    await user.click(within(screen.getByRole("list")).getByRole("button", { name: /ADMIN/ }));
+    const list = within(screen.getByRole("region", { name: "Daftar peran" })).getByRole("list");
+    await user.click(within(list).getByRole("button", { name: /ADMIN/ }));
     expect(q.setParams).toHaveBeenLastCalledWith({ role: 1 });
   });
 
@@ -160,7 +161,7 @@ describe("RoleManagementPage", () => {
     q.params = { portal: "main", role: null, q: "SISTEM" };
     render(<RoleManagementPage />);
 
-    const list = screen.getByRole("list");
+    const list = within(screen.getByRole("region", { name: "Daftar peran" })).getByRole("list");
     expect(within(list).getByText("ADMIN")).toBeInTheDocument();
     expect(within(list).queryByText("AUDITOR")).not.toBeInTheDocument();
   });
@@ -179,7 +180,8 @@ describe("RoleManagementPage", () => {
     q.params = { portal: "vendor", role: null, q: "" };
     render(<RoleManagementPage />);
 
-    expect(within(screen.getByRole("list")).getByText("Replenish")).toBeInTheDocument();
+    const list = within(screen.getByRole("region", { name: "Daftar peran" })).getByRole("list");
+    expect(within(list).getByText("Replenish")).toBeInTheDocument();
   });
 
   it("loads only the active portal's catalog for the editor", () => {

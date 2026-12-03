@@ -1,7 +1,5 @@
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Link } from "@tanstack/react-router";
 import { CheckCircle, XCircle } from "lucide-react";
 import { useState } from "react";
 import { useVendorBranch } from "../hooks";
@@ -37,17 +35,21 @@ export function VendorBranchDetailPage({
   return (
     <div className="flex flex-col gap-6 p-6">
       <PageHeader
-        eyebrow="Manajemen Vendor"
+        breadcrumbs={[
+          { label: "Pengaturan", to: "/settings" },
+          { label: "Daftar Vendor", to: "/settings/admin/vendors", search: {} },
+          {
+            label: "Detail Vendor",
+            to: "/settings/admin/vendors/$vendorId",
+            params: { vendorId: String(vendorId) },
+            search: {},
+            ariaLabel: "Kembali ke daftar cabang",
+          },
+          { label: branch ? branch.branch_code : `Cabang #${branchId}` },
+        ]}
         title={branch ? `${branch.branch_code} · ${branch.branch_name}` : "Detail Cabang"}
         description="Vault, PIC, dan paket milik cabang ini."
       />
-      <Link
-        to="/settings/admin/vendors/$vendorId"
-        params={{ vendorId: String(vendorId) }}
-        search={{}}
-      >
-        <Button variant="ghost">← Kembali ke daftar cabang</Button>
-      </Link>
 
       {branchQuery.isError && (
         <p role="alert" className="text-sm text-[var(--danger-fg)]">

@@ -6,7 +6,6 @@
  * min_amount < max_amount strict-inequality guard as the backend).
  */
 
-import { BackLink } from "@/components/ui/BackLink";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertTriangle, Pencil, X } from "lucide-react";
@@ -30,9 +29,11 @@ export function RbacPoliciesPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <BackLink to="/settings" label="Kembali ke Pengaturan" />
       <PageHeader
-        eyebrow="Pengaturan"
+        breadcrumbs={[
+          { label: "Pengaturan", to: "/settings", ariaLabel: "Kembali ke Pengaturan" },
+          { label: "Kebijakan Persetujuan" },
+        ]}
         title="Kebijakan Persetujuan"
         description="Lihat dan atur batas nominal serta level persetujuan yang berlaku per jenis dokumen."
       />

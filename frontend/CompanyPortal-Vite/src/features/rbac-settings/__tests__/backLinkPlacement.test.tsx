@@ -11,7 +11,19 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // Link jadi <a href> biasa; hook router lain dibuat stub supaya tanpa RouterProvider.
 vi.mock("@tanstack/react-router", () => ({
-  Link: ({ to, children }: { to: string; children: ReactNode }) => <a href={to}>{children}</a>,
+  Link: ({
+    to,
+    children,
+    ...rest
+  }: {
+    to: string;
+    children: ReactNode;
+    [key: string]: unknown;
+  }) => (
+    <a href={to} {...rest}>
+      {children}
+    </a>
+  ),
   useNavigate: () => vi.fn(),
   useSearch: () => ({}),
   useParams: () => ({}),
@@ -68,6 +80,8 @@ describe("Property 3: BackLink di halaman Pengaturan", () => {
 
   it.each(PAGES)("%s punya tepat satu tautan ke /settings", (_name, Page) => {
     renderPage(Page);
+    const breadcrumb = screen.getByRole("navigation", { name: "Breadcrumb" });
+    expect(breadcrumb).toBeInTheDocument();
     const links = screen.getAllByRole("link", { name: "Kembali ke Pengaturan" });
     expect(links).toHaveLength(1);
     expect(links[0]).toHaveAttribute("href", "/settings");
@@ -75,6 +89,7 @@ describe("Property 3: BackLink di halaman Pengaturan", () => {
 
   it("SettingsHubPage tidak punya tautan kembali", () => {
     renderPage(SettingsHubPage);
+    expect(screen.queryByRole("navigation", { name: "Breadcrumb" })).toBeNull();
     expect(screen.queryByRole("link", { name: "Kembali ke Pengaturan" })).toBeNull();
   });
 });

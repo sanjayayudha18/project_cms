@@ -1,4 +1,3 @@
-import { BackLink } from "@/components/ui/BackLink";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -145,9 +144,11 @@ export function RoleManagementPage() {
 
   return (
     <div className="flex flex-col gap-6 p-6">
-      <BackLink to="/settings" label="Kembali ke Pengaturan" />
       <PageHeader
-        eyebrow="Pengaturan"
+        breadcrumbs={[
+          { label: "Pengaturan", to: "/settings", ariaLabel: "Kembali ke Pengaturan" },
+          { label: "Manajemen Peran" },
+        ]}
         title="Manajemen Peran"
         description="Kelola peran dan atur menu/fitur yang dapat diakses tiap peran."
         actions={<Button onClick={() => setCreateOpen(true)}>Buat Peran</Button>}

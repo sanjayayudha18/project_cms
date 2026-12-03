@@ -11,12 +11,19 @@ Aturan brand CMS2 selalu menang di atas saran generik dari skill desain mana pun
 ## Step 0 — Wajib Setiap Kali Memulai
 
 1. **Metode sudah dipilih?** Jika belum, sajikan 5 metode pengembangan sesuai `GEMINI.md` §4 Langkah 0 beserta evaluasi *Fit Check* di bawah, lalu tunggu keputusan user.
-2. **Fit Check UI Revamp** (semua poin harus lolos; jika ada yang gagal, rekomendasikan Spec-Driven Dev atau ScDD):
+2. **Wajib Tanya Pilihan Skill Desain Frontend**: Saat user memilih **UI Revamp Dev** (atau sebelum masuk ke pembuatan desain), **tanyakan secara eksplisit kepada user skill desain frontend mana yang ingin digunakan** (bisa pilih satu atau kombinasi):
+   - **`ui-ux-pro-max`** — UI/UX design intelligence (heuristik UX, tipografi, layout, React/Tailwind best practices).
+   - **`ui-craft` (+ `redesign` / `shape` / `polish` / `harden` / `ui-craft-dense-dashboard` / `ui-craft-minimal`)** — Anti-slop UI craft, wireframe-first, dense dashboard / minimal enterprise polish, dan non-happy-state hardening.
+   - **`redesign-screen` (Mobbin)** — Redesain layar berbasis referensi pola aplikasi nyata dari Mobbin.
+   - **`hallmark`** — Pendekatan desain editorial/crafted agar antarmuka tidak terlihat generik buatan AI.
+   - **`ui-styling` + `design-system` + `react-ui-ux-craft`** — Fokus pada komponen Radix/shadcn, Tailwind CSS, arsitektur token 3-lapis, dan checklist 4 status wajib UI CMS2.
+   *(Catatan: Skill mana pun yang dipilih user, aturan brand CMS2 — "Merah Sirih" vs "Merah Menyala", Hard Rule Brand Red Hue 29 vs Danger Red Hue 12, self-hosted fonts, dan 4 Mandatory UI States — tetap berlaku sebagai constraint wajib).*
+3. **Fit Check UI Revamp** (semua poin harus lolos; jika ada yang gagal, rekomendasikan Spec-Driven Dev atau ScDD):
    - Merombak layar yang **sudah ada** pada satu portal (`CompanyPortal-Vite` atau `VendorPortal-Vite`); tidak ada aturan bisnis baru.
    - **Tanpa perubahan skema/migrasi DB**, tanpa endpoint baru atau perubahan kontrak (`backend/api/openapi.yaml` tidak berubah).
    - **Tidak menyentuh area kritis Sec 4 #7** (auth, kalkulasi uang, rekonsiliasi, delete) — perubahan *tampilan/format* uang diperbolehkan.
    - Jika di tengah revamp ditemukan kebutuhan perubahan backend/API → tandai tahap `blocked` dan tanyakan ke user.
-3. **Eksplorasi Kode Terlebih Dahulu**: Jalankan `graphify query "<screen>"` lalu baca komponen, hook, dan test layar tersebut dari ujung ke ujung — jangan pernah melakukan audit hanya dari asumsi.
+4. **Eksplorasi Kode Terlebih Dahulu**: Jalankan `graphify query "<screen>"` lalu baca komponen, hook, dan test layar tersebut dari ujung ke ujung — jangan pernah melakukan audit hanya dari asumsi.
 
 ## 6 Tahap Sekuensial & Human Gates (`.agents/ui-revamps/<screen>/`)
 

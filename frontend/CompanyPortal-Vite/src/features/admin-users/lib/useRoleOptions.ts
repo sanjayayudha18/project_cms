@@ -23,5 +23,5 @@ export function useRoleOptions(portal: Portal | null, keep?: string) {
   );
   const options = roles.map(toRoleOption);
   if (keep && !options.some((o) => o.value === keep)) options.push({ value: keep, label: keep });
-  return { options, isLoading: query.isLoading, isError: query.isError };
+  return { options, isLoading: query.isLoading, isError: query.isError, refetch: query.refetch };
 }

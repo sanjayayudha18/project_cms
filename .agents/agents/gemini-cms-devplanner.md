@@ -131,10 +131,17 @@ Artefak disimpan di `.agents/ui-revamps/<nama-layar>/`:
 - `ui-spec.md` (Tahap 3: UI/UX Specification & Technical Layout Design)
 - `tasks.md` (Tahap 4: Component Build Plan & Automated Verification)
 
-#### Pemetaan Skill Khusus Desain Artefak UI Revamp
-Untuk menghasilkan artefak desain yang presisi dan sesuai standar perbankan CMS2, gunakan skill berikut pada tiap tahap:
+#### Pemetaan & Pemilihan Skill Desain Frontend (Wajib Tanya User)
+Saat metode **UI Revamp Dev** dipilih, agen **wajib bertanya terlebih dahulu kepada user** skill desain frontend apa yang ingin digunakan sebagai pengarah gaya & UX (bisa tunggal atau kombinasi), sambil tetap menjaga aturan brand CMS2 (`Merah Sirih` / `Merah Menyala`, Hard Rule Hue 29 vs Hue 12, 4 status wajib UI):
+- **`ui-ux-pro-max`**: UI/UX design intelligence, heuristik form/tabel, dan pola React/Tailwind.
+- **`ui-craft` (`redesign`, `shape`, `polish`, `harden`, `ui-craft-dense-dashboard`, `ui-craft-minimal`)**: Anti-slop UI craft, wireframe-first, dense dashboard / minimal enterprise polish.
+- **`redesign-screen` (Mobbin)**: Redesain berbasis referensi aplikasi produksi nyata dari Mobbin.
+- **`hallmark`**: Desain antarmuka khas (*crafted, not generated*).
+- **`ui-styling` + `design-system` + `react-ui-ux-craft`**: Fokus pada Radix UI/shadcn, arsitektur token 3-lapis, dan checklist 4 status wajib UI CMS2.
 
-| Tahap Artefak | File Target | Skill yang Wajib Digunakan | Peran Skill dalam Pembuatan Artefak |
+Tabel pemetaan skill default per tahap (disesuaikan dengan pilihan skill dari user):
+
+| Tahap Artefak | File Target | Skill Pendukung (Default + Pilihan User) | Peran Skill dalam Pembuatan Artefak |
 | :--- | :--- | :--- | :--- |
 | **Tahap 1: Audit** | `audit.md` | `ui-ux-pro-max`<br>`react-ui-ux-craft`<br>`brand` | Audit heuristik UX, kontras warna OKLCH, verifikasi 4 status wajib UI (Loading, Empty, Error, 202 Maker-Checker), dan audit brand "Merah Sirih" vs "Merah Menyala". |
 | **Tahap 2: Desain Artefak** | `design-artifact.md`<br>*(Brain Artifact)* | `generative_ui`<br>`design`<br>`ui-styling` | Pembuatan artefak visual interaktif (Antigravity Brain Artifact) dengan wireframe, mockup ASCII/HTML, 60/30/10 visual balance preview, serta tombol human feedback gate (`Proceed`). |

@@ -31,9 +31,19 @@ Setiap inisiatif UI Revamp dibuat di dalam subfolder kebab-case `.agents/ui-reva
 └── tasks.md            # Tahap 4: Build Plan (Wave 1: Atoms/Molecules, Wave 2: Organisms/Grid, Wave 3: Integration, Wave 4: Tests)
 ```
 
+## Pemilihan Skill Desain Frontend (Wajib Tanya User)
+
+Setiap kali memulai **UI Revamp Dev**, agen **wajib menanyakan kepada user** skill desain frontend mana yang ingin dipakai sebagai acuan desain/UX (dapat memilih satu atau kombinasi), dengan tetap mematuhi aturan brand CMS2 (*Merah Sirih* vs *Merah Menyala*, Hard Rule Brand Red Hue 29 vs Danger Red Hue 12, self-hosted fonts, dan 4 status wajib UI):
+
+1. **`ui-ux-pro-max`** — UI/UX design intelligence (heuristik UX, tipografi, layout, React/Tailwind best practices).
+2. **`ui-craft`** (`redesign`, `shape`, `polish`, `harden`, `ui-craft-dense-dashboard`, `ui-craft-minimal`) — Anti-slop UI craft, wireframe-first, dense dashboard / minimal enterprise polish.
+3. **`redesign-screen` (Mobbin)** — Redesain layar berbasis pola aplikasi produksi nyata dari Mobbin.
+4. **`hallmark`** — Pendekatan desain *crafted, not generated*.
+5. **`ui-styling` + `design-system` + `react-ui-ux-craft`** — Komponen Radix/shadcn, Tailwind CSS, arsitektur token 3-lapis, dan standar 4 status wajib UI CMS2.
+
 ## Pemetaan Skill untuk Desain Artefak
 
-Untuk menyusun artefak desain yang berkualitas tinggi dan sesuai standar CMS2, gunakan kombinasi skill berikut:
+Untuk menyusun artefak desain yang berkualitas tinggi dan sesuai standar CMS2, kombinasikan skill pilihan user dengan pemetaan tahap berikut:
 
 | Tahap Artefak | File Target | Skill yang Wajib Digunakan | Fungsi Skill dalam Pembuatan Artefak |
 | :--- | :--- | :--- | :--- |

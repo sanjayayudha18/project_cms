@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createVendorUser, getVendorUser, getVendorUserOptions } from "../api";
@@ -18,6 +18,19 @@ vi.mock("../api", () => ({
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@tanstack/react-router")>()),
   useNavigate: () => navigate,
+  Link: ({
+    to,
+    children,
+    ...rest
+  }: {
+    to: string;
+    children: React.ReactNode;
+    [key: string]: unknown;
+  }) => (
+    <a href={to} {...rest}>
+      {children}
+    </a>
+  ),
 }));
 
 const LIST = { to: "/settings/admin/vendor-users" };
@@ -38,6 +51,27 @@ beforeEach(() => {
 });
 
 describe("VendorUserFormPage", () => {
+  it("renders breadcrumb navigation and navigates back on Escape", async () => {
+    const user = renderPage();
+
+    const breadcrumb = screen.getByRole("navigation", { name: "Breadcrumb" });
+    expect(within(breadcrumb).getByRole("link", { name: "Pengaturan" })).toHaveAttribute(
+      "href",
+      "/settings",
+    );
+    expect(within(breadcrumb).getByRole("link", { name: "User Vendor" })).toHaveAttribute(
+      "href",
+      "/settings/admin/vendor-users",
+    );
+    expect(within(breadcrumb).getByText("Tambah User Vendor")).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+
+    await user.keyboard("{Escape}");
+    expect(navigate).toHaveBeenCalledWith(LIST);
+  });
+
   it("shows the temporary password after create and leaves only once it is closed (Req 3.4)", async () => {
     vi.mocked(createVendorUser).mockResolvedValue({
       user: vendorUser(),

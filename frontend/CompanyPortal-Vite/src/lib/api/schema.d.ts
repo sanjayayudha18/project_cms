@@ -1463,6 +1463,13 @@ export interface components {
             visit_remaining: number | null;
             /** Format: int32 */
             visit_quota_total: number | null;
+            /**
+             * Format: int64
+             * @description IDR; adjusted order amount, null = no final order line
+             */
+            final_amount: number | null;
+            /** @enum {string} */
+            final_status: "none" | "calculated" | "finalized";
         };
         ForecastResponse: {
             data: components["schemas"]["ForecastRow"][];

@@ -275,6 +275,13 @@ func buildRouter(d routerDeps) (chi.Router, error) {
 		custommw.RequireRoles("APPACCESS", "ADMIN"),
 	).Mount("/api/v1/admin/users", adminUserHandler.Routes())
 
+	// vendor-user-registration: vendor users + vault assignment (reads replica, writes primary).
+	vendorUserAdminService := auth.NewVendorUserAdminService(db.New(dbReadPool), dbPool, auditWriter)
+	r.With(
+		custommw.RequireAuth(tokenService),
+		custommw.RequireRoles("APPACCESS", "ADMIN"),
+	).Mount("/api/v1/admin/vendor-users", handler.NewVendorUserAdminHandler(vendorUserAdminService).Routes())
+
 	// (vendor and ATM admin CRUD are wired further down, next to the master-data
 	// change service they stage through -- plan.md T4.1/T4.2.)
 

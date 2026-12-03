@@ -1,6 +1,6 @@
 # Development Progress — CMS2 Cash Management System
 
-**Last Updated:** 2026-11-19
+**Last Updated:** 2026-11-27
 
 Branch: `dev1` ahead of `main` (`main` at `87b2d78`; `dev1` latest `8b9bf11` — Phase 0 + replenish ticket). Merge `dev1` → `main` pending.
 
@@ -10,6 +10,9 @@ Branch: `dev1` ahead of `main` (`main` at `87b2d78`; `dev1` latest `8b9bf11` —
 
 | Feature | SDLC folder | Stage | Status | Outstanding |
 |---------|-------------|-------|--------|-------------|
+| DSR universal template (satu file satu vault, format lama ditolak) | `.kiro/specs/dsr-universal-template/` (Kiro) | 4 Test — tasks 1–9 `[x]`; checkpoint task 8 hijau 2026-11-26 (Python 59/59, Go integration 3725 PASS); dokumentasi task 9 selesai 2026-11-26 | ✅ kode + tes selesai (uncommitted); template `Template_DSR_Universal.xlsx`, validator `read_validated`, endpoint `GET /api/v1/dsr/template`, seed pemetaan `048` ditulis | migrasi `048_dsr_location_seed.sql` applied to dev 2026-11-26 18:43 WIB (400 baris pemetaan ter-seed; dicek 2026-11-27: 48 applied, 0 pending); cek browser manual (task 10, user); commit oleh user |
+| Order replenish final — penyesuaian DSR (2.4a, FSD §3 langkah 8, 23–28) | `.kiro/specs/final-replenish-order/` (Kiro) | 3 Build **ditahan** — spec dibuka lagi 2026-11-30 (draft): P2, P3, P5, P21–P23 menunggu jawaban (ditunda 2026-11-30, user memeriksa dokumen) | 🚧 wave 0–2 dibangun menurut spec lama (belum commit; integration test di DB dev belum jalan); `050` applied to dev 2026-11-27 (49 applied) | PO jawab P2, P3, P5, P21–P23; lalu perbarui requirements + design + tasks + kode |
+| User vendor per vault + menu pendaftaran user vendor | `.kiro/specs/vendor-user-registration/` (Kiro) | 3 Build — requirements, design, tasks accepted 2026-11-25 (PO); belum ada task dijalankan | — | migrasi `049_vendor_user_vaults.sql` sudah applied to dev 2026-11-25 20:59 WIB (sebelum `048`; status tugas di `tasks.md` perlu dicek); task 7 menunggu task 3.2 + 4.1 dsr-universal-template |
 | Role management revamp (deskripsi rusak, Portal Utama/Cabang, UI) | `.kiro/specs/role-management-revamp/` (Kiro) | 4 Test — requirements, design, tasks accepted 2026-11-25; task 1–10 `[x]`, migrasi `047` diterapkan ke dev (46 applied, 0 pending); gate kualitas (task 9) hijau | — | cek browser manual (task 11) outstanding (user); review belum; commit oleh user; `048` = nomor migrasi berikutnya |
 | Permission catalog coverage (sidebar, route, API) | `.kiro/specs/permission-catalog-coverage/` (Kiro) | 4 Test done → 5 Deploy (`review.md`) outstanding | ✅ build + tests done: tasks 1–8 hijau 2026-11-24; migrasi `046` applied to dev 2026-11-24 (45 applied, 0 pending) | review stage 5 incl. `/security-review` outstanding; cek browser manual (user, task 10); commit (user) |
 | Vendor upload DSR | `vendor-upload-dsr/` | 6 Maintain | ✅ implemented (`4d4e261`); `tests.md` re-verified vs two-phase flow 2026-10-07 (Phase 1.3): T1/T3/T5/T7 pass, T4 removed, T6 obsolete | T2 live-DB integration test; manual browser check (user); `intent.md` PO sign-off (headers still `draft`) |

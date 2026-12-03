@@ -36,5 +36,6 @@
   "settings.roles.create",
   "settings.roles.edit",
   "settings.users",
+  "settings.vendor-users",
   "settings.vendors"
 ]

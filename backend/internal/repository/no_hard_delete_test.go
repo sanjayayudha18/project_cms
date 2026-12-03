@@ -63,6 +63,8 @@ func TestQueries_NoHardDelete(t *testing.T) {
 	// cash_count_* (5.1 parameter, migration 041): soft-disable via is_active/deleted_at. Not guarded:
 	// cash_count_area_regions (pure link table, rewritten by the area applier) and
 	// cash_count_category_params (versioned sets, superseded_at).
+	// user_vendor_vaults (vendor-user-registration, migration 049) is deliberately NOT guarded: pure link
+	// table, rows are deleted when a vendor user's vault assignment is replaced (history in audit_logs).
 	tables := []string{
 		"users", "vendors", "atms",
 		"vendor_branches", "vendor_vaults", "vendor_pics", "vendor_packages_branch", "atm_vendor_packages",

@@ -1,23 +1,23 @@
-# Graph Report - CMS2  (2026-11-25)
+# Graph Report - CMS2  (2026-11-30)
 
 ## Corpus Check
-- 2257 files · ~2,215,039 words
+- 2313 files · ~2,265,477 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 21059 nodes · 46268 edges · 1144 communities (978 shown, 166 thin omitted)
-- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 3965 edges (avg confidence: 0.85)
+- 21756 nodes · 48241 edges · 1190 communities (1027 shown, 163 thin omitted)
+- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 4137 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b873c39f`
+- Built from commit: `9bf33ffd`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - eod-monitoring/types.ts
 - newEnv
-- NewATMAssignmentAdminService
+- Queries
 - AttentionPanel.tsx
 - CompanyPortal-Vite/src/lib/api/client.ts
 - cash-flow/types.ts
@@ -32,16 +32,16 @@
 - admin-regions/hooks.ts
 - atm-portal-components.test.tsx
 - dsr_etl.py
-- timestamptzToPtr
+- VendorPicAdminService
 - feedback/index.ts
 - extclient/main_test.go
 - utils/index.ts
 - compilerOptions
 - compilerOptions
-- Region
+- DBTX
 - Actor
 - DsrSummary.tsx
-- vendor_package_price_admin.go
+- .validate
 - AuthContext.test.tsx
 - newInvariantFixture
 - doRequest
@@ -52,11 +52,11 @@
 - ImportJobsTest
 - dependencies
 - ReconciliationScreen.tsx
-- fakeUserAdminRepo
+- VendorUsersPage.tsx
 - Queries
 - devDependencies
 - atm-portal/lib/formatters.ts
-- alert-dialog.jsx
+- template_contract.py
 - commands.go
 - InvoiceFlow.tsx
 - compilerOptions
@@ -71,33 +71,33 @@
 - navigation.property.test.ts
 - VendorPortal-Vite/src/routes/_protected.tsx
 - itm_replenish_etl.py
-- vendor_package_prices_admin.sql.go
-- itm_cashpos_etl.py
+- Entry
+- ValueError
 - dataHooks.test.tsx
 - frontend-archive/src/features/cash-flow/types.ts
 - datasets.ts
-- net/http.Handler
+- vendor_package_price_admin.go
 - _auth/login.tsx
 - requirePermission
 - contrast.property.test.ts
 - lib/types.ts
 - Queries
 - Correctness Properties
-- Queries
+- Params
 - validate_data.py
 - vendor-request/types.ts
 - branch_atm_test.go
 - grouping.property.test.ts
 - VendorPortal-Vite/src/lib/api/client.ts
 - masterdata_import_history.go
-- Queries
+- NewVendorAdminService
 - ErrorBoundary
 - holiday_admin.go
 - SchedulePage.tsx
 - dataFilters.property.test.ts
 - schemas.py
 - useToast.ts
-- DBTX
+- ApprovalRequest
 - ui-strings-language.property.test.ts
 - RbacDelegationsPage.tsx
 - useNotifications.ts
@@ -115,8 +115,8 @@
 - admin-users/hooks.ts
 - CompanyPortal-Vite/package.json
 - accessibility.property.test.tsx
-- ATMAssignmentAdminService
-- time.Time
+- NewATMAssignmentAdminService
+- preview_test.go
 - routing.property.test.ts
 - lib/constants.ts
 - sorting.property.test.ts
@@ -146,8 +146,8 @@
 - vendor_parties.sql.go
 - dsrUploadApi.ts
 - ForecastBrowser.tsx
-- GetVendorPackageAdminByIDRow
-- buildRouter
+- vendor_package_admin.go
+- net/http.Handler
 - CompanyPortal-Vite/src/components/ui/EmptyState.tsx
 - CompanyPortal-Vite/tsconfig.json
 - NotificationBadge.tsx
@@ -162,24 +162,24 @@
 - role-management/index.ts
 - Model Reference - Backend vs Frontend Coding
 - profileFakeRepo
-- NewTokenService
+- Queries
 - Architecture Decisions
 - Tests: Perbaikan tech debt backend (BE-01 – BE-12)
 - PackagePricesPanel.tsx
-- VaultPlanDetail
+- Queries
 - generate.py
-- VendorRequest
+- vendor_user_admin_test.go
 - replenish_classify/job.py
 - admin-vendors/hooks.ts
-- vendor_package_admin.go
+- .List
 - crown-vendor-detail/src/data.js
 - VendorPackagePriceFormDialog.tsx
 - useOrders.ts
 - queryClient.ts
 - A. Frontend
-- AdminVendorPicHandler
-- AdminAcmAreaHandler
-- NewOrchestrator
+- TokenService
+- Queries
+- PermissionEvaluator
 - atm-portal/types.ts
 - dsr_upload.go
 - Plan: Kelolaan Cabang â†’ Vault/PIC/Paket per-Cabang (Vendor Detail)
@@ -192,22 +192,22 @@
 - masterdata_import_confirm.go
 - .Get
 - PermissionEditor.tsx
-- Queries
-- admin-atms/hooks.ts
+- vendor_user_admin.go
+- changeRequest.ts
 - Settings
 - CompanyPortal-Vite/src/vite-env.d.ts
 - CompanyPortal-Vite/vite.config.ts
-- Job
-- Entry
-- settings.test.ts
+- rbacHarness
+- VendorBranchAdminService
+- CompanyPortal-Vite/src/routes/_protected.tsx
 - 000001_initial_schema.up.sql
 - NewUserAdminService
 - Functional requirements
 - Functional requirements
 - github.com/jackc/pgx/v5/pgxpool.Pool
-- NewService
-- pks_list.go
-- field.jsx
+- vuQ
+- NewPermissionEvaluator
+- form.jsx
 - Eval Command
 - OpenCode ECC Plugin
 - Git 101 - Useful Commands Cheatsheet
@@ -261,42 +261,42 @@
 - React + TypeScript + Vite
 - React + TypeScript + Vite
 - Instinct Status Command
-- RetryResult
+- reportQ
 - frontend-archive/src/features/replenishment/ReplenishmentScreen.tsx
 - Projects Command
 - Promote Command
 - CMS ATM & CIT
 - backend/CLAUDE.md
 - Queries
-- CashCountCategoryParam
+- CommitFakeConn
 - DsrUploadDialog.test.tsx
 - Urutan kerja
-- mountAuditLogHandler
+- CashCountCategoryParam
 - compilerOptions
-- test_eod_api.py
+- EodApiTest
 - Requirements
 - **2. Functional Scope**
 - Requirements
 - frontend-archive/src/features/invoice/InvoiceFlow.tsx
 - scripts
 - backend/internal/handler/openapi_contract_test.go
-- notification/worker_test.go
+- .Get
 - Spec: Replenishment — realisasi pengisian ATM vs order (Phase 2.2c)
 - forms.test.tsx
 - useAdminATMsUrlState.ts
 - VendorPicFormDialog.tsx
 - pages.test.tsx
 - Worker
-- ImportBatchDialog.tsx
+- NewATMAdminService
 - Spec: Pisah akun vendor per peran (vault vs pengisian ATM) + cakupan cabang di VendorPortal
 - SettingsHubPage.tsx
-- fakeImportRepo
+- NewMasterDataExportRepository
 - MasterDataReviewDialog.tsx
 - What You Must Do When Invoked
 - vault-plan/api.ts
-- Queries
+- VendorPksType
 - vendor_pks_export_integration_test.go
-- time.ts
+- vendor_request_response.go
 - context.Context
 - search
 - frontend-archive/src/features/cit/CitTracker.tsx
@@ -305,30 +305,30 @@
 - ReplenishmentFilter
 - tokenFor
 - VaultPlan.test.tsx
-- net/http.ResponseWriter
+- final_order.sql.go
 - RoleManagementPage
 - VendorRequestList.tsx
 - vendor_vault_admin.go
 - mountVendorRequestHandler
-- numericToDecimalStringPtr
+- final_order.go
 - Urutan kerja
 - audit-log/types.ts
 - AtmPortalScreen.tsx
 - EodMonitoringPage.tsx
 - useVendorRequestActions.ts
-- importEnv
+- VendorActor
 - Checklist verifikasi sebelum merge `dev1` → `main`
 - .claude/CLAUDE.md
-- SchedulerRetryTest
+- button
 - VendorRequestCreate.tsx
 - admin_approval_handler.go
 - toPgDate
 - Spec: Modul notifikasi (in-app + email SMTP) — Phase 0.3
 - ForecastBrowser.test.tsx
 - harness
-- atm_portal.go
+- NewAtmPortalService
 - test_design_system_mode.py
-- AdminVendorsPage.tsx
+- VendorDetailPage.tsx
 - Fase
 - Slices (satu concern per slice, tes hijau sebelum lanjut)
 - gen_master_atm_esq_seed.py
@@ -337,43 +337,43 @@
 - newTestTokenService
 - Plan: Harga Paket per Vendor FLM (desain ulang tabel paket)
 - 001_baseline_schema.sql
-- command.jsx
+- admin-pks/hooks.ts
 - Spec: Kuota kunjungan replenish per ATM + laporan selesai Vendor Request
 - newVendorOrderFixture
 - VaultPlanDetail.tsx
 - RoleManagementPage.tsx
 - frontend-archive/src/features/dashboard/DashboardScreen.tsx
 - Tailwind CSS Utility Reference
-- integrationTx
-- VendorBranchAdminService
+- field.jsx
+- DsrLocationMapsPanel.tsx
 - applyServerFieldError.ts
 - AdminStore
 - Slices (urutan kerja)
 - RoleNotAssignableError
 - ConfirmActionDialog.tsx
 - Spec: Limit CIS per area vault vendor + escrow vault + BM + Detail inquiry
-- time.Duration
+- testJanitor
 - Slices (urutan kerja)
 - Slices
 - sideEffects
 - Urutan kerja
 - Steering: Backend Architecture, Business Rules, Python EOD & Deployment
-- NewRedisTokenBlacklist
+- AdminVendorPicHandler
 - Spec: `import_jobs` — satu registry file ingest (menyatukan `retry_file_tracking`)
 - Plan & Task List: User Session Lifetime (absolut 1 jam, parameterized)
-- New
+- propertyTestPool
 - vault_allocations.sql.go
 - slide_search_core.py
 - net/netip.Prefix
-- MasterDataIOPage.tsx
+- .conn
 - useAdminUsersUrlState.ts
-- Params
+- exports_handler.go
 - Queries
-- Queries
-- pendingApprovalMessage
+- VendorRequest
+- PicsPanel.tsx
 - writeError
 - rbac-settings/types.ts
-- Kind
+- DefaultProducers
 - EnrichedDsrRecord
 - Slices (urutan kerja; satu commit per slice, commit hanya saat user bilang "commit")
 - CashposProfileTable.tsx
@@ -385,8 +385,8 @@
 - Spec: Nilai uang di API sebagai string desimal, bukan `float64` (QC F7)
 - UserForm.tsx
 - FSD v1.0 Alignment — Session Summary (2026-10-01)
-- Queries
-- item.jsx
+- FakeCursor
+- VendorUserAdminHandler
 - testing.T
 - 3. Rencana Implementasi (setelah keputusan di atas dikonfirmasi)
 - Feature Flow — Upload DSR Harian & Rekap Keterlambatan
@@ -398,7 +398,7 @@
 - Feature Flow — Rekonsiliasi Invoice Vendor FLM
 - Feature Flow — Validasi Realisasi Replenishment & Report
 - Feature Flow — Cash Count Selektif Mesin
-- formatTimestamptz
+- writeJSON
 - Slices (urutan kerja; satu commit per slice, NFR4)
 - public.master_data_import_batches
 - Spec: Forecast Browser — ringkasan vendor × region + penanda "sudah di-request"
@@ -411,11 +411,11 @@
 - 3. Canonical DB Logical Groups & Table Map (Sec 3)
 - frontend-archive/src/features/reconciliation/ReconciliationScreen.tsx
 - cash-count-parameters/api.ts
-- actorFromRequest
-- scripts/core.py
-- userrules_test.go
+- VendorPksAdminService
+- search
+- search_stack
 - Brand Guidelines v1.0
-- VendorBranchEditPage.tsx
+- pendingApprovalMessage
 - Implementation Plan: Company Portal Login Revamp
 - 019_import_jobs.sql
 - Intent: Kirim Vendor Request `ready` ke vendor + terima/tolak di VendorPortal (Phase 2.2b)
@@ -427,7 +427,7 @@
 - public.vendor_package_prices
 - Plan: IP client tepercaya / anti-spoof `X-Forwarded-For` (QC F13)
 - Plan: Coverage frontend naik ke 80% (FE-13)
-- .Apply
+- ATMsPanel.tsx
 - Intent: Nomor tiket replenish per ATM
 - public.branch_coverage_areas
 - public.vendor_packages_branch
@@ -440,7 +440,7 @@
 - public.vendor_package_prices
 - public.regions
 - dev-plan.md
-- producers_report.go
+- time.Time
 - vendor_branches
 - net/http/httptest.ResponseRecorder
 - exportFormParts.tsx
@@ -448,7 +448,7 @@
 - Plan: Pola auth & util frontend antar portal (FE-09, opsi (b))
 - vendor-request/__tests__/apiHooks.test.tsx
 - color
-- 5-cash-count/README.md
+- 5 Cash Count — Roadmap ScDD
 - Performance Test Results — 2026-10-13
 - replan_db.md
 - Tests / feedback loop: vendor upload DSR
@@ -462,8 +462,8 @@
 - Spec: vendor upload DSR (Daily / SALDO HARIAN ATM + Rencana Isi)
 - Feature Flow — Siklus Lengkap Order ATM (Forecast → Approval → CIT Pickup → Realisasi)
 - compilerOptions
-- preview_test.go
-- fakeVendorAdminServicer
+- NewTokenService
+- Queries
 - CROWN: Cash Management System
 - Lookup
 - runner
@@ -489,7 +489,7 @@
 - Intent: `import_jobs` / `export_jobs` + helper idempotensi file
 - Intent: Modul notifikasi (in-app + email SMTP) — Phase 0.3
 - Intent: Kontrak OpenAPI untuk API backend (BE-10)
-- design_system.py
+- .reasonAction
 - replenish-ticket — Review (stage 5)
 - Intent: Replenishment — realisasi pengisian ATM vs order (Phase 2.2c)
 - Intent: vendor upload DSR (Daily / SALDO HARIAN ATM + Rencana Isi)
@@ -510,7 +510,7 @@
 - RealizationPanel.tsx
 - Prerequisites
 - notification (Phase 0.3) — Review (stage 5)
-- Orchestrator
+- Producer
 - Plan: Kontrak OpenAPI BE ↔ FE (BE-10) — pilot Vendor Request
 - .Create
 - vendorScope.test.tsx
@@ -519,7 +519,7 @@
 - .actorAndID
 - Spec: Kontrak OpenAPI BE ↔ FE (BE-10) — pilot Vendor Request
 - public.dsr_daily_rows
-- NewATMAdminService
+- newHistoryFixture
 - AdminUsersPage.test.tsx
 - OrderDetailPage.tsx
 - Intent: Pisah akun vendor per peran (vault vs pengisian ATM) + cakupan cabang di VendorPortal Orders
@@ -529,14 +529,14 @@
 - cit-send-vendor — Review (stage 5)
 - Intent: Pola auth & util frontend antar portal (FE-09)
 - Rename DB Table (itm_cashpos → itm_replenish) Bugfix Design
-- atm_admin.go
+- atms_admin.sql.go
 - Intent: Coverage frontend naik ke 80% (FE-13)
 - Spec: Coverage frontend naik ke 80% (FE-13)
 - Intent: Perbaikan tech debt frontend (FE-01 – FE-12)
 - import-export-jobs — Review (stage 5)
 - Review: Replenishment — realisasi pengisian ATM vs order (Phase 2.2c)
 - TODO (SELESAI 2026-10-12): IP client di service Python EOD (lanjutan QC F13)
-- Load
+- Actor
 - Review + deploy: vendor upload DSR
 - labels.ts
 - OrdersPage.tsx
@@ -571,15 +571,15 @@
 - Tests: Pemenuhan vault ACM — bagi nominal request ke vault + tiket pemenuhan vault (v3)
 - frontend-archive/src/lib/constants.ts
 - Tests / feedback loop: IP client tepercaya (QC F13)
-- .Get
-- MasterDataApprovalService
+- newPicImportFixture
+- TestMasterDataImport_PicRoles_Integration
 - Review — master data (Fase 0–6)
 - CMS2 bug fix
 - CMS2 SDLC driver (hybrid Kiro + gates)
 - Tests — master data
 - FileStatusSection.tsx
 - VendorPortal-Vite/src/routeTree.ts
-- .toggle
+- Queries
 - Tests: Modul notifikasi (in-app + email SMTP) — Phase 0.3
 - @vitest/coverage-v8
 - Tests: Nomor tiket replenish per ATM + nomor request per region
@@ -589,25 +589,26 @@
 - 2. Alur Eksekusi (6 Langkah)
 - check-coverage.sh
 - exports/hooks.ts
-- AdminDsrLocationMapHandler
-- make_template.py
-- TestDecision_AuditFailureLeavesNothing
+- admin-vendor-users/api.ts
+- build
+- RoleMgmtHandler
 - t61Fix
 - T5.3 Session Expiry Real-Time Test
 - net/url.Values
-- PreviewTable.tsx
+- cash_count_checklist_items_admin.sql.go
 - Spec: Laporan DSR telat / tidak kirim — dasar penalti FLM (Phase 2.3)
-- producers_report_test.go
-- schema.d.ts
+- t94Fix
 - newRouter
-- _FakeSettings
-- PersistDetectedFilesTest
+- schema.d.ts
+- store
+- fakeVendorAdminRepo
+- integrationTx
 - chart.jsx
 - public.users
-- react
+- Topbar.tsx
 - exports_handler_property_test.go
 - DsrLateFilter
-- search_stack
+- approveChange
 - newImportFixture
 - NewDmaaForecastService
 - schema.test.ts
@@ -616,62 +617,62 @@
 - UR New Template v0.3 - E2E Cash Management System v.4 - Phase 1.docx-20260918115415.md
 - dependencies
 - Checklist 9 Langkah
+- NewOrchestrator
 - exports/api.ts
-- exports/types.ts
 - AuditLog
 - Steering: AI Collaboration Rules, AI-Native SDLC & Scope-Driven Dev
-- RequireClient
-- store
-- AriaLiveRegion.tsx
+- atm_portal.go
+- fakeVendorAdminServicer
+- Queries
 - test_dsr_etl.py
 - DsrReceiptsDbTest
 - Slices (satu concern per slice, tes hijau sebelum lanjut)
 - Review — dsr-late-report (Phase 2.3)
-- Producer
+- VendorUserForm.tsx
 - frontend-archive/src/lib/formatters.ts
-- NewRbacReadRepository
+- buildRouter
 - Form & Input Components
 - Client
-- DsrEtlParserTests
+- sp
 - Assessment — RBAC, Hierarchy & Multi-Layer Approval
 - service_dsr_etl/routers/process.py
 - Status Snapshot
-- DsrPage.tsx
+- .Apply
 - compoundFilter.property.test.ts
 - Urutan kerja (satu langkah = satu diff kecil; tes di langkah yang sama)
 - Assessment — Cash Management: Cash Count, Monitoring & Balance Recap
 - Design: Penyesuaian Export & Skema Vendor Vaults, Vendor Branches, Vendors, dan Menu Export PKS (`vendor-vaults-export-revamp`)
 - RbacPoliciesPage.tsx
-- serveNotification
+- test_template_contract.py
 - shortcuts.property.test.ts
 - Intent: laporan DSR telat / tidak kirim (dasar penalti FLM)
-- dryRun
-- pks-types.tsx
-- TestIntegration_VendorPackagePriceApplier
+- input-group.jsx
+- NewRepository
+- Queries
 - Lessons Learned
 - Notes
-- _insert_receipt
+- notificationImportNotifier
 - routes/exports.tsx
 - ChunkWriter
 - ListVaultTicketsForRequestRow
-- net/http.Request
+- writeServiceError
 - Tailwind CSS Responsive Design
 - masterdata_export_test.go
-- @tanstack/react-router
-- ccPicFixture
+- Worker
+- NewWriter
 - Pertanyaan
 - Panduan Integrasi IDM — CROWN External User API
-- resolvePermissionSet
+- harness
 - Steering: Frontend Architecture, UI/UX Brand & OpenAPI Sync
-- rules.py
+- checklistHarness
 - Common Pitfalls
 - public.export_jobs
 - Assessment — ATM Replenishment Development
 - appEnv.ts
 - 5.2 Saldo Escrow Harian (ingest file Corebanking → `escrow_batch_rows`)
 - Steering: Security, Cross-Cutting Domain Rules & Resolved Decisions
-- user_admin_vendor_test.go
-- fakeDB
+- importEnv
+- pks_list.go
 - graphify reference: extra exports and benchmark
 - masterdata_import.go
 - exq-schema.d.ts
@@ -682,8 +683,8 @@
 - public.dsr_receipts
 - ExportProgressDialog.tsx
 - initials.property.test.ts
-- @testing-library/user-event
-- NewVendorAdminService
+- ImportResult
+- newTestRateLimiter
 - master-data-io/api.ts
 - exq-schema.test.ts
 - saveBlobResponse
@@ -694,8 +695,8 @@
 - Typography Specifications
 - System Design Document (CIMB)
 - plugins
-- get_status
-- get_status
+- ShadcnInstaller
+- .check_shadcn_config
 - noRawCsvFetch.test.ts
 - radius
 - TestTailwindConfigGenerator
@@ -709,20 +710,20 @@
 - ResizeObserver
 - Bug Analysis
 - get_audit
-- get_late
+- FilterBar.tsx
 - public.vendor_pks
 - docker-build.spec.ts
 - WorkflowSteps.tsx
 - Shadcn UI
 - Hierarki Pengguna — CROWN (Redesign)
-- get_summary
-- TestProperty11SameAsOldAdminRules
+- time.Duration
+- ValidateProfile
 - Implementation Plan: CMS Dashboard Redesign
 - Implementation Plan
-- search
-- get_audit
+- csvexport/cells.go
+- serveNotification
 - Intent: Limit CIS per area vault vendor + escrow vault
-- vendor_request_response.go
+- net/http.Request
 - frontend-archive/package.json
 - crown-vendor-detail — sumber artifact
 - frontend-archive/src/components/ui/Badge.tsx
@@ -731,7 +732,7 @@
 - lib/formatCurrency.ts
 - CMS Task Runner (Subagent Instruction)
 - .claude/agents/cms-task-runner.md
-- get_late
+- i64
 - React + TypeScript + Vite
 - TestApp
 - frontend-archive/src/components/ui/ProgressBar.tsx
@@ -753,20 +754,20 @@
 - @testing-library/react
 - @types/node
 - @types/react
-- get_summary
+- masterdata_change.go
 - frontend-archive/src/lib/queryClient.ts
 - 042_region_standardization.sql
 - routerTestUtils.tsx
-- Area 3 — ATM cash forecasting harian — ⏳ (pendukung sudah ada)
+- Queries
 - Component Specifications
-- setup
+- New
 - public.vendor_pics
 - public.vendor_pics
 - public.export_jobs
 - public.export_jobs
 - shadcn/ui Accessibility Patterns
-- ValidClientIDFormat
-- .Get
+- vendor-users.tsx
+- producers_test.go
 - sidebarPermissions.test.tsx
 - html-token-validator.py
 - 2. Spesifikasi Detail per Komponen
@@ -775,16 +776,16 @@
 - AdminMasterDataImportHandler
 - requirePermission.test.tsx
 - public.vendor_package_prices
-- RegionAdminService
+- Region
 - adminCtx
 - Checklist 7 Langkah
-- .reasonAction
+- Load
 - public.vendor_branches
 - public.vendor_pics
 - public.vendor_vaults
 - Checklist 6 Langkah
 - Struktur Folder `.agents/` (Google Antigravity / Gemini)
-- AmountTest
+- LateCheckTest
 - graphify reference: add a URL and watch a folder
 - graphify reference: commit hook and native CLAUDE.md integration
 - graphify reference: incremental update and cluster-only
@@ -794,8 +795,8 @@
 - React Portal & UI/UX Specialist (Subagent Instruction)
 - graphify reference: GitHub clone and cross-repo merge
 - graphify reference: transcribe video and audio
-- button
-- ApprovalHandler
+- input
+- CashCountAnomalyCategoryHandler
 - Asset Approval Checklist
 - .agents/development-progress.md
 - Lessons Learned (Gemini / Antigravity)
@@ -807,21 +808,21 @@
 - Standar Wajib Implementasi UI/UX
 - Checklist Optimasi Database CMS2
 - color
-- applyAssignmentCreate
+- MasterDataIOPage.tsx
 - Color Palette Management
 - CIP Deliverable Guide
 - BM25
 - backend-extapi/internal/repository/no_hard_delete_test.go
-- .test_add_components_no_components
-- TestDsrLateReportRepository_ReadsReplica
+- menubar.jsx
+- setup
 - .InsertAuditLog
 - navigation-menu.jsx
 - 040_vendor_vaults_revamp.sql
 - States and Variants
-- @hookform/resolvers
+- atm_portal_filter_property_test.go
 - gemini-cms-devplanner.md
 - Tasks: Penyesuaian Export & Skema Vendor Vaults, Vendor Branches, Vendors, dan Menu Export PKS (`vendor-vaults-export-revamp`)
-- @biomejs/biome
+- db/replenish_classifications.sql.go
 - UI Styling Skill
 - 041_cash_count_parameters.sql
 - Alur A: Spec-Driven Development (6-Stage SDLC)
@@ -829,53 +830,53 @@
 - CMS2 SDLC & DevPlanner Driver (Khusus Gemini / `.agents/`)
 - Daftar Task
 - github.com/jackc/pgx/v5/pgconn.CommandTag
-- tailwindcss
+- VendorUserFormPage.tsx
 - Phase 2 — Operasional ATM (inti transaksional harian) ← SAAT INI
-- jsdom
+- patch
 - download_test.go
-- @testing-library/jest-dom
+- react
 - public.regions
 - Rencana Pengembangan CROWN — Ringkasan
-- RoleMgmtHandler
+- Repository
 - Workflow
-- typescript
+- DsrPage.tsx
 - Design System
 - public.vendor_branches
 - CompanyPortal-Vite/src/components/ui/Toast.tsx
 - CMS2 ScDD driver
-- compute_checksum
+- detector.py
 - acm-areas.tsx
+- applyAssignmentCreate
 - mountVendorReadGroup
-- auth_handler_permissions_test.go
 - parameters.test.tsx
 - vitest-axe
-- .toggle
+- regionHarness
 - Tailwind CSS Customization
-- vitest
+- useVendorRequestActions
 - pics.test.tsx
 - TailwindConfigGenerator
 - public.vendor_pks
 - public.export_jobs
-- NewCashCountCategoryParamsHandler
-- .toggle
-- ImportJobsCommittedTest
+- applyVendorPksCreate
+- NewService
+- NewWriter
 - public.vendor_pks
-- BM25
-- mountAdminATMAssignmentHandler
-- ImportBatchDialog.test.tsx
+- detect_domain
+- runner_integration_test.go
+- ImportBatchDialog.tsx
 - Routing by Task Type
 - Gemini CMS DevPlanner (Agent Instruction)
 - 2. Alur Kerja Eksekusi (Orchestration Flow)
 - 043_vendor_pks_type.sql
 - generate-slide.py
-- fast-check
+- notification/integration_test.go
 - DsrLateReportRepository
-- VendorPortal-Vite/src/components/ui/Button.tsx
+- dsr_upload_handler.go
 - shadcn/ui Theming & Customization
 - public.vendor_pks
 - public.vendor_pks
-- VendorPksType
-- DsrService
+- regionStdTx
+- GetVendorAdminByIDRow
 - Asset Organization Guide
 - Primary Color Meanings
 - Review menu Pengaturan — catatan user (2026-11-17)
@@ -885,8 +886,8 @@
 - Color Semantics
 - fetch-background.py
 - Scope-Driven Development (`.agents/scopes/`)
-- input-group.jsx
-- sp
+- RequireClient
+- historyRouter
 - TestThresholdGate
 - public.menu_features
 - Design Principles
@@ -900,8 +901,8 @@
 - Icon Design Reference
 - Copywriting Formulas
 - Copywriting Formulas
-- detect_domain
-- producers_test.go
+- design_system.py
+- acmAreaHarness
 - public.menu_features
 - Banner Design - Multi-Format Creative Banner System
 - Messaging Framework
@@ -911,7 +912,7 @@
 - Layout Patterns
 - Tailwind Integration
 - Layout Patterns
-- dsr_upload_handler.go
+- net/http.ResponseWriter
 - public.roles
 - brand/references/update.md
 - Logo Design Reference
@@ -919,17 +920,18 @@
 - Primitive Tokens
 - validate-tokens.cjs
 - design-tokens-starter.json
-- ShadcnInstaller
-- .check_shadcn_config
+- VendorRequestDetail.test.tsx
+- VendorUserForm.test.tsx
 - .generate_config_string
-- backend-exq/internal/handler/openapi_contract_test.go
+- Queries
 - Core Visual Elements
 - inject-brand-context.cjs
 - CIP Design Style Guide
 - embed-tokens.cjs
-- primitive
-- patch
+- duration
+- AdminDsrLocationMapHandler
 - test_tailwind_config_gen.py
+- Orchestrator
 - Brand
 - Slide Strategies
 - logo/generate.py
@@ -937,45 +939,51 @@
 - generate-tokens.cjs
 - Slide Strategies
 - ._base_config
-- test_text_layout_resilience.py
-- match_fills
-- ClassifyJobTest
+- vendor_pks_admin_test.go
+- DsrUploadDialog.tsx
+- ListVendorRealizationsForRequestRow
 - sync-brand-to-tokens.cjs
 - _run
-- AdminVendorPackagePriceHandler
-- CompanyPortal-Vite/src/components/ui/DataTable.tsx
+- ImportBatchDialog.test.tsx
+- get_summary
+- serveContractCase
+- carousel.jsx
 - admin/users.tsx
-- mountAdminBranchATMHandler
-- applyVendorPksCreate
+- numericFromDecimalPtr
+- ExportVendorPksBatchRow
 - Alur E: UI Revamp Development Plan (Khusus Frontend & UI/UX)
 - Slides Reference
 - HTML Slide Template
 - HTML Slide Template
-- Kit.jsx
-- .Apply
-- .Apply
+- AI-Native SDLC
+- Area 6 — Invoicing trip ATM Replenish — ⏳
+- .toggle
 - CMS2 UI Revamp driver
 - Slides
 - RateLimitError
+- public.users
 - Project Brief
 - Brand Guidelines Template
 - UI Revamp Development (`.agents/ui-revamps/`)
-- pksApi.ts
+- public.dsr_uploads
+- AdminPksTypeHandler
+- toggle-group.jsx
+- fast-check
+- .Apply
 - CreateUserPage.test.tsx
 - test_sync_brand_to_tokens.py
 - main
-- .__init__
-- .temp_project
 - Design Decisions
 - Patterns
 - slides-create.md
 - create.md
-- .test_add_components_no_config
-- .test_init_default_project_root
-- .test_init_dry_run
-- .test_check_shadcn_config_exists
-- .test_get_installed_components_empty
-- .test_get_installed_components_with_files
+- ValidatePasswordStrength
+- mountAdminATMAssignmentHandler
+- @tanstack/react-router
+- anomalyHarness
+- New
+- importRouter
+- pksApi.ts
 - .test_add_fonts
 - .test_recommend_plugins
 - .test_generate_typescript_config
@@ -992,47 +1000,78 @@
 - .test_base_config_structure
 - .test_default_content_paths_vue
 - .test_add_colors
-- pks.tsx
-- input
-- SidebarNavItem.tsx
-- parameters.tsx
+- readImportCSV
+- pics.tsx
+- Spesifikasi Fitur (`.agents/specs/`)
+- TemporaryPasswordDialog.tsx
+- public.final_orders
+- VaultPicker.tsx
+- CashCountAreaHandler
+- tailwindcss
+- .__init__
+- .temp_project
+- .test_add_components_no_config
 - Security & Financial Reviewer (Subagent Instruction — Read-Only)
-- RoleContext.tsx
+- ComputeAreaNeed
+- .ExportVendorPksBatch
+- .test_init_default_project_root
+- .test_init_dry_run
+- .test_check_shadcn_config_exists
 - settings.tsx
-- holidays.tsx
-- jsdom
+- dsr-late-report.tsx
+- .test_get_installed_components_empty
+- .test_get_installed_components_with_files
+- backend/internal/repository/no_hard_delete_test.go
+- .Apply
+- MasterDataApprovalDetailReader
+- .Apply
+- masterdata_export_golden_test.go
+- TestExportScopedRoundTrip_DryRunIsZeroChanges
+- TestMasterDataExportRepository_KeysetPagingIsCompleteAndExact
+- get_audit
+- get_late
+- TestIntegration_HolidayAdmin
 - visibleNavForRole.ts
+- .test_add_components_no_components
+- vitest
 - public.menu_features
 - public.menu_features
+- @fontsource-variable/plus-jakarta-sans
+- fast-check
+- tailwindcss
+- @testing-library/react
+- @types/node
+- @types/react
+- jsdom
 
 ## God Nodes (most connected - your core abstractions)
-1. `doRequest()` - 336 edges
-2. `tokenForRole()` - 288 edges
-3. `react` - 269 edges
+1. `doRequest()` - 340 edges
+2. `tokenForRole()` - 290 edges
+3. `react` - 275 edges
 4. `cn()` - 265 edges
 5. `MasterDataChangeRequest` - 229 edges
-6. `writeError()` - 219 edges
-7. `writeJSON()` - 186 edges
-8. `New()` - 148 edges
-9. `buildRouter()` - 136 edges
-10. `writeUnauthorized()` - 114 edges
+6. `writeError()` - 228 edges
+7. `writeJSON()` - 193 edges
+8. `New()` - 152 edges
+9. `buildRouter()` - 138 edges
+10. `writeUnauthorized()` - 119 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `submit()` --indirect_call--> `role()`  [INFERRED]
-  frontend/CompanyPortal-Vite/src/features/cash-count-pics/PicDialog.tsx → .archives/UI-design/hierarki-pengguna-crown/src/SimpleApp.jsx
-- `TestAdminVendorHandler_List_ResponseCarriesDirectorAndPksCount()` --calls--> `i64()`  [INFERRED]
-  backend/internal/handler/admin_vendor_handler_test.go → backend-exq/internal/exportjob/producers_test.go
 - `TestReportParamsHash()` --calls--> `parse()`  [INFERRED]
   backend-exq/internal/exportjob/report_params_test.go → backend-extapi/cmd/extclient/main.go
 - `TestVendorPksParamsHashAndAudit()` --calls--> `parse()`  [INFERRED]
   backend-exq/internal/exportjob/report_params_test.go → backend-extapi/cmd/extclient/main.go
 - `TestReapprovedSinceSent()` --calls--> `ts()`  [INFERRED]
   backend/internal/service/vendor_party_test.go → backend-exq/internal/handler/exports_handler.go
+- `TestIntegration_VendorParty_SendAndResync()` --calls--> `setup()`  [INFERRED]
+  backend/internal/service/vendor_party_integration_test.go → backend-extapi/internal/extuser/pgstore/service_integration_test.go
+- `submit()` --indirect_call--> `role()`  [INFERRED]
+  frontend/CompanyPortal-Vite/src/features/cash-count-pics/PicDialog.tsx → .archives/UI-design/hierarki-pengguna-crown/src/SimpleApp.jsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (1144 total, 166 thin omitted)
+## Communities (1190 total, 163 thin omitted)
 
 ### Community 0 - "eod-monitoring/types.ts"
 Cohesion: 0.19
@@ -1040,11 +1079,11 @@ Nodes (18): EOD_REQUEST, ApiEnvelope, AuditLogEntry, BadgeVariant, EodSummary, F
 
 ### Community 1 - "newEnv"
 Cohesion: 0.12
-Nodes (40): serveContractCase(), env, miniredis.Miniredis, mustJSON(), newEnv(), newEnvWith(), req(), sampleUser() (+32 more)
+Nodes (38): env, miniredis.Miniredis, mustJSON(), newEnv(), newEnvWith(), req(), sampleUser(), TestAPIRateLimitAndRedisDown() (+30 more)
 
-### Community 2 - "NewATMAssignmentAdminService"
-Cohesion: 0.19
-Nodes (20): NewATMAssignmentAdminService(), date(), ATMAssignmentUpdatePayload, TestATMAssignmentAdminService_Create(), TestATMAssignmentAdminService_Update_ExcludesOwnRowFromOverlap(), TestATMAssignmentAdminService_UpdateAndToggle(), TestATMAssignmentAdminService_Validate(), TestATMAssignmentAdminService_Validate_PassesOpenEndAsNil() (+12 more)
+### Community 2 - "Queries"
+Cohesion: 0.04
+Nodes (26): CreateMasterDataChangeRequestParams, GetMasterDataImportBatchRow, ListMasterDataImportBatchesRow, Queries, findOpenBatch(), ImportBatch, NewMasterDataImportBatchRepository(), CountMasterDataImportBatchesParams (+18 more)
 
 ### Community 3 - "AttentionPanel.tsx"
 Cohesion: 0.07
@@ -1059,19 +1098,19 @@ Cohesion: 0.06
 Nodes (42): AtmLevelRow(), AtmLevelTable(), AtmLevelTableProps, getCashLevelTier(), tierStyles, CASH_FLOW_SKELETON_CARD_IDS, CashFlowScreen(), CASH_FLOW_QUERY_KEY (+34 more)
 
 ### Community 6 - "extuser/service_test.go"
-Cohesion: 0.14
-Nodes (39): forbiddenRole(), privilegedRole(), TestProperty10_DisableEnableIdempotent(), TestProperty2_PrivilegedRoleNeverAssigned(), TestProperty3_PrivilegedUsersUntouched(), TestProperty5_AuditFailureRollsBack(), eqPtr(), errorsIs() (+31 more)
+Cohesion: 0.10
+Nodes (43): Entry, forbiddenRole(), privilegedRole(), TestProperty10_DisableEnableIdempotent(), TestProperty2_PrivilegedRoleNeverAssigned(), TestProperty3_PrivilegedUsersUntouched(), TestProperty5_AuditFailureRollsBack(), eqPtr() (+35 more)
 
 ### Community 7 - "DesignSystemGenerator"
-Cohesion: 0.05
-Nodes (26): DesignSystemGenerator, Generates design system recommendations from aggregated searches., Load reasoning rules from CSV., Execute searches across multiple domains., Find matching reasoning rule for a category., Apply reasoning rules to search results., Select best matching result based on priority keywords., Extract results list from search result dict. (+18 more)
+Cohesion: 0.06
+Nodes (20): DesignSystemGenerator, Generates design system recommendations from aggregated searches., Load reasoning rules from CSV., Find matching reasoning rule for a category., Apply reasoning rules to search results., Select best matching result based on priority keywords., apply_decision_rules(), _object_without_duplicates() (+12 more)
 
 ### Community 8 - "useDmaaForecastUrlState.ts"
 Cohesion: 0.08
 Nodes (34): DmaaForecastFilters(), DmaaForecastFiltersProps, cellValue(), Column, COLUMNS, DmaaForecastTable(), DmaaForecastTableProps, DmaaRow() (+26 more)
 
 ### Community 9 - "newServiceUnderTest"
-Cohesion: 0.05
+Cohesion: 0.06
 Nodes (58): noopBlacklist, stubProvider, printableASCIIRune(), TestProperty_BcryptRoundTrip(), genNonWhitespaceString(), genValidPortalType(), genWhitespaceString(), int64Ptr() (+50 more)
 
 ### Community 10 - "AtmProfileScreen.tsx"
@@ -1092,27 +1131,27 @@ Nodes (34): compilerOptions, allowImportingTsExtensions, baseUrl, forceConsisten
 
 ### Community 14 - "admin-regions/hooks.ts"
 Cohesion: 0.06
-Nodes (59): createRegion(), disableRegion(), enableRegion(), getRegion(), listRegions(), toQueryString(), updateRegionName(), AdminRegionsPage() (+51 more)
+Nodes (56): createRegion(), disableRegion(), enableRegion(), getRegion(), listRegions(), toQueryString(), updateRegionName(), AdminRegionsPage() (+48 more)
 
 ### Community 15 - "atm-portal-components.test.tsx"
-Cohesion: 0.06
-Nodes (34): AtmCashposTable(), AtmTable(), AtmTableProps, Column, COLUMNS, BRAND_OPTIONS, ChipGroup(), ChipGroupProps (+26 more)
+Cohesion: 0.09
+Nodes (23): announcementFor(), AriaLiveRegion(), AriaLiveRegionProps, datasetLabel(), AtmTable(), SUMMARY_CARDS, SummaryCardsGrid(), SummaryCardsGridProps (+15 more)
 
 ### Community 16 - "dsr_etl.py"
-Cohesion: 0.16
-Nodes (28): archive(), _block_location(), _cell_text(), _column_maps(), connect(), dry_run_file(), _extract_header_fields(), _extract_memo() (+20 more)
+Cohesion: 0.08
+Nodes (41): archive(), _block_location(), cell_number(), _cell_text(), _column_maps(), connect(), dry_run_file(), _extract_header_fields() (+33 more)
 
-### Community 17 - "timestamptzToPtr"
+### Community 17 - "VendorPicAdminService"
 Cohesion: 0.04
-Nodes (43): CountVendorPicsAdminParams, GetVendorPicAdminByIDRow, ListVendorPicsAdminParams, ListVendorPicsAdminRow, Queries, VendorPic, VendorPicUpdatePayload, NewVendorPicAdminService() (+35 more)
+Nodes (39): CountVendorPicsAdminParams, GetVendorPicAdminByIDRow, ListVendorPicsAdminParams, ListVendorPicsAdminRow, Queries, pgx.Tx, pgx.Tx, nilIfEmpty() (+31 more)
 
 ### Community 18 - "feedback/index.ts"
 Cohesion: 0.10
 Nodes (24): DefaultErrorFallback(), ErrorBoundary, ErrorBoundaryProps, ErrorBoundaryState, ErrorFallbackProps, NetworkError(), NetworkErrorProps, containsSensitiveDetails() (+16 more)
 
 ### Community 19 - "extclient/main_test.go"
-Cohesion: 0.23
-Nodes (19): actions(), assertNoSecret(), field(), newEnv(), requireClient(), TestActorMustBeActiveAppAccess(), TestCreate_EmptyCIDRsWarns(), TestCreate_WritesClientServiceAccountAndAudit() (+11 more)
+Cohesion: 0.24
+Nodes (18): actions(), assertNoSecret(), field(), newEnv(), requireClient(), TestActorMustBeActiveAppAccess(), TestCreate_EmptyCIDRsWarns(), TestCreate_WritesClientServiceAccountAndAudit() (+10 more)
 
 ### Community 20 - "utils/index.ts"
 Cohesion: 0.12
@@ -1126,41 +1165,41 @@ Nodes (30): compilerOptions, allowImportingTsExtensions, forceConsistentCasingIn
 Cohesion: 0.06
 Nodes (30): compilerOptions, allowImportingTsExtensions, jsx, lib, module, moduleDetection, moduleResolution, noEmit (+22 more)
 
-### Community 23 - "Region"
-Cohesion: 0.07
-Nodes (14): Region, CountRegionsAdminParams, CreateRegionAdminParams, GetRegionAdminByIDRow, ListRegionsAdminParams, ListRegionsAdminRow, Queries, pgx.Tx (+6 more)
+### Community 23 - "DBTX"
+Cohesion: 0.02
+Nodes (40): branchChildCounterAdapter, AuditWriter, Conn, fakeStore, racingStore, docKey(), InboxItem, Repository (+32 more)
 
 ### Community 24 - "Actor"
 Cohesion: 0.08
-Nodes (24): RequestAtmStatus, Actor, AuditEntry, BrowseForecastParams, BrowseForecastResult, ForecastSummaryResult, ListVendorRequestParams, ListVendorRequestResult (+16 more)
+Nodes (26): extractMetadata(), extractState(), DenomAmount, RequestAtmStatus, Actor, AuditEntry, BrowseForecastParams, BrowseForecastResult (+18 more)
 
 ### Community 25 - "DsrSummary.tsx"
 Cohesion: 0.14
 Nodes (23): DsrDashboard(), computeDsrTotals(), DsrSummary(), DsrSummaryProps, columnHelper, columns, DsrTable(), DsrTableProps (+15 more)
 
-### Community 26 - "vendor_package_price_admin.go"
-Cohesion: 0.12
-Nodes (20): TestNumericFromDecimalPtr(), TestValidatePriceContent_BasePrice(), TestValidatePriceContent_OptionalFields(), fromGetRow(), fromListRow(), VendorPackagePrice, VendorPackagePriceContentPayload, VendorPackagePriceCreatePayload (+12 more)
+### Community 26 - ".validate"
+Cohesion: 0.09
+Nodes (20): AcceptedFileTests, AllViolationsReportedTests, _codes(), ContractTestCase, _drop_sheet(), FailureConditionTests, FakeConn, The structural, meta and cell rejections of Requirement 4 (totals and vault… (+12 more)
 
 ### Community 27 - "AuthContext.test.tsx"
 Cohesion: 0.10
 Nodes (19): ApiErrorResponse, AuthContext, AuthContextValue, AuthProvider(), initialize(), AuthProviderProps, buildUser(), fetchInitialSession() (+11 more)
 
 ### Community 28 - "newInvariantFixture"
-Cohesion: 0.15
-Nodes (18): assertImportNotifications(), confirmIDs(), csvFile(), pgx.Row, pgx.Rows, notifyOutcome, newInvariantFixture(), runNotifyScenario() (+10 more)
+Cohesion: 0.14
+Nodes (19): TestDsrLateReportRepository_ReadsReplica(), assertImportNotifications(), confirmIDs(), csvFile(), pgx.Row, pgx.Rows, notifyOutcome, newInvariantFixture() (+11 more)
 
 ### Community 29 - "doRequest"
 Cohesion: 0.03
-Nodes (239): AdminStore, mountAdminApprovalHandler(), TestAdminApprovalHandler_AdminRole_SetHierarchy_HappyPath(), TestAdminApprovalHandler_CreateDelegation_BadRequest(), TestAdminApprovalHandler_CreateDelegation_HappyPath(), TestAdminApprovalHandler_CreateDelegation_OverlapConflict(), TestAdminApprovalHandler_CreateLeave_BadRequest(), TestAdminApprovalHandler_CreateLeave_HappyPath() (+231 more)
+Nodes (235): AdminStore, mountAdminApprovalHandler(), TestAdminApprovalHandler_AdminRole_SetHierarchy_HappyPath(), TestAdminApprovalHandler_CreateDelegation_BadRequest(), TestAdminApprovalHandler_CreateDelegation_HappyPath(), TestAdminApprovalHandler_CreateDelegation_OverlapConflict(), TestAdminApprovalHandler_CreateLeave_BadRequest(), TestAdminApprovalHandler_CreateLeave_HappyPath() (+227 more)
 
 ### Community 30 - "cn"
-Cohesion: 0.03
-Nodes (111): Avatar, AvatarFallback, AvatarImage, Breadcrumb, BreadcrumbEllipsis(), BreadcrumbItem, BreadcrumbLink, BreadcrumbList (+103 more)
+Cohesion: 0.02
+Nodes (160): AccordionContent, AccordionItem, AccordionTrigger, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter() (+152 more)
 
 ### Community 31 - "CompanyPortal-Vite/src/routeTree.ts"
-Cohesion: 0.05
-Nodes (32): approvalsRoute, atmPortalRoute, atmProfileRoute, auditLogsRoute, authRoute, CASH_COUNT_CARDS, cashCountRoute, cashFlowRoute (+24 more)
+Cohesion: 0.04
+Nodes (34): approvalsRoute, atmPortalRoute, atmProfileRoute, auditLogsRoute, authRoute, CASH_COUNT_CARDS, cashCountRoute, CashCountParametersPage (+26 more)
 
 ### Community 32 - "changed-files-store.ts"
 Cohesion: 0.09
@@ -1170,37 +1209,41 @@ Nodes (17): ECCHooksPlugin(), hasProjectFile(), resolvePath(), ECCHooksPluginFn,
 Cohesion: 0.08
 Nodes (31): ClassCount, Classification, CLASSIFICATION_LABELS, ClassificationAmount, ClassificationList, ClassificationParams, ClassificationView, DailyInstruction (+23 more)
 
+### Community 34 - "ImportJobsTest"
+Cohesion: 0.10
+Nodes (7): h(), ImportJobsCommittedTest, ImportJobsTest, date, skipUnless, Integration tests for lib/import_jobs.py against a real Postgres with migration…, Needs committed rows: parallel connections (A4) and a real clock (A8).
+
 ### Community 35 - "dependencies"
 Cohesion: 0.07
-Nodes (29): @fontsource-variable/jetbrains-mono, @fontsource-variable/plus-jakarta-sans, dependencies, clsx, @fontsource-variable/jetbrains-mono, @fontsource-variable/plus-jakarta-sans, lucide-react, react (+21 more)
+Nodes (29): @fontsource-variable/jetbrains-mono, dependencies, clsx, @fontsource-variable/jetbrains-mono, @hookform/resolvers, lucide-react, react, react-dom (+21 more)
 
 ### Community 36 - "ReconciliationScreen.tsx"
 Cohesion: 0.15
 Nodes (17): filterExceptions(), matchesExceptionType(), matchesSeverity(), columnHelper, columns, data, exceptionTypeOptions, ReconciliationScreen() (+9 more)
 
-### Community 37 - "fakeUserAdminRepo"
-Cohesion: 0.04
-Nodes (22): fakeUserAdminRepo, fakeVendorOptionsReader, CreateUserRequest, VendorOptions, CountUsersAdminParams, CreateUserAdminParams, CreateUserAdminRow, GetRoleByNameRow (+14 more)
+### Community 37 - "VendorUsersPage.tsx"
+Cohesion: 0.12
+Nodes (20): disableVendorUser(), enableVendorUser(), resetVendorUserPassword(), ACTION_COPY, num(), parseParams(), runAction(), STATUSES (+12 more)
 
 ### Community 38 - "Queries"
 Cohesion: 0.03
-Nodes (36): VendorRequestItem, ListVendorRealizationsForRequestRow, Queries, CountForecastForDateParams, CountVendorRequestsParams, CreateVendorRequestParams, ForecastRowExistsParams, ForecastRowExistsRow (+28 more)
+Nodes (41): VendorRequestItem, CountForecastForDateParams, CountVendorRequestsParams, CreateVendorRequestParams, ForecastRowExistsParams, ForecastRowExistsRow, GetVendorRequestDetailRow, InsertVendorRequestItemParams (+33 more)
 
 ### Community 39 - "devDependencies"
 Cohesion: 0.07
-Nodes (27): devDependencies, fast-check, openapi-typescript, @playwright/test, tailwindcss, @tailwindcss/vite, @testing-library/react, @types/node (+19 more)
+Nodes (27): devDependencies, @biomejs/biome, jsdom, openapi-typescript, @playwright/test, @tailwindcss/vite, @testing-library/jest-dom, @testing-library/user-event (+19 more)
 
 ### Community 40 - "atm-portal/lib/formatters.ts"
-Cohesion: 0.10
-Nodes (26): CashposRow(), cellValue(), Column, COLUMNS, MONEY_KEYS, ariaLabelForAmount(), AtmHeader(), AtmHeaderProps (+18 more)
+Cohesion: 0.08
+Nodes (31): AtmCashposTable(), CashposRow(), cellValue(), Column, COLUMNS, MONEY_KEYS, ariaLabelForAmount(), AtmHeader() (+23 more)
 
-### Community 41 - "alert-dialog.jsx"
-Cohesion: 0.10
-Nodes (26): AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter(), AlertDialogHeader(), AlertDialogOverlay, AlertDialogTitle (+18 more)
+### Community 41 - "template_contract.py"
+Cohesion: 0.11
+Nodes (31): _check_amounts(), _check_blocks(), _check_labels(), _check_meta(), _check_rencana(), _check_vault(), _data_rows(), _etl() (+23 more)
 
 ### Community 42 - "commands.go"
-Cohesion: 0.09
-Nodes (46): actorID(), checkRolesExist(), cmdCreate(), cmdList(), cmdRotate(), cmdSetActive(), cmdSetGrants(), conflict() (+38 more)
+Cohesion: 0.10
+Nodes (40): actorID(), checkRolesExist(), cmdCreate(), cmdList(), cmdRotate(), cmdSetActive(), cmdSetGrants(), conflict() (+32 more)
 
 ### Community 43 - "InvoiceFlow.tsx"
 Cohesion: 0.23
@@ -1215,8 +1258,8 @@ Cohesion: 0.10
 Nodes (20): compilerOptions, allowImportingTsExtensions, lib, module, moduleDetection, moduleResolution, noEmit, noFallthroughCasesInSwitch (+12 more)
 
 ### Community 46 - "ListCashCountPicsAdminRow"
-Cohesion: 0.06
-Nodes (16): FindActiveCashCountPicParams, GetCashCountPicAdminByIDRow, ListCashCountPicsAdminParams, ListCashCountPicsAdminRow, Queries, CashCountPicAdminRepository, NewCashCountPicAdminRepository(), picRowFound() (+8 more)
+Cohesion: 0.04
+Nodes (29): FindActiveCashCountPicParams, GetCashCountPicAdminByIDRow, ListCashCountPicsAdminParams, ListCashCountPicsAdminRow, Queries, CashCountPicAdminRepository, NewCashCountPicAdminRepository(), picRowFound() (+21 more)
 
 ### Community 47 - "atm_visit_quota.sql.go"
 Cohesion: 0.11
@@ -1228,7 +1271,7 @@ Nodes (38): useKeyWithClickEvents, useSemanticElements, noUselessFragments, noUn
 
 ### Community 49 - "MasterDataChangeRequest"
 Cohesion: 0.02
-Nodes (76): GetCashCountAnomalyCategoryAdminByIDRow, ListMasterDataChangeRequestsParams, CashCountAnomalyCategory, CashCountChecklistItem, MasterDataChangeRequest, ccContractNumeric(), ccTS(), concretePath() (+68 more)
+Nodes (73): GetCashCountAnomalyCategoryAdminByIDRow, ListMasterDataChangeRequestsParams, CashCountAnomalyCategory, CashCountChecklistItem, MasterDataChangeRequest, ccContractNumeric(), ccTS(), concretePath() (+65 more)
 
 ### Community 50 - "dependencies"
 Cohesion: 0.08
@@ -1239,8 +1282,8 @@ Cohesion: 0.09
 Nodes (23): devDependencies, @biomejs/biome, @tailwindcss/vite, @testing-library/jest-dom, @testing-library/react, @testing-library/user-event, @types/node, @types/react (+15 more)
 
 ### Community 52 - "eod_retry_scheduler/main.py"
-Cohesion: 0.04
-Nodes (70): Settings for the EOD Retry Scheduler service (env-driven, RETRY_ prefix).…, create_app(), lifespan(), FastAPI, Settings, FastAPI app factory + lifespan for the EOD Retry Scheduler (dmaa, itm_cashpos,…, GET /audit (task 14.6)., health() (+62 more)
+Cohesion: 0.03
+Nodes (90): Settings for the EOD Retry Scheduler service (env-driven, RETRY_ prefix).…, create_app(), lifespan(), FastAPI, Settings, FastAPI app factory + lifespan for the EOD Retry Scheduler (dmaa, itm_cashpos,…, GET /audit (task 14.6)., health() (+82 more)
 
 ### Community 53 - "navigation.property.test.ts"
 Cohesion: 0.06
@@ -1254,13 +1297,13 @@ Nodes (18): adminRoute, authRoute, dashboardRoute, dsrRoute, forecastingRoute, i
 Cohesion: 0.10
 Nodes (34): compute_checksum(), create_file_record(), extract_file_date(), file_already_processed(), insert_rows_batch(), main(), move_to_backup(), parse_csv_row() (+26 more)
 
-### Community 56 - "vendor_package_prices_admin.sql.go"
-Cohesion: 0.08
-Nodes (15): CountVendorPackagePricesAdminParams, GetVendorKindForPackagePriceRow, GetVendorPackagePriceAdminByIDRow, ListVendorPackagePricesAdminParams, ListVendorPackagePricesAdminRow, Queries, NewVendorPackagePriceAdminRepository(), CreateVendorPackagePriceAdminParams (+7 more)
+### Community 56 - "Entry"
+Cohesion: 0.09
+Nodes (24): auditFailingOn, countingFailAudit, fakeAuditWriter, fakeAuditWriter, Entry, Writer, marshalOrNil(), LockFinalOrderRow (+16 more)
 
-### Community 57 - "itm_cashpos_etl.py"
+### Community 57 - "ValueError"
 Cohesion: 0.13
-Nodes (25): compute_checksum(), create_file_record(), extract_file_date(), file_already_processed(), insert_rows_batch(), main(), move_to_backup(), parse_csv_row() (+17 more)
+Nodes (26): compute_checksum(), create_file_record(), extract_file_date(), file_already_processed(), insert_rows_batch(), main(), move_to_backup(), parse_csv_row() (+18 more)
 
 ### Community 58 - "dataHooks.test.tsx"
 Cohesion: 0.09
@@ -1271,20 +1314,20 @@ Cohesion: 0.06
 Nodes (44): AtmLevelRow(), AtmLevelTable(), AtmLevelTableProps, getCashLevelTier(), tierStyles, CashFlowScreen(), CASH_FLOW_QUERY_KEY, CASH_FLOW_STALE_TIME (+36 more)
 
 ### Community 60 - "datasets.ts"
-Cohesion: 0.07
-Nodes (44): ExportPreviewPage(), ExportPreviewPageProps, formatCount, apiMock, COLUMNS, Harness(), PAGE1, PAGE2 (+36 more)
+Cohesion: 0.06
+Nodes (49): ExportPreviewPage(), ExportPreviewPageProps, formatCount, apiMock, COLUMNS, Harness(), PAGE1, PAGE2 (+41 more)
 
-### Community 61 - "net/http.Handler"
+### Community 61 - "vendor_package_price_admin.go"
 Cohesion: 0.07
-Nodes (44): chi.Router, chi.Router, chi.Router, VendorOrderHandler, getJSON(), allowVendorPerm(), actionGuard(), chi.Router (+36 more)
+Nodes (30): GetVendorPackagePriceAdminByIDRow, ListVendorPackagePricesAdminParams, ListVendorPackagePricesAdminRow, Queries, applyPriceChange(), pgx.Tx, pricePayload(), TestIntegration_VendorPackagePriceApplier() (+22 more)
 
 ### Community 62 - "_auth/login.tsx"
 Cohesion: 0.17
 Nodes (10): formatRetryAfter(), LoginFormData, LoginPage(), loginSchema, arbNonEmptyCredential, arbRetryAfterSeconds, arbWhitespaceOnly, remainingRateLimitSeconds() (+2 more)
 
 ### Community 63 - "requirePermission"
-Cohesion: 0.06
-Nodes (14): CashCountPicsPage, cashCountPicsRoute, dsrLateReportRoute, DsrLateReportScreen, requirePermission(), get, mountAt(), mounted (+6 more)
+Cohesion: 0.11
+Nodes (12): requirePermission(), get, mountAt(), mounted, forecastBrowserRoute, vendorRequestDetailRoute, vendorRequestListRoute, MAKER_ROLES (+4 more)
 
 ### Community 64 - "contrast.property.test.ts"
 Cohesion: 0.12
@@ -1302,13 +1345,13 @@ Nodes (19): ClaimPendingNotificationEmailsRow, InsertNotificationEmailParams, In
 Cohesion: 0.04
 Nodes (48): AppShell (refactored), Architecture, attention-items.json, AttentionPanel, Components and Interfaces, Correctness Properties, dashboard-kpi.json, DashboardScreen (+40 more)
 
-### Community 68 - "Queries"
+### Community 68 - "Params"
 Cohesion: 0.05
-Nodes (23): GetMasterDataImportBatchRow, ListMasterDataImportBatchesRow, Queries, findOpenBatch(), ImportBatch, ImportBatchFilter, CountMasterDataImportBatchesParams, CreateMasterDataImportBatchParams (+15 more)
+Nodes (77): Actor, ChunkIterator, Service, Job, jobFromRow(), strOrEmpty(), tsPtr(), allowed() (+69 more)
 
 ### Community 69 - "validate_data.py"
 Cohesion: 0.08
-Nodes (45): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, _catalog_date(), _check_app_interface_contract(), _check_catalog_contract() (+37 more)
+Nodes (46): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, _catalog_date(), _check_app_interface_contract(), _check_catalog_contract() (+38 more)
 
 ### Community 70 - "vendor-request/types.ts"
 Cohesion: 0.07
@@ -1324,23 +1367,23 @@ Nodes (10): dateArb, DateGroup, Priority, priorityArb, priorityOrder, Schedule, 
 
 ### Community 73 - "VendorPortal-Vite/src/lib/api/client.ts"
 Cohesion: 0.16
-Nodes (13): api, apiClient(), ApiError, ApiResponse, createApiError(), executeRequest(), handleUnauthorized(), injectAuthHeader() (+5 more)
+Nodes (14): api, apiBlob(), apiClient(), ApiError, ApiResponse, createApiError(), executeRequest(), handleUnauthorized() (+6 more)
 
 ### Community 74 - "masterdata_import_history.go"
-Cohesion: 0.10
-Nodes (30): authorizeMasterDataAdmin(), changeFrom(), countOps(), failureReason(), ImportBatchDetail, ImportBatchPage, T, isFailedRow() (+22 more)
+Cohesion: 0.09
+Nodes (33): ImportBatchFilter, authorizeMasterDataAdmin(), changeFrom(), countOps(), failureReason(), ImportBatchDetail, ImportBatchPage, T (+25 more)
 
-### Community 75 - "Queries"
-Cohesion: 0.07
-Nodes (13): GetCashCountAreaAdminByIDRow, ListCashCountAreasAdminRow, ListCashCountRegionConflictsRow, Queries, NewCashCountAreaAdminRepository(), CreateCashCountAreaParams, CreateCashCountAreaRow, InsertCashCountAreaRegionParams (+5 more)
+### Community 75 - "NewVendorAdminService"
+Cohesion: 0.21
+Nodes (24): NewVendorAdminService(), activeVendor(), disabledVendor(), TestVendorAdminService_Create_CodeConflict_StagesNothing(), TestVendorAdminService_Create_InvalidNPWP_StagesNothing(), TestVendorAdminService_Create_StagesLegalNameAndNormalizedNPWP(), TestVendorAdminService_Create_StagesTrimmedPayload(), TestVendorAdminService_Create_SubmitErrorPropagates() (+16 more)
 
 ### Community 76 - "ErrorBoundary"
 Cohesion: 0.18
 Nodes (4): AppShell(), ErrorBoundary, ErrorBoundaryProps, ErrorBoundaryState
 
 ### Community 77 - "holiday_admin.go"
-Cohesion: 0.11
-Nodes (23): Holiday, authorizeHolidayAdmin(), Actor, HolidayImportResult, HolidayList, HolidayView, holidayView(), ptrInt32() (+15 more)
+Cohesion: 0.17
+Nodes (17): Holiday, authorizeHolidayAdmin(), Actor, HolidayImportResult, HolidayList, HolidayView, holidayView(), loadHoliday() (+9 more)
 
 ### Community 78 - "SchedulePage.tsx"
 Cohesion: 0.24
@@ -1358,9 +1401,9 @@ Nodes (13): APIResponse, AuditLogItem, FileStatusItem, LateDetectionItem, Manual
 Cohesion: 0.25
 Nodes (8): Toast, ToastActions, ToastOptions, ToastState, ToastStore, ToastType, useToast(), useToastStore
 
-### Community 82 - "DBTX"
-Cohesion: 0.03
-Nodes (39): AuditWriter, Conn, fakeStore, racingStore, docKey(), InboxItem, Repository, RequestStore (+31 more)
+### Community 82 - "ApprovalRequest"
+Cohesion: 0.06
+Nodes (41): ApprovalRequest, batchCauseMessage(), NewMasterDataApprovalService(), checkScenarioErr(), failHeadApply(), pgx.Row, pgx.Tx, notifyOutcome (+33 more)
 
 ### Community 83 - "ui-strings-language.property.test.ts"
 Cohesion: 0.22
@@ -1379,8 +1422,8 @@ Cohesion: 0.22
 Nodes (7): ACCEPTED_TYPES, fileNameArb, FileValidationResult, invalidSizeArb, invalidTypeArb, validSizeArb, validTypeArb
 
 ### Community 87 - "UserRepository"
-Cohesion: 0.05
-Nodes (53): AuditWriter, ChangePasswordService, DeactivateUserService, LoginRequest, LoginResponse, SetInitialPasswordService, ChangePasswordRequest, NewChangePasswordService() (+45 more)
+Cohesion: 0.07
+Nodes (37): AuditWriter, ChangePasswordService, DeactivateUserService, SetInitialPasswordService, ChangePasswordRequest, NewChangePasswordService(), localUserWithPassword(), TestChangePasswordService_AuditWriteFails_PropagatesError() (+29 more)
 
 ### Community 88 - "scripts"
 Cohesion: 0.18
@@ -1396,7 +1439,7 @@ Nodes (3): mockFetch, ORDER_LIST, redirectSearchSchema
 
 ### Community 91 - "SchedulerService"
 Cohesion: 0.03
-Nodes (59): AuditService, date, UUID, Append-only audit log writer (task 10.1). No update/delete methods are exposed…, Writes retry_audit_logs entries. Append-only: no update/delete methods., FileDetector, LateDetector, Any (+51 more)
+Nodes (57): AuditService, date, UUID, Append-only audit log writer (task 10.1). No update/delete methods are exposed…, Writes retry_audit_logs entries. Append-only: no update/delete methods., LateDetector, Checks whether SLA deadlines have passed without completed processing., _demo() (+49 more)
 
 ### Community 93 - "no-hardcoded-colors.property.test.ts"
 Cohesion: 0.33
@@ -1426,13 +1469,13 @@ Nodes (5): name, packageManager, private, type, version
 Cohesion: 0.08
 Nodes (19): accessibleName(), arbAccessibleIconOnlyConfig, arbIconButtonConfig, arbInaccessibleIconOnlyConfig, auditInteractive(), IconButtonConfig, renderShell(), SHELL_ROLES (+11 more)
 
-### Community 100 - "ATMAssignmentAdminService"
-Cohesion: 0.14
-Nodes (15): dateToStringPtr(), ATMAssignment, ATMAssignmentUpdatePayload, newATMAssignment(), assignmentAsOf(), checkVendorSource(), ATMAssignmentUpdatePayload, normalizeSource() (+7 more)
+### Community 100 - "NewATMAssignmentAdminService"
+Cohesion: 0.08
+Nodes (35): dateToStringPtr(), ATMAssignment, ATMAssignmentUpdatePayload, newATMAssignment(), NewATMAssignmentAdminService(), date(), ATMAssignmentUpdatePayload, TestATMAssignmentAdminService_Create() (+27 more)
 
-### Community 101 - "time.Time"
-Cohesion: 0.06
-Nodes (41): failingAvailability, fakeAvailabilityRepository, Querier, TestResolveEffectiveApprover(), civilDate(), RealizationRowInput, day(), dayPtr() (+33 more)
+### Community 101 - "preview_test.go"
+Cohesion: 0.08
+Nodes (24): Querier, newStubPreviewer(), TestPreviewForbiddenRoleOpensNoSnapshot(), TestPreviewNextAfter(), TestPreviewReportKindIsUnknownEntity(), ParsePaging(), Querier, previewerFor() (+16 more)
 
 ### Community 102 - "routing.property.test.ts"
 Cohesion: 0.33
@@ -1455,8 +1498,8 @@ Cohesion: 0.06
 Nodes (32): 0\. Golden Rules, 10\. GCP Deployment (0 -> Deployed), 11\. Definition of Done, 12\. Resolved Decisions, 13\. UI/UX & Brand (from `claude.md` Sec 13 + steering `ui_design.md`), 14\. Backend Split: Transactional vs Batch (EOD), 15\. Project Structure (from steering `structure.md`), 16\. Coding Style (from steering `coding-style.md`) (+24 more)
 
 ### Community 108 - "vendor-request/hooks.ts"
-Cohesion: 0.07
-Nodes (54): approveVendorRequest(), approveVendorRequestCompletion(), buildForecastQuery(), buildListQuery(), cancelVendorRequest(), createVendorRequest(), fetchAllForecastForSelection(), fetchForecast() (+46 more)
+Cohesion: 0.09
+Nodes (46): approveVendorRequest(), approveVendorRequestCompletion(), buildForecastQuery(), buildListQuery(), cancelVendorRequest(), createVendorRequest(), fetchAllForecastForSelection(), fetchForecast() (+38 more)
 
 ### Community 109 - "Queries"
 Cohesion: 0.04
@@ -1483,8 +1526,8 @@ Cohesion: 0.06
 Nodes (31): 0\. Golden Rules, 0a. Development Stage & DB Schema Policy, 10\. GCP Deployment, 11\. Definition of Done, 12\. Resolved Decisions, 13\. UI/UX & Brand, 14\. Backend Split: Transactional vs Batch (EOD), 15\. Where docs live (+23 more)
 
 ### Community 115 - "PksListPage.tsx"
-Cohesion: 0.05
-Nodes (82): base(), listPks(), submitVendorPks(), terminateVendorPks(), unterminateVendorPks(), updatePksReminder(), PksFilterBar(), PksFilterBarProps (+74 more)
+Cohesion: 0.07
+Nodes (43): PksFilterBar(), PksFilterBarProps, STATUS_LABEL, STATUS_OPTIONS, PksFormDialog(), onSubmit(), DialogState, PksListPage() (+35 more)
 
 ### Community 116 - "architect.md"
 Cohesion: 0.08
@@ -1500,47 +1543,47 @@ Nodes (3): formatValue(), SummaryCard(), SummaryCardProps
 
 ### Community 121 - "hierarki-pengguna-crown/src/App.jsx"
 Cohesion: 0.11
-Nodes (31): LegacyApp(), pickEditable(), domainOf(), DOMAINS, eligibility(), idr(), LEVEL_LABEL, levelOf() (+23 more)
+Nodes (32): LegacyApp(), pickEditable(), domainOf(), DOMAINS, eligibility(), idr(), LEVEL_LABEL, levelOf() (+24 more)
 
 ### Community 122 - "atm_assignments_admin.sql.go"
 Cohesion: 0.05
-Nodes (21): CheckAssignmentVendorBranchParams, CountATMAssignmentsAdminParams, GetATMAssignmentAdminByIDRow, GetATMPriceGroupRow, ListATMAssignmentsAdminParams, ListATMAssignmentsAdminRow, ListATMPackageOptionsParams, ListATMPackageOptionsRow (+13 more)
+Nodes (22): CheckAssignmentVendorBranchParams, CountATMAssignmentsAdminParams, GetATMAssignmentAdminByIDRow, GetATMPriceGroupRow, ListATMAssignmentsAdminParams, ListATMAssignmentsAdminRow, ListATMPackageOptionsParams, ListATMPackageOptionsRow (+14 more)
 
 ### Community 123 - "s11Env"
 Cohesion: 0.23
 Nodes (13): Actor, Service, s11NewEnv(), s11Ptr(), TestS11Property13Ownership(), TestS11Property14LimitsAndDedupe(), TestS11Property16AuditCompleteness(), TestS11Property16AuditFailure() (+5 more)
 
 ### Community 124 - "AllocationRows.tsx"
-Cohesion: 0.25
-Nodes (13): amountError(), capacityIssue(), denomLabel(), AllocationRowEditor(), AllocationTable(), CoverageSummary(), RowEditorProps, signed() (+5 more)
+Cohesion: 0.22
+Nodes (14): DenomCoverage, DraftRow, AllocationTable(), CoverageSummary(), RowEditorProps, signed(), vaultLabel(), DenomAmounts (+6 more)
 
 ### Community 126 - "DataTable.test.tsx"
 Cohesion: 0.50
 Nodes (3): testColumns, testData, TestRow
 
 ### Community 128 - "setupQuotaFixture"
-Cohesion: 0.07
-Nodes (41): Message, Querier, Recipients, Service, normalizeEmail(), optional(), resolveUsers(), validate() (+33 more)
+Cohesion: 0.14
+Nodes (24): Actor, pgx.Rows, pgx.Tx, pgx.TxOptions, VendorRequestService, seedTicket(), setupQuotaFixture(), TestIntegration_VisitQuota_ApproveDecrements() (+16 more)
 
 ### Community 129 - "vendor_parties.sql.go"
 Cohesion: 0.09
 Nodes (17): GetVendorOrderRow, ListRequestPartyAtmRowsRow, Queries, CountVendorOrdersParams, DecideVendorPartyParams, GetUserVendorScopeRow, GetVendorOrderParams, InsertVendorPartyEventParams (+9 more)
 
 ### Community 130 - "dsrUploadApi.ts"
-Cohesion: 0.08
-Nodes (18): DsrDetailDialog(), DsrDetailDialogProps, DsrConfirmResponse, DsrDailyPreview, DsrDailyRow, DsrDryRunResponse, DsrRencanaIsiPreview, DsrRencanaIsiRow (+10 more)
+Cohesion: 0.07
+Nodes (19): DsrDetailDialog(), DsrDetailDialogProps, DsrConfirmResponse, DsrDailyPreview, DsrDailyRow, DsrDryRunResponse, DsrRencanaIsiPreview, DsrRencanaIsiRow (+11 more)
 
 ### Community 131 - "ForecastBrowser.tsx"
 Cohesion: 0.08
 Nodes (26): BRAND_OPTIONS, DetailFilters, EMPTY_FILTERS, ForecastBrowser(), handleAtmIdChange(), handleDateChange(), handleFilterChange(), handleSelectAll() (+18 more)
 
-### Community 132 - "GetVendorPackageAdminByIDRow"
-Cohesion: 0.09
-Nodes (10): CountVendorPackagesAdminParams, GetVendorPackageAdminByIDRow, ListVendorPackagesAdminParams, ListVendorPackagesAdminRow, Queries, CreateVendorPackageAdminParams, CreateVendorPackageAdminRow, UpdateVendorPackageAdminParams (+2 more)
+### Community 132 - "vendor_package_admin.go"
+Cohesion: 0.06
+Nodes (30): CountVendorPackagesAdminParams, GetVendorPackageAdminByIDRow, ListVendorPackagesAdminParams, ListVendorPackagesAdminRow, Queries, fromGetPackageRow(), fromListPackageRow(), VendorPackage (+22 more)
 
-### Community 133 - "buildRouter"
+### Community 133 - "net/http.Handler"
 Cohesion: 0.04
-Nodes (87): routerDeps, buildRouter(), getenvDefault(), chi.Router, redis.Client, loadNotificationConfig(), main(), chi.Router (+79 more)
+Nodes (102): TestAdminAcmAreaHandler(), mountDsrLocationMapHandler(), TestAdminDsrLocationMapHandler(), TestAdminHolidayHandler(), TestAdminHolidayHandler_Import(), mountPksTypeHandler(), TestAdminPksTypeHandler(), TestAdminPksTypeHandler_NoToken_401() (+94 more)
 
 ### Community 140 - "useEodQueries.test.tsx"
 Cohesion: 0.11
@@ -1570,9 +1613,9 @@ Nodes (23): DeepSeek V4 Flash (`opencode/deepseek-v4-flash`), DeepSeek V4 Pro (`
 Cohesion: 0.07
 Nodes (18): CountATMsWithCashPosParams, CountCashposByTerminalParams, CountItmCashposParams, CountReplenishByTerminalParams, GetATMByTerminalIDRow, GetATMSummaryRow, ListATMsWithCashPosParams, ListATMsWithCashPosRow (+10 more)
 
-### Community 149 - "NewTokenService"
+### Community 149 - "Queries"
 Cohesion: 0.05
-Nodes (74): AccessTokenClaims, mockTokenBlacklist, RefreshTokenClaims, TokenConfig, TestAdminAcmAreaHandler(), mountDsrLocationMapHandler(), TestAdminDsrLocationMapHandler(), importRouter() (+66 more)
+Nodes (20): FailTimedOutExportJobsParams, FindActiveExportJobByHashParams, GetExportJobChunkParams, GetExportJobForUserParams, GetVendorBranchForVendorParams, InsertExportJobParams, ListExportJobsForUserParams, Queries (+12 more)
 
 ### Community 150 - "Architecture Decisions"
 Cohesion: 0.09
@@ -1584,31 +1627,31 @@ Nodes (37): Baseline coverage (unit + integration) — FR-C1, Catatan, Catatan (
 
 ### Community 153 - "PackagePricesPanel.tsx"
 Cohesion: 0.08
-Nodes (41): matchesFilters(), PackagePricesPanel(), confirmDisable(), PackagePricesPanelProps, STATUS_BADGE, berakhir, berlaku, daysFromToday() (+33 more)
+Nodes (40): matchesFilters(), PackagePricesPanel(), PackagePricesPanelProps, STATUS_BADGE, berakhir, berlaku, daysFromToday(), dijadwalkan (+32 more)
 
-### Community 154 - "VaultPlanDetail"
+### Community 154 - "Queries"
 Cohesion: 0.05
-Nodes (75): ListVaultCandidateVaultsRow, GetVaultPlanRow, ListVaultPlansForRequestRow, TestCashCountChecklistItemAdminService_Create(), TestCashCountChecklistItemAdminService_UpdateDisableEnable(), allocationTotals(), allocErr(), checkCoverage() (+67 more)
+Nodes (85): Queries, pgx.Tx, ListVaultCandidateVaultsRow, GetVaultPlanRow, ListVaultPlansForRequestRow, TestValidateFinalOrderAdjustment(), TestValidateFinalOrderAdjustmentProperty8(), ValidateFinalOrderAdjustment() (+77 more)
 
 ### Community 155 - "generate.py"
 Cohesion: 0.05
 Nodes (66): area_of(), build_context(), cell(), chain_start(), dedupe(), Endpoint, fe_calls(), fe_routes() (+58 more)
 
-### Community 156 - "VendorRequest"
-Cohesion: 0.11
-Nodes (27): VendorRequest, notifyRealizationDecision(), checkActor(), checkCompletionActor(), Actor, CompletionResultInput, VendorRequestService, VendorRequestDetail (+19 more)
+### Community 156 - "vendor_user_admin_test.go"
+Cohesion: 0.24
+Nodes (22): vuAudit, vuPool, vuTx, assertNoWrite(), errField(), pgx.Tx, lockedUser(), newVuQ() (+14 more)
 
 ### Community 157 - "replenish_classify/job.py"
-Cohesion: 0.16
-Nodes (26): classify(), _insert_no_order(), _itm_amounts(), _managing_branches(), _notify_late(), _per_ticket(), Any, Connection (+18 more)
+Cohesion: 0.07
+Nodes (50): classify(), _insert_no_order(), _itm_amounts(), _managing_branches(), _notify_late(), _per_ticket(), Any, Connection (+42 more)
 
 ### Community 158 - "admin-vendors/hooks.ts"
-Cohesion: 0.04
-Nodes (103): appendCommonParams(), createVendor(), createVendorBranch(), createVendorPackage(), createVendorPackagePrice(), createVendorPic(), createVendorVault(), disableVendor() (+95 more)
+Cohesion: 0.05
+Nodes (96): appendCommonParams(), createVendor(), createVendorBranch(), createVendorPackage(), createVendorPackagePrice(), createVendorPic(), createVendorVault(), disableVendor() (+88 more)
 
-### Community 159 - "vendor_package_admin.go"
-Cohesion: 0.15
-Nodes (20): fromGetPackageRow(), fromListPackageRow(), VendorPackage, VendorPackageCreatePayload, NewVendorPackageAdminService(), newVendorPackageFromRow(), baseVendorPackageCreatePayload(), int64ptr() (+12 more)
+### Community 159 - ".List"
+Cohesion: 0.33
+Nodes (7): chi.Router, NewAdminPksHandler(), optionalInt(), AdminPksHandler, PksListServicer, pksReminderBody, PksReminderServicer
 
 ### Community 161 - "crown-vendor-detail/src/data.js"
 Cohesion: 0.13
@@ -1622,37 +1665,37 @@ Nodes (28): toDefaultValues(), VendorPackageFormDialog(), onSubmit(), toNullable
 Cohesion: 0.07
 Nodes (26): A10. Kualitas & testing, A1. Dua aplikasi terpisah, A2. Stack, A3. Struktur kode, A4. Routing & guard, A5. Data fetching & state, A6. Kontrak API, A7. Design system (+18 more)
 
-### Community 168 - "AdminVendorPicHandler"
+### Community 168 - "TokenService"
+Cohesion: 0.06
+Nodes (41): AccessTokenClaims, LoginRequest, LoginResponse, RefreshTokenClaims, TokenConfig, Service, UserProfile, NewService() (+33 more)
+
+### Community 169 - "Queries"
 Cohesion: 0.07
-Nodes (24): parseOptionalIDParam(), atmToResponse(), chi.Router, chi.Router, NewAdminVendorPackageHandler(), packageToResponse(), chi.Router, NewAdminVendorPicHandler() (+16 more)
+Nodes (13): GetCashCountAreaAdminByIDRow, ListCashCountAreasAdminRow, ListCashCountRegionConflictsRow, Queries, NewCashCountAreaAdminRepository(), CreateCashCountAreaParams, CreateCashCountAreaRow, InsertCashCountAreaRegionParams (+5 more)
 
-### Community 169 - "AdminAcmAreaHandler"
-Cohesion: 0.17
-Nodes (8): acmAreaDetailJSON(), acmAreaJSON(), chi.Router, NewAdminAcmAreaHandler(), AcmAreaAdminServicer, acmAreaNameBody, AdminAcmAreaHandler, AuthContext
-
-### Community 170 - "NewOrchestrator"
-Cohesion: 0.24
-Nodes (23): NewOrchestrator(), stepStatuses(), submitInvoice(), TestOrchestrator_ApproveRejectErrorBranches(), TestOrchestrator_ApproverOnLeaveWithoutDelegateBlocksStep(), TestOrchestrator_DelegateActsWhileApproverOnLeave(), TestOrchestrator_FinalApproveAuditFailureIsReturned(), TestOrchestrator_MakerCannotActOnOwnRequest() (+15 more)
+### Community 170 - "PermissionEvaluator"
+Cohesion: 0.08
+Nodes (23): dsrLateError(), chi.Router, NewDsrLateHandler(), parseDsrLateFilter(), rejectCSVFormat(), writeBadRequest(), chi.Router, VendorOrderHandler (+15 more)
 
 ### Community 171 - "atm-portal/types.ts"
 Cohesion: 0.15
 Nodes (17): Tab, TabNavigationProps, TABS, AtmCashposParams, AtmCashposResponse, AtmPortalResponse, AtmProfileHistoryParams, AtmProfileTab (+9 more)
 
 ### Community 172 - "dsr_upload.go"
-Cohesion: 0.17
-Nodes (19): dailyRowErrorsToDto(), dailyRowsToDto(), dateOrNil(), DsrListUploadsParams, DsrSheetDetail, DsrSheetResult, DsrUploadListResult, DsrUploadResult (+11 more)
+Cohesion: 0.09
+Nodes (34): dailyRowErrorsToDto(), dailyRowsToDto(), dateOrNil(), redis.Client, DsrListUploadsParams, DsrService, DsrSheetDetail, DsrSheetResult (+26 more)
 
 ### Community 173 - "Plan: Kelolaan Cabang â†’ Vault/PIC/Paket per-Cabang (Vendor Detail)"
 Cohesion: 0.10
 Nodes (20): 1. Verifikasi Kontrak Sebelum Implementasi, 2. Backend: Filtering, Pagination, dan Integritas Scope, 3. Frontend: Data Layer, 4. Frontend: Navigasi, Dialog, dan Aksi, 5. Maker-Checker: Status, Konflik, dan Feedback, `api.ts`, Catatan, Dialog form per entity (+12 more)
 
 ### Community 174 - "User"
-Cohesion: 0.12
-Nodes (27): change(), Actor, CreateRequest, LockedUser, Service, Store, Tx, UpdateRequest (+19 more)
+Cohesion: 0.15
+Nodes (23): change(), Actor, CreateRequest, LockedUser, Service, Store, Tx, UpdateRequest (+15 more)
 
 ### Community 175 - "reports/cells.go"
-Cohesion: 0.10
-Nodes (36): assertScreenEqualsGolden(), screenDailyRow(), screenMismatchRow(), screenSummaryRow(), screenTripRow(), TestReportScreenEqualsFile(), assertWidth(), dailyLines() (+28 more)
+Cohesion: 0.06
+Nodes (56): assertScreenEqualsGolden(), screenDailyRow(), screenMismatchRow(), screenSummaryRow(), screenTripRow(), TestReportScreenEqualsFile(), assertWidth(), dailyLines() (+48 more)
 
 ### Community 176 - "store.ts"
 Cohesion: 0.11
@@ -1671,8 +1714,8 @@ Cohesion: 0.15
 Nodes (30): createDelegation(), createLeave(), CreateLeaveResponse, createPolicy(), getDelegations(), getLeaves(), getPolicies(), getUserHierarchy() (+22 more)
 
 ### Community 180 - "masterdata_import_confirm.go"
-Cohesion: 0.10
-Nodes (36): authorizeMasterDataMakerFor(), makerRolesFor(), marshalOrNilJSON(), marshalPayloadJSON(), validateMasterDataOp(), stageCashCountPic(), assignmentFields(), atmFields() (+28 more)
+Cohesion: 0.16
+Nodes (26): stageCashCountPic(), assignmentFields(), atmFields(), ATMAssignmentUpdatePayload, importEnv, ImportRowError, optInt64(), picFields() (+18 more)
 
 ### Community 181 - ".Get"
 Cohesion: 0.17
@@ -1682,37 +1725,37 @@ Nodes (15): Actor, pgx.Tx, AtmVisitQuotaView, VendorQuotaResetResult, UserRef, N
 Cohesion: 0.13
 Nodes (18): ALWAYS_ON, buildTree(), EntryRow(), EntryRowProps, errorMessage(), Fixed, fixedKind(), LOCKED (+10 more)
 
-### Community 183 - "Queries"
-Cohesion: 0.12
-Nodes (10): ListVaultPlansRow, Queries, IsAcmAreaMemberParams, ListAcmAreaMemberIDsByRoleParams, ListVaultPlanAtmsRow, ListVaultPlansParams, LockVaultPlanRow, SetVaultPlanStatusParams (+2 more)
+### Community 183 - "vendor_user_admin.go"
+Cohesion: 0.10
+Nodes (42): resolvedInput, TxAuditWriter, TxBeginner, VendorUserAdminService, vendorUserAudit, VendorUserReader, VendorUserRef, VendorUserTxQueries (+34 more)
 
-### Community 184 - "admin-atms/hooks.ts"
+### Community 184 - "changeRequest.ts"
 Cohesion: 0.04
-Nodes (73): ATMAssignment, ATMAssignmentSource, ATMPackageOption, createATM(), createATMAssignment(), CreateATMAssignmentPayload, disableATM(), enableATM() (+65 more)
+Nodes (74): ATMAssignment, ATMAssignmentSource, ATMPackageOption, createATM(), createATMAssignment(), CreateATMAssignmentPayload, disableATM(), enableATM() (+66 more)
 
 ### Community 185 - "Settings"
-Cohesion: 0.08
-Nodes (21): main(), Manual run of the 09:00 DSR-late notification (dsr-late-report FR5.1, FR5.7).…, BaseSettings, field_validator, Path, time, Settings, T (+13 more)
+Cohesion: 0.09
+Nodes (19): main(), Manual run of the 09:00 DSR-late notification (dsr-late-report FR5.1, FR5.7).…, BaseSettings, field_validator, Path, time, Settings, Execute failure detection with mutual exclusion (Property 17). (+11 more)
 
-### Community 199 - "Job"
+### Community 199 - "rbacHarness"
+Cohesion: 0.14
+Nodes (20): rbacRow, routePolicy, chi.Router, newWalkRouter(), policyFor(), TestRouteWalkPermissionMapping(), dialDevDB(), chi.Router (+12 more)
+
+### Community 200 - "VendorBranchAdminService"
 Cohesion: 0.06
-Nodes (57): Actor, ChunkIterator, Service, Job, jobFromRow(), strOrEmpty(), tsPtr(), allowed() (+49 more)
+Nodes (20): CountVendorBranchesAdminParams, GetVendorBranchAdminByIDRow, ListVendorBranchesAdminParams, ListVendorBranchesAdminRow, Queries, NewVendorBranchAdminRepository(), VendorBranchPayload, VendorBranchUpdatePayload (+12 more)
 
-### Community 200 - "Entry"
-Cohesion: 0.16
-Nodes (8): auditFailingOn, countingFailAudit, fakeAuditWriter, fakeAuditWriter, Entry, fakeAdminAuditWriter, fakeMasterDataAuditWriter, finishAudit
-
-### Community 201 - "settings.test.ts"
-Cohesion: 0.12
-Nodes (10): RbacDelegationsPage, rbacDelegationsRoute, RbacLeavesPage, rbacLeavesRoute, RbacPoliciesPage, rbacPoliciesRoute, RbacUsersPage, rbacUsersRoute (+2 more)
+### Community 201 - "CompanyPortal-Vite/src/routes/_protected.tsx"
+Cohesion: 0.08
+Nodes (16): ForbiddenError, ATM_USER, getMock, invalidateMock, ALL_DB_ROLES, NAV_KEYS, RbacDelegationsPage, rbacDelegationsRoute (+8 more)
 
 ### Community 202 - "000001_initial_schema.up.sql"
 Cohesion: 0.16
 Nodes (31): approval_requests, atm_dsr_rows, atm_dsr_uploads, atms, audit_logs, cit_dsr_uploads, cit_handover_evidences, cit_journals (+23 more)
 
 ### Community 203 - "NewUserAdminService"
-Cohesion: 0.17
-Nodes (31): NewUserAdminService(), TestUserAdminService_ServiceRoleRejected(), TestUserAdminService_Update_ServiceAccountNotFound(), activeUserRow(), ptrInt64(), TestConflictError_And_ReferenceError_ErrorStrings(), TestUserAdminService_Count_PassesThroughToRepo(), TestUserAdminService_Create_AuditFailureSurfacesError() (+23 more)
+Cohesion: 0.12
+Nodes (42): branchCall, TestUserAdminService_VendorBranch_Integration(), NewUserAdminService(), TestUserAdminService_ServiceRoleRejected(), TestUserAdminService_Update_ServiceAccountNotFound(), activeUserRow(), ptrInt64(), TestConflictError_And_ReferenceError_ErrorStrings() (+34 more)
 
 ### Community 204 - "Functional requirements"
 Cohesion: 0.10
@@ -1723,20 +1766,20 @@ Cohesion: 0.11
 Nodes (18): Alur & status, API (flat JSON, pola handler `backend/`), Data model (migrasi `027`), ⚠ Flagged (Sec 4 #7), FR1 — DSR: saldo akhir per vault per denom, FR2 — Master data: mapping lokasi DSR → vault, FR3 — Saldo & kapasitas branch vault, FR4 — Rekomendasi vault oleh ACM (+10 more)
 
 ### Community 206 - "github.com/jackc/pgx/v5/pgxpool.Pool"
-Cohesion: 0.10
-Nodes (67): anomalyBefore(), anomalyHarness(), testHelpers, TestCashCountAnomalyCategoryApplier_Lifecycle_Integration(), TestCashCountAnomalyCategoryApplier_Reject_Integration(), TestCashCountAnomalyCategoryApplier_Stale_Integration(), approveChange(), testHelpers (+59 more)
+Cohesion: 0.14
+Nodes (45): activePksID(), approvePksCreate(), approvePksReason(), changeStatus(), countAllPksAudits(), countInt(), testHelpers, loadPksRows() (+37 more)
 
-### Community 207 - "NewService"
-Cohesion: 0.38
-Nodes (12): NewService(), equalInts(), TestSend_DedupesUsersAndEmails(), TestSend_EmailFalseWritesNoOutbox(), TestSend_InsertErrorPropagates(), TestSend_NoRecipientsIsNotAnError(), TestSend_SkipsUnusedRecipientQueries(), TestSend_SMTPDisabledWritesSkipped() (+4 more)
+### Community 207 - "vuQ"
+Cohesion: 0.06
+Nodes (17): vuQ, vuReader, VendorUserOptions, CountVendorUsersAdminParams, GetVendorUserAdminByIDRow, InsertVendorUserAdminParams, InsertVendorUserVaultParams, ListActiveVaultsOfBranchParams (+9 more)
 
-### Community 208 - "pks_list.go"
-Cohesion: 0.07
-Nodes (37): CountPksAdminParams, GetVendorPksForUpdateRow, ListPendingPksChangesParams, ListPendingPksChangesRow, ListPksAdminParams, ListPksAdminRow, Queries, UpdateVendorPksRenewalDaysParams (+29 more)
+### Community 208 - "NewPermissionEvaluator"
+Cohesion: 0.12
+Nodes (28): TestHasPermission_DecisionComesOnlyFromMapping(), doTestRequest(), mountRequirePermission(), mountRequirePermissionKeys(), TestRequirePermission_EvaluatorError_InternalError(), TestRequirePermission_Mapped_PassesThrough(), TestRequirePermission_NoKeys_Panics(), TestRequirePermission_NotMapped_Forbidden() (+20 more)
 
-### Community 209 - "field.jsx"
-Cohesion: 0.11
-Nodes (21): Field(), FieldContent(), FieldDescription(), FieldError(), FieldGroup(), FieldLabel(), FieldLegend(), FieldSeparator() (+13 more)
+### Community 209 - "form.jsx"
+Cohesion: 0.23
+Nodes (10): FormControl, FormDescription, FormFieldContext, FormItem, FormItemContext, FormLabel, FormMessage, useFormField() (+2 more)
 
 ### Community 210 - "Eval Command"
 Cohesion: 0.12
@@ -1823,8 +1866,8 @@ Cohesion: 0.18
 Nodes (10): Coverage Improvement Plan, Coverage Report Analysis, Coverage Targets, [Function/Component Name], Low Coverage Files, Summary, Test Coverage Command, Test Generation (+2 more)
 
 ### Community 231 - "user_admin.go"
-Cohesion: 0.19
-Nodes (14): UserAdminRepo, UserAdminService, VendorOptionsReader, changesImmutable(), conflictFieldFromPgError(), AuditWriter, UpdateUserRequest, isUserAdminActor() (+6 more)
+Cohesion: 0.22
+Nodes (14): UserAdminRepo, UserAdminService, VendorOptionsReader, changesImmutable(), changesVendorScope(), conflictFieldFromPgError(), AuditWriter, UpdateUserRequest (+6 more)
 
 ### Community 232 - "Urutan kerja"
 Cohesion: 0.11
@@ -1950,37 +1993,41 @@ Nodes (3): Expanding the Oxlint configuration, React Compiler, React + TypeScrip
 Cohesion: 0.50
 Nodes (3): Behavior Notes, Instinct Status Command, Your Task
 
-### Community 263 - "RetryResult"
-Cohesion: 0.12
-Nodes (14): _demo(), _FakeSettings, Any, Path, ETL subprocess invocation for retry attempts (task 9.1). Generic over whichever…, Invokes ETL scripts via subprocess for retry attempts., Return the ETL script path for a given file type., Run the ETL script for the given file type and capture the result. extra_args… (+6 more)
+### Community 263 - "reportQ"
+Cohesion: 0.07
+Nodes (27): R, window(), ListDsrLateDailyParams, ListDsrLateDailyRow, ListDsrLateSummaryParams, ListDsrLateSummaryRow, Queries, ReplenishClassificationAmount (+19 more)
 
 ### Community 264 - "frontend-archive/src/features/replenishment/ReplenishmentScreen.tsx"
 Cohesion: 0.09
 Nodes (22): filterSchedules(), ReplenishmentSchedule, sortByStatusPriority(), STATUS_PRIORITY, columnHelper, columns, ReplenishmentScreen(), schedules (+14 more)
 
 ### Community 269 - "Queries"
-Cohesion: 0.04
-Nodes (33): ApprovalDelegation, ApprovalPolicy, ApprovalRequest, ApprovalStep, CreateApprovalPolicyParams, ListUserHierarchyRow, Queries, UpdateApprovalPolicyParams (+25 more)
+Cohesion: 0.05
+Nodes (29): ApprovalDelegation, ApprovalPolicy, ApprovalRequest, ApprovalStep, CreateApprovalPolicyParams, Queries, UpdateApprovalPolicyParams, ApprovalPolicy (+21 more)
 
-### Community 270 - "CashCountCategoryParam"
-Cohesion: 0.04
-Nodes (38): CreateCashCountCategoryParamsParams, Queries, GetCashCountChecklistItemAdminByIDRow, ListCashCountChecklistItemsAdminParams, Queries, CashCountCategoryParam, TestCashCountRepositories(), NewCashCountAnomalyCategoryAdminRepository() (+30 more)
+### Community 270 - "CommitFakeConn"
+Cohesion: 0.18
+Nodes (7): CommitFakeConn, DryRunCommitConsistencyTests, DryRunFixture, Dry-run one filled file. Returns (result, every `Validated` that read_validated…, Property 2: both paths see the same validation; commit writes iff there is no…, Property 5 on both upload paths (R7.1-7.3, R7.5)., VaultScopeUploadTests
+
+### Community 272 - "DsrUploadDialog.test.tsx"
+Cohesion: 0.50
+Nodes (4): confirmResponse, dryRunResponse, jsonResponse(), uploadAndPreview()
 
 ### Community 273 - "Urutan kerja"
 Cohesion: 0.11
 Nodes (17): B1 — SQL → `sqlc generate` (v1.31.1, fix `UserLeafe` → `UserLeave`, cek `git diff --stat internal/db/`), B2 — Master data vendor cabang (FR11), B3 — Nomor request per region (FR10), B4 — Tiket (FR1, FR2, FR6), B5 — Laporan selesai di tiket (FR9), B6 — Handler `handler/vendor_request_response.go`, Catatan implementasi (2026-10-08, sinkron dengan diff), D — Docs (+9 more)
 
-### Community 274 - "mountAuditLogHandler"
-Cohesion: 0.20
-Nodes (17): NewAuditLogHandler(), mountAuditLogHandlerWithAuth(), TestAuditLogHandler_AdminRole_Allowed(), TestAuditLogHandler_NonAdminRole_Forbidden(), TestAuditLogHandler_NoToken_Unauthorized(), mountAuditLogHandler(), sampleListItem(), TestAuditLogGetByID_NonIntegerID() (+9 more)
+### Community 274 - "CashCountCategoryParam"
+Cohesion: 0.06
+Nodes (26): CreateCashCountCategoryParamsParams, Queries, CashCountCategoryParam, TestCashCountRepositories(), NewCashCountAnomalyCategoryAdminRepository(), NewCashCountCategoryParamsAdminRepository(), CashCountCategoryParamsPayload, NewCashCountCategoryParamsAdminService() (+18 more)
 
 ### Community 275 - "compilerOptions"
 Cohesion: 0.07
 Nodes (29): compilerOptions, allowArbitraryExtensions, allowImportingTsExtensions, erasableSyntaxOnly, forceConsistentCasingInFileNames, jsx, lib, module (+21 more)
 
-### Community 276 - "test_eod_api.py"
-Cohesion: 0.12
-Nodes (13): access_token(), _AlwaysOkExecutor, call(), DsrProcessFilenameTest, EodApiTest, forged_token(), skipUnless, Router tests for both EOD APIs on import_jobs (.claude/sdlc/import-export-jobs… (+5 more)
+### Community 276 - "EodApiTest"
+Cohesion: 0.15
+Nodes (11): access_token(), call(), DsrProcessFilenameTest, EodApiTest, forged_token(), skipUnless, v1 superseded by v2, both through the helper., Task C: /process/dsr/{dry-run,commit} take a bare file name only (no DB needed:… (+3 more)
 
 ### Community 277 - "Requirements"
 Cohesion: 0.07
@@ -2003,12 +2050,12 @@ Cohesion: 0.12
 Nodes (16): description, name, private, scripts, build:company, build:vendor, dev, dev:all (+8 more)
 
 ### Community 282 - "backend/internal/handler/openapi_contract_test.go"
-Cohesion: 0.12
-Nodes (32): chi.Router, NewAdminPksHandler(), contractPksTypeCases(), contractCase, contractCases(), contractDetailFull(), contractDetailMinimal(), contractForecast() (+24 more)
+Cohesion: 0.14
+Nodes (27): contractPksTypeCases(), contractCase, contractCases(), contractDetailFull(), contractDetailMinimal(), contractForecast(), contractList(), contractOrderFull() (+19 more)
 
-### Community 283 - "notification/worker_test.go"
-Cohesion: 0.23
-Nodes (10): Worker, newTestWorker(), TestNewWorker_Defaults(), TestWorker_RunStopsOnCancel(), TestWorker_SendBatch(), TestWorker_TickKeepsRetryingPurgeAfterError(), TestWorker_TickPurgesOncePerDay(), TestWorker_TickWithoutMailerSendsNothing() (+2 more)
+### Community 283 - ".Get"
+Cohesion: 0.18
+Nodes (12): getRegionRowToResponse(), chi.Router, listRegionRowToResponse(), NewAdminRegionHandler(), parseRegionPageParams(), parseRegionStatusParam(), regionToResponse(), TestPageParsers_RejectAboveMaxPage() (+4 more)
 
 ### Community 284 - "Spec: Replenishment — realisasi pengisian ATM vs order (Phase 2.2c)"
 Cohesion: 0.11
@@ -2031,12 +2078,12 @@ Cohesion: 0.13
 Nodes (8): delegationsResponse, leavesResponse, mockUseDelegations, mockUseLeaves, mockUsePolicies, mockUseUserHierarchy, policiesResponse, usersResponse
 
 ### Community 289 - "Worker"
-Cohesion: 0.07
-Nodes (26): Entry, LoadWorkerConfig(), TestLoadWorkerConfig(), replicaErr(), failureMessage(), Querier, isRecoveryConflict(), NewWorker() (+18 more)
+Cohesion: 0.06
+Nodes (30): chi.Router, main(), mountExports(), TestMountExportsRoutesAndTimeouts(), LoadWorkerConfig(), TestLoadWorkerConfig(), NewPreviewer(), replicaErr() (+22 more)
 
-### Community 290 - "ImportBatchDialog.tsx"
-Cohesion: 0.08
-Nodes (31): getImportBatch(), ImportBatchChange, ImportBatchFilter, ImportBatchPage, IO_ENTITIES, IoEntity, listImportBatches(), retryApplyImport() (+23 more)
+### Community 290 - "NewATMAdminService"
+Cohesion: 0.05
+Nodes (52): CountATMsAdminParams, GetATMAdminByIDRow, ListATMsAdminParams, ListATMsAdminRow, ListLocationsForSelectRow, Queries, NewATMAdminRepository(), atmFromGetRow() (+44 more)
 
 ### Community 291 - "Spec: Pisah akun vendor per peran (vault vs pengisian ATM) + cakupan cabang di VendorPortal"
 Cohesion: 0.11
@@ -2046,9 +2093,9 @@ Nodes (17): API (flat JSON, pola handler `backend/`), Data model (migrasi `032_u
 Cohesion: 0.14
 Nodes (11): RbacDelegationsPage(), RbacLeavesPage(), CATEGORIES, filterCategories(), HubCard, HubCategory, HubGroup, matchesQuery() (+3 more)
 
-### Community 294 - "fakeImportRepo"
-Cohesion: 0.05
-Nodes (26): ExportATMAssignmentsBatchRow, ExportATMsBatchRow, ExportVendorBranchesBatchRow, ExportVendorPicsBatchRow, ExportVendorsBatchRow, ExportVendorVaultsBatchRow, Queries, R (+18 more)
+### Community 294 - "NewMasterDataExportRepository"
+Cohesion: 0.04
+Nodes (30): ExportATMAssignmentsBatchRow, ExportATMsBatchRow, ExportVendorBranchesBatchRow, ExportVendorPicsBatchRow, ExportVendorsBatchRow, ExportVendorVaultsBatchRow, Queries, ImportPackageKeysRow (+22 more)
 
 ### Community 295 - "MasterDataReviewDialog.tsx"
 Cohesion: 0.07
@@ -2060,23 +2107,23 @@ Nodes (24): For /graphify add and --watch, For /graphify query, For the commit h
 
 ### Community 297 - "vault-plan/api.ts"
 Cohesion: 0.11
-Nodes (20): KEY, PLAN_STATUS_LABELS, send(), client, TIER_LABELS, useVaultPlan(), useVaultPlanMutation(), useVaultPlans() (+12 more)
+Nodes (21): AllocationInput, KEY, PLAN_STATUS_LABELS, send(), client, useVaultCandidates(), useVaultPlan(), useVaultPlanMutation() (+13 more)
 
-### Community 298 - "Queries"
-Cohesion: 0.12
-Nodes (8): ListPksTypesRow, Queries, CreatePksTypeParams, GetPendingPksTypeChangeRow, LockPksTypeRow, LockPksTypeShareRow, UpdatePksTypeNameParams, VendorPksType
+### Community 298 - "VendorPksType"
+Cohesion: 0.05
+Nodes (25): VendorPksType, GetActiveVendorPksRow, GetPendingVendorPksChangesRow, GetVendorPksByIDRow, GetVendorPksVendorRow, Queries, NewPksTypeRepository(), T (+17 more)
 
 ### Community 301 - "vendor_pks_export_integration_test.go"
 Cohesion: 0.16
 Nodes (21): drawT93AsOf(), drawT93Filter(), drawT93Vendors(), Service, newT93Fix(), nilIfEmpty(), sptr(), t93Cells() (+13 more)
 
-### Community 304 - "time.ts"
-Cohesion: 0.22
-Nodes (16): CUTOFF_LABEL, OpsStatusStrip(), CIT_CUTOFF_WIB, cutoffState, formatHms(), formatOpsDate(), opsDateFmt, expectMatchesReference() (+8 more)
+### Community 304 - "vendor_request_response.go"
+Cohesion: 0.12
+Nodes (32): formatDatePtr(), NewAtmVisitQuotaHandler(), toAtmVisitQuotaResponse(), formatDate(), formatTimestamp(), formatTimestampPtr(), toAuditLogResponse(), toForecastResponse() (+24 more)
 
 ### Community 305 - "context.Context"
-Cohesion: 0.01
-Nodes (89): branchChildCounterAdapter, spySvc, mockBlacklist, mockUserRepository, stubRateLimiter, stubUserRepo, Actor, Preview (+81 more)
+Cohesion: 0.02
+Nodes (59): fakeUserAdminRepo, fakeVendorOptionsReader, mockBlacklist, mockUserRepository, stubRateLimiter, stubUserRepo, Querier, Queries (+51 more)
 
 ### Community 306 - "search"
 Cohesion: 0.07
@@ -2095,8 +2142,8 @@ Cohesion: 0.07
 Nodes (17): CountDsrUploadsByVendorParams, GetDsrUploadByChecksumRow, GetDsrUploadByIDForVendorParams, GetDsrUploadByIDForVendorRow, GetVendorByIDRow, ListDsrDailyRowErrorsRow, ListDsrDailyRowsRow, ListDsrRencanaIsiRowErrorsRow (+9 more)
 
 ### Community 310 - "ReplenishmentFilter"
-Cohesion: 0.12
-Nodes (23): T, goldenMismatchRows(), ptr(), wibAt(), TestVendorPksListMigration_RenewalDaysChecks(), classificationViews(), derefInt64(), Actor (+15 more)
+Cohesion: 0.11
+Nodes (25): T, goldenDailyRows(), goldenMismatchRows(), ptr(), wibAt(), classificationViews(), derefInt64(), Actor (+17 more)
 
 ### Community 311 - "tokenFor"
 Cohesion: 0.09
@@ -2106,9 +2153,9 @@ Nodes (51): NewApprovalHandler(), mountApprovalHandler(), TestApprovalHandler_Ap
 Cohesion: 0.13
 Nodes (12): areaLabel(), useRequestVaultDecision(), useRequestVaultReview(), VaultPlanDetail, RequestVaultPanel(), RequestVaultPanelProps, BRANCH, decide (+4 more)
 
-### Community 313 - "net/http.ResponseWriter"
+### Community 313 - "final_order.sql.go"
 Cohesion: 0.06
-Nodes (35): clearRefreshCookie(), chi.Router, NewAuthHandler(), setRefreshCookie(), vendorPermissionKeys(), FieldError, writeServiceUnavailable(), writeTooManyRequests() (+27 more)
+Nodes (26): ListAtmVaultsForBranchesRow, Queries, FinalOrder, ActorHasActiveAdjustmentParams, CountFinalOrderAtmLinesParams, DeactivateAdjustmentParams, FinalOrderAtmLine, GetActiveAdjustmentParams (+18 more)
 
 ### Community 314 - "RoleManagementPage"
 Cohesion: 0.16
@@ -2116,19 +2163,19 @@ Nodes (13): matchesQuery(), RoleManagementPage(), guardUnsaved(), handleSelect()
 
 ### Community 315 - "VendorRequestList.tsx"
 Cohesion: 0.10
-Nodes (22): STATUS_CONFIG, StatusBadge(), StatusBadgeProps, m, ROW, VENDOR_REQUEST_STATUSES, VendorRequestStatus, DEFAULTS (+14 more)
+Nodes (22): useVendorRequests(), STATUS_CONFIG, StatusBadge(), StatusBadgeProps, m, ROW, VENDOR_REQUEST_STATUSES, VendorRequestStatus (+14 more)
 
 ### Community 317 - "vendor_vault_admin.go"
-Cohesion: 0.10
-Nodes (19): ListVendorVaultsAdminParams, ListVendorVaultsAdminRow, pgx.Tx, numericFromDecimalPtr(), vaultNumerics(), VendorVault, VendorVaultPayload, VendorVaultUpdatePayload (+11 more)
+Cohesion: 0.05
+Nodes (24): CountVendorVaultsAdminParams, GetVendorVaultAdminByIDRow, ListVendorVaultsAdminParams, ListVendorVaultsAdminRow, Queries, VendorVault, VendorVaultPayload, VendorVaultUpdatePayload (+16 more)
 
 ### Community 318 - "mountVendorRequestHandler"
 Cohesion: 0.15
 Nodes (42): TestVendorRequestHandler_UpdateItemsAndRevise(), mountAtmVisitQuota(), TestAtmVisitQuotaHandler_ErrorMapping(), TestAtmVisitQuotaHandler_RoleGates(), TestVendorRequestHandler_CompletionRoutes(), NewVendorRequestHandler(), mountVendorRequestHandler(), TestVendorRequestHandler_Approve_SelfApprovalForbidden() (+34 more)
 
-### Community 319 - "numericToDecimalStringPtr"
-Cohesion: 0.10
-Nodes (28): AtmPortalService, ListCashposParams, ListCashposResult, numericToDecimalString(), rowToCashposRow(), computeReplenishmentStatus(), AtmPortalService, ATMProfileResult (+20 more)
+### Community 319 - "final_order.go"
+Cohesion: 0.09
+Nodes (37): GetFinalOrderByDateRow, InsertFinalOrderAreaLineParams, ListDmaaRowsForFileRow, ListVaultSaldoRow, TestIntegration_FinalOrderAdjust(), TestFinalOrderAdjust_OutsideWindow(), TestFinalOrderAdjust_RejectsBeforeDB(), q12Inputs() (+29 more)
 
 ### Community 320 - "Urutan kerja"
 Cohesion: 0.12
@@ -2150,33 +2197,33 @@ Nodes (13): EodMonitoringPage(), FILE, m, Q, PollingToggle(), PollingToggleProps
 Cohesion: 0.09
 Nodes (31): ApproveCompletionModal(), ApproveCompletionModalProps, atmsGoingOverQuota(), CompletionAtmTable(), ModalShellProps, ReportCompletionModal(), ReportCompletionModalProps, toCompletionPayload() (+23 more)
 
-### Community 325 - "importEnv"
-Cohesion: 0.22
-Nodes (8): canonicalPicRolesCell(), TestParsePicRoles(), boolCol(), importEnv, parsePicRoles(), requiredCols(), validateVendor(), isValidEmail()
+### Community 325 - "VendorActor"
+Cohesion: 0.08
+Nodes (32): civilDate(), RealizationRowInput, validateRealization(), validateRealizationRow(), Actor, DenomAmount, RequestVendorParties, VendorActor (+24 more)
 
 ### Community 326 - "Checklist verifikasi sebelum merge `dev1` → `main`"
 Cohesion: 0.08
 Nodes (23): 0. Persiapan (sekali di awal), 1. Alur order ATM (2.2a, 2.2b, 2.2d, 2.2c), 1a. Penetapan vault oleh ACM (2.2a, `cit-vault-select`), 1b. Kirim ke vendor (2.2b, `cit-send-vendor`), 1c. Pembagian akun vendor per peran dan cabang (2.2d, `vendor-party-scope`), 1d. Realisasi vs order (2.2c, `replenishment-realisasi`), 2. DSR (1.3, 2.3), 2a. Upload DSR vendor (1.3, `vendor-upload-dsr`) (+15 more)
 
 ### Community 327 - ".claude/CLAUDE.md"
-Cohesion: 0.09
-Nodes (14): Resolved Decisions — detailed log, GCP Deployment (0 -> Deployed), Business Rules & Requirements (URS v0.3 Phase 1), UI/UX & Brand (frontends only), AI-Native SDLC, Artifact chain (fill in order; commit each before starting the next), Artifact templates (what each file is for), Current features (+6 more)
+Cohesion: 0.08
+Nodes (15): Backend-exq deploy readiness (X.13, 2026-11-04), Development Progress — CMS2 Cash Management System, Feature notes, graphify-human feature map (X.11, 2026-11-04), Next Phase, Overview, pnpm 11.20.0 → 12.16.1 (X.12, 2026-11-03), User Session Lifetime (Absolute 1 Hour, Parameterized) (+7 more)
 
-### Community 328 - "SchedulerRetryTest"
-Cohesion: 0.16
-Nodes (4): DeadlineGuardTest, _FakePool, run_once refuses to run before the 09:00 WIB deadline of the report date…, SchedulerRetryTest
+### Community 328 - "button"
+Cohesion: 0.12
+Nodes (18): fg, font-size, hover-bg, padding-x, padding-y, button, $type, $value (+10 more)
 
 ### Community 329 - "VendorRequestCreate.tsx"
-Cohesion: 0.23
-Nodes (15): CreateVendorRequestPayload, VendorRequestCategory, VendorOption, VendorRequestCreateFields(), VendorRequestCreateFieldsProps, CATEGORY_OPTIONS, displayOrDash(), emptyManualItem() (+7 more)
+Cohesion: 0.25
+Nodes (14): VendorRequestCategory, VendorOption, VendorRequestCreateFields(), VendorRequestCreateFieldsProps, CATEGORY_OPTIONS, displayOrDash(), emptyManualItem(), formSchema (+6 more)
 
 ### Community 330 - "admin_approval_handler.go"
-Cohesion: 0.11
-Nodes (22): chi.Router, NewAdminApprovalHandler(), toDelegationResponse(), chi.Router, NewRbacListHandler(), toLeaveResponse(), toPolicyResponse(), validatePolicyRequest() (+14 more)
+Cohesion: 0.10
+Nodes (23): chi.Router, NewAdminApprovalHandler(), parseRange(), toDelegationResponse(), chi.Router, NewRbacListHandler(), toLeaveResponse(), toPolicyResponse() (+15 more)
 
 ### Community 331 - "toPgDate"
 Cohesion: 0.11
-Nodes (36): ListForecastForDateParams, ListForecastForDateRow, TestIntegration_VendorWideAssignment(), pgx.Tx, seedVendorWide(), TestIntegration_VendorWideAssignment_Applier(), TestIntegration_VendorWideAssignment_ForecastCountSummaryAndVendorResolver(), pgx.Tx (+28 more)
+Nodes (38): ListForecastForDateParams, ListForecastForDateRow, TestIntegration_VendorWideAssignment(), pgx.Tx, seedVendorWide(), TestIntegration_VendorWideAssignment_Applier(), TestIntegration_VendorWideAssignment_ForecastCountSummaryAndVendorResolver(), pgx.Tx (+30 more)
 
 ### Community 332 - "Spec: Modul notifikasi (in-app + email SMTP) — Phase 0.3"
 Cohesion: 0.12
@@ -2190,17 +2237,17 @@ Nodes (13): makeResponse(), makeRow(), mockApiGet, mockPagedDataset(), mockRows(
 Cohesion: 0.13
 Nodes (37): TestVendorVaultApplier_CisLimit_Integration(), TestVendorVaultApplier_Escrow_Integration(), approveAssignment(), approveATM(), assignmentFixture(), dbtx(), testHelpers, harness() (+29 more)
 
-### Community 335 - "atm_portal.go"
-Cohesion: 0.22
-Nodes (13): dateToTimePtr(), AtmPortalService, ListATMsParams, ListATMsResult, pgTimeToStringPtr(), TestRowToAtmWithCashPos_MoneyAsDecimalString(), rowToAtmWithCashPos(), timestampToTimePtr() (+5 more)
+### Community 335 - "NewAtmPortalService"
+Cohesion: 0.16
+Nodes (18): mustNumeric(), sampleCashposRow(), TestListCashpos_CountError(), TestListCashpos_Empty(), TestListCashpos_ForwardsFilters(), TestListCashpos_MapsAllFieldsAndDecimalStrings(), TestListCashpos_RepoError(), TestListCashpos_Validation() (+10 more)
 
 ### Community 336 - "test_design_system_mode.py"
-Cohesion: 0.07
-Nodes (24): _contrast_ratio(), _derive_dark_palette(), _filter_anti_patterns_for_mode(), _palette_is_dark(), _query_wants_dark(), WCAG relative luminance of a #RRGGBB string, or None if unparseable., True when a colors.csv row's Background is a dark surface., WCAG contrast ratio for two hex colors, or None if either is invalid. (+16 more)
+Cohesion: 0.06
+Nodes (27): _contrast_ratio(), _derive_dark_palette(), _filter_anti_patterns_for_mode(), _palette_is_dark(), _query_wants_dark(), WCAG relative luminance of a #RRGGBB string, or None if unparseable., True when a colors.csv row's Background is a dark surface., WCAG contrast ratio for two hex colors, or None if either is invalid. (+19 more)
 
-### Community 337 - "AdminVendorsPage.tsx"
-Cohesion: 0.04
-Nodes (45): listVendors(), toQueryString(), AdminVendorsPage(), confirmPendingAction(), SKELETON_ROW_KEYS, InfoTab(), PROFILE_FIELDS, vendor (+37 more)
+### Community 337 - "VendorDetailPage.tsx"
+Cohesion: 0.08
+Nodes (22): InfoTab(), PROFILE_FIELDS, vendor, PKS_BADGES, PKS_STATUS_BY_LABEL, PksStatusBadge(), PksStatusBadgeProps, pksStatusFromLabel() (+14 more)
 
 ### Community 338 - "Fase"
 Cohesion: 0.12
@@ -2215,16 +2262,16 @@ Cohesion: 0.39
 Nodes (8): load_rows(), main(), norm_paket(), norm_text(), norm_vendor(), Generate migrations 031 (vendor_packages) and 032 (atm_vendor_packages +…, Single-quote a string for SQL, escaping embedded quotes. None -> NULL., sql_str()
 
 ### Community 341 - "vendor_party.go"
-Cohesion: 0.13
-Nodes (32): VendorRequestVendorParty, ListRequestPartyVaultRowsRow, deref(), T, addDenom(), auditParties(), buildPartyContents(), cancelVendorParties() (+24 more)
+Cohesion: 0.16
+Nodes (27): VendorRequestVendorParty, ListRequestPartyVaultRowsRow, addDenom(), auditParties(), buildPartyContents(), DenomAmount, newPartyContent(), newPartyKeys() (+19 more)
 
 ### Community 342 - "ForecastView.tsx"
 Cohesion: 0.14
 Nodes (18): EnrichedForecastRecord, ForecastRecord, ScheduleEntry, columns, ForecastTable(), ForecastTableProps, priorityOrder, ForecastView() (+10 more)
 
 ### Community 343 - "newTestTokenService"
-Cohesion: 0.10
-Nodes (46): chain(), do(), errorCode(), TokenService, mustIssue(), mwClient(), TestProperty7_RevokedRotatedMisplacedRejected(), TestRequireClient_Errors() (+38 more)
+Cohesion: 0.19
+Nodes (29): chain(), do(), errorCode(), TokenService, mustIssue(), mwClient(), TestProperty7_RevokedRotatedMisplacedRejected(), TestRequireClient_Errors() (+21 more)
 
 ### Community 344 - "Plan: Harga Paket per Vendor FLM (desain ulang tabel paket)"
 Cohesion: 0.12
@@ -2234,21 +2281,21 @@ Nodes (15): 010_vendor_package_prices_data.sql — ditulis, belum dijalankan, At
 Cohesion: 0.08
 Nodes (50): public.approval_delegations, public.approval_policies, public.approval_requests, public.approval_steps, public.atm_denoms, public.atm_vendor_packages, public.atms, public.audit_logs (+42 more)
 
-### Community 346 - "command.jsx"
-Cohesion: 0.12
-Nodes (14): Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut() (+6 more)
+### Community 346 - "admin-pks/hooks.ts"
+Cohesion: 0.10
+Nodes (36): base(), listPks(), submitVendorPks(), terminateVendorPks(), unterminateVendorPks(), updatePksReminder(), PksFormDialogProps, COPY (+28 more)
 
 ### Community 347 - "Spec: Kuota kunjungan replenish per ATM + laporan selesai Vendor Request"
 Cohesion: 0.13
 Nodes (14): Acceptance criteria, Data model (migrasi baru `021_atm_visit_quota.sql`; nama tabel diajukan ke CLAUDE.md Sec 3, grup ATM), Definisi, FR1 — State machine Vendor Request: laporan selesai, FR2 — Sisa kunjungan per ATM, FR3 — Log kunjungan + pembatalan, FR4 — Reset kuota, FR5 — API (flat JSON, pola handler ATM tetangga) (+6 more)
 
 ### Community 348 - "newVendorOrderFixture"
-Cohesion: 0.07
-Nodes (43): NewRepository(), TestRepository_WriteReadTopology(), TestIntegration_VaultPlan_Guards(), vaultPlanFixture, line(), newVaultPlanFixture(), TestIntegration_VaultPlan_CapacityAndTicketsAcrossRequests(), TestIntegration_VaultPlan_FullFlow() (+35 more)
+Cohesion: 0.08
+Nodes (40): TestIntegration_VaultPlan_Guards(), vaultPlanFixture, line(), newVaultPlanFixture(), TestIntegration_VaultPlan_CapacityAndTicketsAcrossRequests(), TestIntegration_VaultPlan_FullFlow(), TestIntegration_VaultPlan_RoleScopeAndStateGuards(), deleteVendorUsers() (+32 more)
 
 ### Community 349 - "VaultPlanDetail.tsx"
-Cohesion: 0.20
-Nodes (21): rows(), coverageOf(), DenomCoverage, DraftRow, emptyRow(), filledAmounts(), REASON_MAX, REASON_MIN (+13 more)
+Cohesion: 0.22
+Nodes (19): rows(), amountError(), capacityIssue(), coverageOf(), denomLabel(), emptyRow(), filledAmounts(), REASON_MAX (+11 more)
 
 ### Community 350 - "RoleManagementPage.tsx"
 Cohesion: 0.18
@@ -2262,13 +2309,13 @@ Nodes (15): AttentionItem, AttentionPanel(), categoryStyles, iconMap, DashboardS
 Cohesion: 0.05
 Nodes (43): Arbitrary Values, Aspect Ratio, Background Colors, Border Color, Border Radius, Border Style, Border Width, Borders (+35 more)
 
-### Community 353 - "integrationTx"
+### Community 353 - "field.jsx"
 Cohesion: 0.08
-Nodes (37): pgx.Tx, integrationTx(), TestMasterDataImportBatchRepository(), ImportBatch, pgx.Tx, T, historyPtr(), newHistoryFixture() (+29 more)
+Nodes (28): ButtonGroup(), ButtonGroupSeparator(), ButtonGroupText(), buttonGroupVariants, Field(), FieldContent(), FieldDescription(), FieldError() (+20 more)
 
-### Community 354 - "VendorBranchAdminService"
-Cohesion: 0.06
-Nodes (21): CountVendorBranchesAdminParams, GetVendorBranchAdminByIDRow, ListVendorBranchesAdminParams, ListVendorBranchesAdminRow, Queries, DecimalStringPtr(), VendorBranchPayload, VendorBranchUpdatePayload (+13 more)
+### Community 354 - "DsrLocationMapsPanel.tsx"
+Cohesion: 0.12
+Nodes (20): DsrLocationMapsPanel(), run(), Editing, MapDialog(), mutate, base(), DsrLocationMap, keys() (+12 more)
 
 ### Community 357 - "Slices (urutan kerja)"
 Cohesion: 0.13
@@ -2278,9 +2325,9 @@ Nodes (14): Alternatif tidak diambil, Plan: Penetapan branch vault per ATM oleh 
 Cohesion: 0.11
 Nodes (17): API (flat JSON, handler `backend/` yang ada), Dari intent (accepted 2026-11-06), Data model (migrasi `038_vendor_cis_limit.sql`, file belum dibuat), ⚠ Flagged (Sec 4 #7), FR1 — Limit CIS per area vault vendor (A1, A2, A3, intent #1), FR2 — Nomor escrow per vault (A2, Q7 ditinjau, intent #4), FR3 — Peran PIC `bm` / Branch Manager (intent #2), FR4 — Layar Detail inquiry Limit CIS (intent #3, #4, #7) (+9 more)
 
-### Community 362 - "time.Duration"
-Cohesion: 0.15
-Nodes (17): NewJanitor(), newJanitor(), testJanitor(), TestJanitorDefaults(), TestJanitorRun_CancelledCtxDoesNothing(), TestJanitorRun_InitialTickIsImmediate(), TestJanitorRun_InitialTickThenTickerThenStop(), TestJanitorTick_FailingStepDoesNotStopOthers() (+9 more)
+### Community 362 - "testJanitor"
+Cohesion: 0.23
+Nodes (12): NewJanitor(), newJanitor(), testJanitor(), TestJanitorDefaults(), TestJanitorRun_CancelledCtxDoesNothing(), TestJanitorRun_InitialTickIsImmediate(), TestJanitorRun_InitialTickThenTickerThenStop(), TestJanitorTick_FailingStepDoesNotStopOthers() (+4 more)
 
 ### Community 363 - "Slices (urutan kerja)"
 Cohesion: 0.13
@@ -2298,9 +2345,9 @@ Nodes (14): Alternatif tidak diambil, B1 — SQL (`backend/queries/vendor_reques
 Cohesion: 0.11
 Nodes (17): 1. Go Workspace & Module Layout (Sec 3), 2.1 Arsitektur Berlapis (Layered, bukan satu package per domain), 2.2 Cakupan Domain Logis (Buat HANYA domain berikut kecuali diminta), 2.3 Standar Kode Go & Design Patterns (Kiro Steering Sync), 2. Layering & Logical Domain Scope (`backend/internal/`), 3. Always-On Business Rules & NFRs (Sec 3a), 4.1 Layout `backend_python/`, 4.2 Kontrak & Operasional Python EOD (+9 more)
 
-### Community 368 - "NewRedisTokenBlacklist"
-Cohesion: 0.17
-Nodes (17): RedisTokenBlacklist, TokenBlacklist, redis.Client, TokenService, newTestTokenServiceWithRedis(), TestProperty_Session_BlacklistPreventsTokenReuse(), TestProperty_Session_IdempotentLogout(), blacklistKey() (+9 more)
+### Community 368 - "AdminVendorPicHandler"
+Cohesion: 0.36
+Nodes (5): chi.Router, NewAdminVendorPicHandler(), AdminVendorPicHandler, VendorPicAdminServicer, VendorPicRoleSetter
 
 ### Community 369 - "Spec: `import_jobs` — satu registry file ingest (menyatukan `retry_file_tracking`)"
 Cohesion: 0.13
@@ -2310,13 +2357,13 @@ Nodes (14): Acceptance (tiap baris → test di `tests.md`), API surface, Data mo
 Cohesion: 0.13
 Nodes (14): Catatan implementasi, Fase 1 — Parameter, Fase 2 — Token service (`pkg/auth`), Fase 3 — Handler, Fase 4 — Frontend (kedua portal), Fase 5 — Test & tutup, Inti perubahan (satu paragraf), Keputusan (2026-09-21) (+6 more)
 
-### Community 371 - "New"
-Cohesion: 0.05
-Nodes (60): Queries, New(), activeUserIDs(), countFor(), pgx.Tx, integrationTx(), TestIntegration_PurgeDeletesOnlyOldRows(), TestIntegration_RepositoryScopesToOwner() (+52 more)
+### Community 371 - "propertyTestPool"
+Cohesion: 0.26
+Nodes (20): keys(), TestListATMs_DateValidation(), TestProperty_DateRangeFilterCorrectness(), TestProperty4_StatusFilterCorrectness(), TestProperty5_ActiveOnlyInvariant(), TestPreservation_CascadeDeletesReplenishRowsWithFile(), TestPreservation_GetLastUpdated_NoRecordsReturnsNoRows(), TestPreservation_GetLastUpdated_ReturnsGlobalMostRecentRecord() (+12 more)
 
 ### Community 377 - "vault_allocations.sql.go"
-Cohesion: 0.09
-Nodes (18): ListVaultAllocatedTotalsRow, ListVaultPlanAllocationsRow, ListVaultSaldoRow, Queries, allocatedByVault(), TestVaultCapacity(), vaultSaldoFromRow(), loadVaultMetrics() (+10 more)
+Cohesion: 0.11
+Nodes (13): ListVaultAllocatedTotalsRow, ListVaultPlanAllocationsRow, Queries, CreateMissingVaultPlansByRegionParams, CreateMissingVaultPlansByRegionRow, InsertVaultAllocationAmountParams, InsertVaultAllocationParams, ListRequestOrderTotalsRow (+5 more)
 
 ### Community 378 - "slide_search_core.py"
 Cohesion: 0.08
@@ -2326,41 +2373,41 @@ Nodes (36): format_context(), format_result(), main(), Format a single search re
 Cohesion: 0.13
 Nodes (17): GetApiClientByClientIDRow, Queries, ApiClient, ApiClient, grants, net/netip.Prefix, CreateApiClientParams, CreateApiClientRow (+9 more)
 
-### Community 384 - "MasterDataIOPage.tsx"
-Cohesion: 0.16
-Nodes (13): MasterDataIOPage(), onKeyDown(), panelId(), tabId(), TABS, confirm, downloadTemplate, dryRun (+5 more)
+### Community 384 - ".conn"
+Cohesion: 0.19
+Nodes (3): DeadlineGuardTest, _FakePool, SchedulerRetryTest
 
 ### Community 385 - "useAdminUsersUrlState.ts"
 Cohesion: 0.18
 Nodes (11): AdminUsersPage(), navigateMock, searchState, ADMIN_USERS_SEARCH_SCHEMA, AdminUsersSearchParams, DEFAULTS, omitDefaults(), parseParams() (+3 more)
 
-### Community 386 - "Params"
+### Community 386 - "exports_handler.go"
 Cohesion: 0.10
-Nodes (37): Params, ReportParams, actorFrom(), chi.Router, ExportsHandler, NewExportsHandler(), nilIfEmpty(), parseBranch() (+29 more)
+Nodes (35): actorFrom(), chi.Router, ExportsHandler, NewExportsHandler(), nilIfEmpty(), parseBranch(), parseCashCountPics(), parseGlobal() (+27 more)
 
 ### Community 387 - "Queries"
 Cohesion: 0.21
 Nodes (7): Queries, CountHolidaysAdminParams, CreateHolidayParams, ListHolidaysAdminParams, SetHolidayActiveParams, UpdateHolidayNameParams, Holiday
 
-### Community 388 - "Queries"
-Cohesion: 0.07
-Nodes (37): Writer, marshalOrNil(), NewWriter(), TestWriter_Write(), TestWriter_Write_NilBeforeAfter(), TestWriter_WriteTx(), Queries, pgx.Tx (+29 more)
+### Community 388 - "VendorRequest"
+Cohesion: 0.09
+Nodes (32): VendorRequest, createVaultPlans(), Actor, resetVaultPlansForReapproval(), notifyRealizationDecision(), Actor, VendorRequestService, VendorRequestDetail (+24 more)
 
-### Community 389 - "pendingApprovalMessage"
-Cohesion: 0.04
-Nodes (66): BranchesPanel(), confirmPendingAction(), BranchesPanelProps, DsrLocationMapsPanel(), run(), Editing, MapDialog(), mutate (+58 more)
+### Community 389 - "PicsPanel.tsx"
+Cohesion: 0.06
+Nodes (47): BranchesPanel(), BranchesPanelProps, money(), PackagesPanel(), confirmDisable(), PackagesPanelProps, tierLabel(), PendingCreatesList() (+39 more)
 
 ### Community 390 - "writeError"
-Cohesion: 0.08
-Nodes (27): parsePathID(), parseRange(), assignmentToResponse(), chi.Router, writeImportError(), changeRequestAcceptedResponse(), chi.Router, chi.Router (+19 more)
+Cohesion: 0.07
+Nodes (27): parsePathID(), isServiceAccount(), changeRequestAcceptedResponse(), NewAdminVendorBranchHandler(), chi.Router, chi.Router, ApprovalHandler, parseApprovalRequestID() (+19 more)
 
 ### Community 391 - "rbac-settings/types.ts"
 Cohesion: 0.18
 Nodes (11): ROLE_ICON, RoleBadge(), RoleBadgeProps, ADMIN_ROLES, BadgeVariant, decimalAmount, nullablePositiveInt, PolicyFormInput (+3 more)
 
-### Community 392 - "Kind"
+### Community 392 - "DefaultProducers"
 Cohesion: 0.10
-Nodes (34): Kind, Querier, p33Cases(), p33PicIDs(), p33Previewer(), TestP33CountAndPageShareOneSnapshot(), TestP33CountEqualsProducedRows(), TestP33PagingWalkMatchesProduce() (+26 more)
+Nodes (33): Querier, p33Cases(), p33PicIDs(), p33Previewer(), TestP33CountAndPageShareOneSnapshot(), TestP33CountEqualsProducedRows(), TestP33PagingWalkMatchesProduce(), TestP33PicScopes() (+25 more)
 
 ### Community 393 - "EnrichedDsrRecord"
 Cohesion: 0.16
@@ -2375,8 +2422,8 @@ Cohesion: 0.10
 Nodes (17): AtmCashposTableProps, CashposProfileTable(), CashposProfileTableProps, DENOM_FIELDS, DENOMINATIONS, denomKey(), PAGE_SIZE_OPTIONS, PaginationControls() (+9 more)
 
 ### Community 396 - "fakeQ"
-Cohesion: 0.04
-Nodes (46): Querier, R, propPage(), propRow(), propSetup(), propTable(), TestProperty1PreviewPagesEqualFile(), TestProperty3KeysetPageBounded() (+38 more)
+Cohesion: 0.05
+Nodes (38): Querier, R, propPage(), propRow(), propSetup(), propTable(), TestProperty1PreviewPagesEqualFile(), TestProperty3KeysetPageBounded() (+30 more)
 
 ### Community 397 - "Spec: IP client tepercaya / anti-spoof `X-Forwarded-For` (QC F13)"
 Cohesion: 0.14
@@ -2406,17 +2453,17 @@ Nodes (6): toDefaultValues(), UserForm(), buildUserFormSchema(), userFormBaseSch
 Cohesion: 0.17
 Nodes (12): 1. Decisions taken (FSD replaces URS), 2. Files changed, 3. Proposed schema (NOT approved, NOT migrated), 4. Open questions (for BA / product owner), 5. Not yet handled from the FSD, 5a. Answered 2026-10-05 (blockers for PKS + Limit CIS), 6. Suggested next steps, 7.1 New requirements (+4 more)
 
-### Community 404 - "Queries"
-Cohesion: 0.18
-Nodes (6): Queries, CashCountAnomalyCategory, CreateCashCountAnomalyCategoryParams, CreateCashCountAnomalyCategoryRow, UpdateCashCountAnomalyCategoryParams, UpdateCashCountAnomalyCategoryRow
+### Community 404 - "FakeCursor"
+Cohesion: 0.13
+Nodes (3): CommitFakeCursor, FakeCursor, Adds the queries of dry_run_file and _upsert_upload on top of the vault ones.
 
-### Community 405 - "item.jsx"
-Cohesion: 0.18
-Nodes (12): Item(), ItemActions(), ItemContent(), ItemDescription(), ItemFooter(), ItemGroup(), ItemHeader(), ItemMedia() (+4 more)
+### Community 405 - "VendorUserAdminHandler"
+Cohesion: 0.20
+Nodes (8): chi.Router, T, NewVendorUserAdminHandler(), nonNil(), vendorUserActor(), VendorUserAdminHandler, VendorUserAdminServicer, vendorUserRequestBody
 
 ### Community 407 - "testing.T"
 Cohesion: 0.02
-Nodes (194): TestNoExtRoutesInBackendOrExq(), TestMigration035KindConstraints(), TestMigration037VendorPksKind(), readFixture(), TestGet_LeakedRow_NotFound(), TestGet_NonPositiveID_NotFound_NoDBCall(), TestGet_Ownership(), TestList_DropsLeakedRows() (+186 more)
+Nodes (163): TestNoExtRoutesInBackendOrExq(), TestMigration035KindConstraints(), TestMigration037VendorPksKind(), readFixture(), TestGet_LeakedRow_NotFound(), TestGet_NonPositiveID_NotFound_NoDBCall(), TestGet_Ownership(), TestList_DropsLeakedRows() (+155 more)
 
 ### Community 408 - "3. Rencana Implementasi (setelah keputusan di atas dikonfirmasi)"
 Cohesion: 0.14
@@ -2458,9 +2505,9 @@ Nodes (4): Catatan / open questions, Daftar report, Feature Flow — Validasi Re
 Cohesion: 0.40
 Nodes (4): Aturan, Catatan / open questions, Feature Flow — Cash Count Selektif Mesin, Flow
 
-### Community 418 - "formatTimestamptz"
-Cohesion: 0.06
-Nodes (32): createUserRowToResponse(), formatTimestamptz(), getUserRowToResponse(), chi.Router, isServiceAccount(), listUserRowToResponse(), NewAdminUserHandler(), parsePageParams() (+24 more)
+### Community 418 - "writeJSON"
+Cohesion: 0.05
+Nodes (50): parseOptionalIDParam(), atmToResponse(), chi.Router, NewAdminATMHandler(), chi.Router, masterDataChangeToResponse(), NewAdminMasterDataChangeHandler(), createUserRowToResponse() (+42 more)
 
 ### Community 419 - "Slices (urutan kerja; satu commit per slice, NFR4)"
 Cohesion: 0.15
@@ -2491,8 +2538,8 @@ Cohesion: 0.16
 Nodes (12): SKELETON_ROW_KEYS, UserFormProps, UserFormDialog(), UserFormDialogProps, UsersTable(), UsersTableProps, control(), createMutateAsync (+4 more)
 
 ### Community 435 - "github.com/jackc/pgx/v5/pgtype.Timestamptz"
-Cohesion: 0.01
-Nodes (261): R, window(), ListDsrLateDailyParams, ListDsrLateDailyRow, ListDsrLateSummaryParams, ListDsrLateSummaryRow, Queries, AcmArea (+253 more)
+Cohesion: 0.02
+Nodes (212): AcmArea, AcmAreaBranch, AcmAreaMember, AcmAreaRegion, ApiClient, ApprovalDelegation, ApprovalPolicy, ApprovalRequest (+204 more)
 
 ### Community 436 - "3. Canonical DB Logical Groups & Table Map (Sec 3)"
 Cohesion: 0.14
@@ -2503,28 +2550,28 @@ Cohesion: 0.13
 Nodes (15): filterExceptions(), matchesExceptionType(), matchesSeverity(), ReconciliationException, columnHelper, columns, data, exceptionTypeOptions (+7 more)
 
 ### Community 438 - "cash-count-parameters/api.ts"
-Cohesion: 0.06
-Nodes (57): AnomalyDialog(), AnomalyTab(), AnomalyCategory, AnomalyCreate, AnomalyUpdate, AreaCreate, AreaUpdate, CashCountArea (+49 more)
+Cohesion: 0.07
+Nodes (56): AnomalyDialog(), AnomalyTab(), AnomalyCategory, AnomalyCreate, AnomalyUpdate, AreaCreate, AreaUpdate, CashCountArea (+48 more)
 
-### Community 440 - "actorFromRequest"
-Cohesion: 0.14
-Nodes (13): chi.Router, holidayID(), chi.Router, NewNotificationHandler(), parseBoundedInt(), parseOptionalBool(), actorFromRequest(), AdminHolidayHandler (+5 more)
+### Community 440 - "VendorPksAdminService"
+Cohesion: 0.16
+Nodes (14): TestUpdateReminder_RoleGuard(), TestValidateRenewalDays_Property(), NewVendorPksAdminService(), parseVendorPksDate(), validateRenewalDays(), validateVendorPksCreate(), validateVendorPksText(), validateVendorPksWod() (+6 more)
 
-### Community 441 - "scripts/core.py"
-Cohesion: 0.08
-Nodes (40): _contains_phrase(), _domain_keywords(), _exact_match_diagnostic(), _exact_row_identity(), _file_signature(), _get_bm25(), _legacy_successor_guidance(), _load_csv() (+32 more)
+### Community 441 - "search"
+Cohesion: 0.05
+Nodes (48): _contains_phrase(), _domain_keywords(), _exact_match_diagnostic(), _exact_row_identity(), _file_signature(), _get_bm25(), _legacy_successor_guidance(), _load_csv() (+40 more)
 
-### Community 442 - "userrules_test.go"
-Cohesion: 0.17
-Nodes (10): IsValidEmail(), IsVendorRole(), TestConflictFieldFromConstraint(), TestErrorStrings(), TestIsPrivileged(), TestIsValidEmail(), TestIsVendorRole(), TestNilIfEmpty() (+2 more)
+### Community 442 - "search_stack"
+Cohesion: 0.07
+Nodes (12): _exact_stack_identifier(), Resolve a standalone API identifier even when its BM25 IDF is low., Search stack-specific guidelines, search_stack(), _valid_max_results(), _rows(), TestNativeDesktopStackFreshness, read_rows() (+4 more)
 
 ### Community 443 - "Brand Guidelines v1.0"
 Cohesion: 0.05
 Nodes (37): 1. Color Palette, 2. Typography, 3. Logo Usage, 4. Voice & Tone, 5. Imagery Guidelines, 6. Design Components, Accessibility, AI Image Generation (+29 more)
 
-### Community 444 - "VendorBranchEditPage.tsx"
-Cohesion: 0.05
-Nodes (48): ATMsPanel(), ATMsPanelProps, locationLabel(), activeATM, inactiveATM, useBranchATMsMock, PKS_BADGES, PKS_STATUS_BY_LABEL (+40 more)
+### Community 444 - "pendingApprovalMessage"
+Cohesion: 0.07
+Nodes (35): confirmPendingAction(), confirmDisable(), confirmPendingAction(), ACTIVE_REGIONS, RegionCodeSelect(), RegionCodeSelectProps, confirmPendingAction(), toDefaultValues() (+27 more)
 
 ### Community 445 - "Implementation Plan: Company Portal Login Revamp"
 Cohesion: 0.09
@@ -2566,9 +2613,9 @@ Nodes (11): Bukti selesai, Di luar plan, Plan: IP client tepercaya / anti-spoof 
 Cohesion: 0.17
 Nodes (11): Di luar plan, Langkah per slice (sama setiap slice), Plan: Coverage frontend naik ke 80% (FE-13), Pola test (dipakai ulang, tanpa dependency baru), Risiko, Slice C0 — Config + threshold baseline, Slice C1 — Auth + API client, Slice C2 — Maker-checker + admin (CP) (+3 more)
 
-### Community 460 - ".Apply"
-Cohesion: 0.16
-Nodes (15): TestDigitsOrFallback(), TestMapPriceAndPackageDBError(), TestVendorPackagePriceApplier_RejectsBadChanges(), pgx.Tx, mapPackageDBError(), digitsOrFallback(), pgx.Tx, mapPriceDBError() (+7 more)
+### Community 460 - "ATMsPanel.tsx"
+Cohesion: 0.29
+Nodes (8): ATMsPanel(), ATMsPanelProps, locationLabel(), activeATM, inactiveATM, useBranchATMsMock, useBranchATMs(), ManagedATM
 
 ### Community 461 - "Intent: Nomor tiket replenish per ATM"
 Cohesion: 0.17
@@ -2582,17 +2629,17 @@ Nodes (3): public.branch_coverage_areas, public, public.vendor_branches
 Cohesion: 0.06
 Nodes (24): Item lintas-fitur (tidak terikat fase), Phase 0 — Fondasi infrastruktur ✅ SELESAI (0.4, 0.5 ditunda), Phase 1 — Tutup pekerjaan yang berjalan ✅ SELESAI (bagian otomatis), Phase 3 — Finance (invoicing trip) — ⏳ masuk scope 2026-11-12, Phase 4 — Integrasi (rekonsiliasi escrow) — 🅿 diparkir, Phase 5 — Cash count — ⏳ masuk scope 2026-11-12, Phase 6 — Sisa CIT — 🅿 diparkir, Phase 7 — EOD — 🅿 diparkir (+16 more)
 
-### Community 483 - "producers_report.go"
-Cohesion: 0.07
-Nodes (43): amountMismatchFn(), datePtr(), derefStr(), dsrDailyFn(), dsrSummaryFn(), dsrWindow(), emitMismatchPage(), Querier (+35 more)
+### Community 483 - "time.Time"
+Cohesion: 0.06
+Nodes (56): finalOrderConfig, failingAvailability, fakeAvailabilityRepository, loadFinalOrderConfig(), parseClock(), parseClockValue(), amountMismatchFn(), datePtr() (+48 more)
 
 ### Community 485 - "net/http/httptest.ResponseRecorder"
-Cohesion: 0.07
-Nodes (53): LocalProvider, NewLocalProvider(), hashPassword(), TestLocalProvider_Authenticate_NilPasswordHash(), TestLocalProvider_Authenticate_RepoError(), TestLocalProvider_Authenticate_UserNotFound(), TestLocalProvider_Authenticate_ValidPassword(), TestLocalProvider_Authenticate_WrongPassword() (+45 more)
+Cohesion: 0.09
+Nodes (40): LocalProvider, NewLocalProvider(), hashPassword(), TestLocalProvider_Authenticate_NilPasswordHash(), TestLocalProvider_Authenticate_RepoError(), TestLocalProvider_Authenticate_UserNotFound(), TestLocalProvider_Authenticate_ValidPassword(), TestLocalProvider_Authenticate_WrongPassword() (+32 more)
 
 ### Community 486 - "exportFormParts.tsx"
-Cohesion: 0.12
-Nodes (21): isApiError(), isTooManyExports(), BranchSelect(), fromValue(), LIST_PARAMS, PickerProps, RequestError(), STATUS_OPTIONS (+13 more)
+Cohesion: 0.18
+Nodes (15): isApiError(), isTooManyExports(), BranchSelect(), fromValue(), LIST_PARAMS, PickerProps, RequestError(), STATUS_OPTIONS (+7 more)
 
 ### Community 487 - "Spec: Pilihan sumber paket pada Kelolaan ATM (paket khusus cabang vs paket vendor-wide)"
 Cohesion: 0.18
@@ -2610,9 +2657,9 @@ Nodes (6): client, ITEMS, Method, Mutation, Query, RESULTS
 Cohesion: 0.05
 Nodes (37): $type, $value, background, destructive, destructive-foreground, foreground, muted, muted-foreground (+29 more)
 
-### Community 491 - "5-cash-count/README.md"
-Cohesion: 0.09
-Nodes (17): 5.0 Keputusan Cash Count, Pertanyaan Terbuka & Risiko, Tujuan & Scope, 5 Cash Count — Roadmap ScDD, Daftar Periksa, Fase, Keputusan Scope, Ketergantungan (+9 more)
+### Community 491 - "5 Cash Count — Roadmap ScDD"
+Cohesion: 0.33
+Nodes (6): 5 Cash Count — Roadmap ScDD, Daftar Periksa, Fase, Keputusan Scope, Ketergantungan, Pembagian fase vs draft awal
 
 ### Community 492 - "Performance Test Results — 2026-10-13"
 Cohesion: 0.11
@@ -2666,29 +2713,29 @@ Nodes (7): Aturan non-negosiasi, Catatan / open questions, Feature Flow — Sikl
 Cohesion: 0.10
 Nodes (20): compilerOptions, allowImportingTsExtensions, erasableSyntaxOnly, lib, module, moduleDetection, noEmit, noFallthroughCasesInSwitch (+12 more)
 
-### Community 507 - "preview_test.go"
-Cohesion: 0.11
-Nodes (22): NewPreviewer(), newStubPreviewer(), TestPreviewForbiddenRoleOpensNoSnapshot(), TestPreviewNextAfter(), TestPreviewReportKindIsUnknownEntity(), ParsePaging(), Querier, previewerFor() (+14 more)
+### Community 507 - "NewTokenService"
+Cohesion: 0.09
+Nodes (44): mockTokenBlacklist, RedisTokenBlacklist, TokenBlacklist, getMyPermissions(), mountMyPermissions(), TestAuthHandler_Me_PartyScope(), TestAuthHandler_MyPermissions(), TestAuthHandler_MyPermissions_NoToken_Unauthorized() (+36 more)
 
-### Community 509 - "fakeVendorAdminServicer"
-Cohesion: 0.04
-Nodes (29): CountVendorsAdminParams, GetVendorDirectorPicRow, ListVendorsAdminParams, ListVendorsAdminRow, Queries, pgx.Tx, pgx.Tx, canRead() (+21 more)
+### Community 509 - "Queries"
+Cohesion: 0.12
+Nodes (7): CountVendorsAdminParams, GetVendorDirectorPicRow, Queries, CreateVendorAdminParams, CreateVendorAdminRow, UpdateVendorAdminParams, UpdateVendorAdminRow
 
 ### Community 510 - "CROWN: Cash Management System"
 Cohesion: 0.05
 Nodes (36): 10.1 Gap teknis yang diketahui, 10.2 Keputusan yang menunggu bisnis atau PO, 10. Risiko, gap, dan keputusan terbuka, 11. Glosarium, 1. Ringkasan eksekutif, 2. Latar belakang dan tujuan, 3.1 Requirement fungsional (URS v0.3, semua prioritas High), 3.2 Aturan bisnis kunci (+28 more)
 
 ### Community 511 - "Lookup"
-Cohesion: 0.08
-Nodes (42): main(), run(), TestCashCountPicsExportHeaderEqualsUploadHeader(), TestHeadersMatchCSVExport(), TestTemplateEveryImportableEntityNeverTouchesService(), checkGolden(), exportEntityNames(), TestExportGolden_Bytes() (+34 more)
+Cohesion: 0.13
+Nodes (25): TestCashCountPicsExportHeaderEqualsUploadHeader(), TestHeadersMatchCSVExport(), TestTemplateEveryImportableEntityNeverTouchesService(), Entity, TestHeadersMatchGolden(), TestLookupReturnsCopyAndHidesExportOnly(), TestVendorBranchesContractAndCells(), TestVendorPICCellsIsDirector() (+17 more)
 
 ### Community 512 - "runner"
-Cohesion: 0.12
-Nodes (31): checkChecksums(), pgx.ConnConfig, pgx.ConnConfig, migrate(), queryInt(), status(), tableExists(), tempDB() (+23 more)
+Cohesion: 0.16
+Nodes (17): checkChecksums(), pgx.ConnConfig, up(), newRunner(), psqlEnv(), readMigrations(), sortedKeys(), sslMode() (+9 more)
 
 ### Community 513 - "exportjob/service_test.go"
-Cohesion: 0.14
-Nodes (28): entitiesFor(), FileName(), FuzzFileName(), FuzzParseParams(), idStr(), ParseParams(), sanitize(), TestFileName() (+20 more)
+Cohesion: 0.24
+Nodes (19): Entry, Service, mustParams(), newHarness(), ptr64(), TestCreateActiveLimit(), TestCreateAuditFailureRollsBack(), TestCreateDBErrorIsInternal() (+11 more)
 
 ### Community 514 - "027_acm_vault_assignment.sql"
 Cohesion: 0.20
@@ -2708,7 +2755,7 @@ Nodes (8): Affected users and systems, Constraints, Intent: Pilihan sumber paket
 
 ### Community 518 - "Data Map — detailed notes"
 Cohesion: 0.07
-Nodes (28): A. New columns on existing tables, ACM vault assignment (migration 027, + comment 028), ATM assignment package source (migration 023), ATM visit quota (migration 021), B. New tables, C. No new table needed, Cash count parameters (migration 041), D. Open questions (+20 more)
+Nodes (29): A. New columns on existing tables, ACM vault assignment (migration 027, + comment 028), ATM assignment package source (migration 023), ATM visit quota (migration 021), B. New tables, C. No new table needed, Cash count parameters (migration 041), D. Open questions (+21 more)
 
 ### Community 519 - "Intent: Kuota kunjungan replenish per ATM (sisa kunjungan dari paket)"
 Cohesion: 0.22
@@ -2743,12 +2790,12 @@ Cohesion: 0.19
 Nodes (9): BadgeVariant, CLASS_LABEL, ClassFilter, columnHelper, columns, FILTERS, rangeProblem(), RealizationsPage() (+1 more)
 
 ### Community 528 - "dsr_late_notify/job.py"
-Cohesion: 0.11
-Nodes (24): _audit(), notify(), _Outbox, Connection, date, datetime, 09:00 WIB notification for vendor branches without a DSR (.claude/sdlc/dsr-…, One run. None when no start date is configured (FR5.1); nothing before it (no… (+16 more)
+Cohesion: 0.10
+Nodes (25): _audit(), notify(), _Outbox, Connection, date, datetime, 09:00 WIB notification for vendor branches without a DSR (.claude/sdlc/dsr-…, One run. None when no start date is configured (FR5.1); nothing before it (no… (+17 more)
 
 ### Community 530 - "exportjob/worker_test.go"
-Cohesion: 0.17
-Nodes (24): blockProducer(), claimAndRun(), errProducer(), Worker, newWkStore(), rowsProducer(), testJob(), testWorker() (+16 more)
+Cohesion: 0.20
+Nodes (22): blockProducer(), claimAndRun(), errProducer(), Worker, newWkStore(), rowsProducer(), testJob(), testWorker() (+14 more)
 
 ### Community 531 - "Intent: Forecast Browser — ringkasan ATM yang perlu replenish (tanpa pilih vendor/region satu per satu)"
 Cohesion: 0.22
@@ -2774,9 +2821,9 @@ Nodes (8): Affected users and systems, Constraints, Intent: Modul notifikasi (in
 Cohesion: 0.22
 Nodes (9): Affected users and systems, Constraints, Intent: Kontrak OpenAPI untuk API backend (BE-10), Jawaban PO (2026-10-19), Open questions (untuk PO — belum dijawab), Problem, Proposed outcome, Saran Claude (2026-10-19, diminta PO; belum diputuskan) (+1 more)
 
-### Community 537 - "design_system.py"
-Cohesion: 0.08
-Nodes (30): ansi_ljust(), _detect_page_type(), format_ascii_box(), format_markdown(), format_master_md(), format_page_override_md(), generate_design_system(), _generate_intelligent_overrides() (+22 more)
+### Community 537 - ".reasonAction"
+Cohesion: 0.27
+Nodes (6): chi.Router, NewAdminVendorPksHandler(), respondVendorPks(), AdminVendorPksHandler, VendorPksAdminServicer, vendorPksReasonBody
 
 ### Community 538 - "replenish-ticket — Review (stage 5)"
 Cohesion: 0.22
@@ -2827,8 +2874,8 @@ Cohesion: 0.29
 Nodes (5): all, gzipSize(), manifest, ROOTS, total
 
 ### Community 553 - "DsrLocationMapAdminService"
-Cohesion: 0.06
-Nodes (18): GetDsrLocationMapAdminByIDRow, ListDsrLocationMapsAdminParams, ListDsrLocationMapsAdminRow, ListUnmappedDsrLocationsRow, Queries, NewDsrLocationMapAdminRepository(), DsrLocationMapPayload, DsrLocationMapUpdatePayload (+10 more)
+Cohesion: 0.05
+Nodes (23): GetDsrLocationMapAdminByIDRow, ListDsrLocationMapsAdminParams, ListDsrLocationMapsAdminRow, ListUnmappedDsrLocationsRow, Queries, NewDsrLocationMapAdminRepository(), TestIntegration_AdminReads(), DsrLocationMapPayload (+15 more)
 
 ### Community 554 - "Tests: Pola auth & util frontend antar portal (FE-09, opsi (b))"
 Cohesion: 0.25
@@ -2854,9 +2901,9 @@ Nodes (34): Accessibility, Available Domains, Available Stacks, Common Rules for
 Cohesion: 0.25
 Nodes (7): Bugs / correctness pass, Checks run (2026-10-07, after R1–R3), CLAUDE.md compliance (Sec 11 DoD), Important, Nit / minor, notification (Phase 0.3) — Review (stage 5), Security pass
 
-### Community 561 - "Orchestrator"
-Cohesion: 0.29
-Nodes (5): AvailabilityRepository, Orchestrator, ResolveEffectiveApprover(), AuditWriter, isDocumentConflict()
+### Community 561 - "Producer"
+Cohesion: 0.17
+Nodes (24): atmAssignmentsProducer(), atmsProducer(), boolStr(), branchesProducer(), cashCountPicsProducer(), dsrMapsProducer(), exportHeaderOf(), R (+16 more)
 
 ### Community 562 - "Plan: Kontrak OpenAPI BE ↔ FE (BE-10) — pilot Vendor Request"
 Cohesion: 0.25
@@ -2864,7 +2911,7 @@ Nodes (8): Alternatif yang tidak diambil, Commit, Plan: Kontrak OpenAPI BE ↔ F
 
 ### Community 563 - ".Create"
 Cohesion: 0.06
-Nodes (51): VendorRequestTicket, extractMetadata(), extractState(), Actor, VendorRequestService, VendorRequestDetail, resolveItems(), validateItemsPayload() (+43 more)
+Nodes (50): VendorRequestTicket, TestCashCountChecklistItemAdminService_Create(), TestCashCountChecklistItemAdminService_UpdateDisableEnable(), resolveItems(), validateItemsPayload(), acceptItems(), attemptCreateWithNumber(), categoryOrNil() (+42 more)
 
 ### Community 564 - "vendorScope.test.tsx"
 Cohesion: 0.22
@@ -2886,9 +2933,9 @@ Nodes (7): formatPgDate(), chi.Router, NewVaultPlanHandler(), parseDateParam(), 
 Cohesion: 0.25
 Nodes (8): Baseline (dicek 2026-10-19), Flag Sec 4 #7, Functional requirements, Keputusan untuk PO (usulan Claude), NFR, Out of scope, Spec: Kontrak OpenAPI BE ↔ FE (BE-10) — pilot Vendor Request, Test ↔ requirement
 
-### Community 575 - "NewATMAdminService"
-Cohesion: 0.22
-Nodes (26): NewATMAdminService(), activeATM(), atmRepoWith(), disabledATM(), TestATMAdminService_Count_PassesThroughToRepo(), TestATMAdminService_Create_InvalidLocationReference(), TestATMAdminService_Create_MoneyStaysExactAndBlanksBecomeNil(), TestATMAdminService_Create_StagesPayload() (+18 more)
+### Community 575 - "newHistoryFixture"
+Cohesion: 0.26
+Nodes (13): ImportBatch, pgx.Tx, T, historyPtr(), newHistoryFixture(), TestImportHistory_DecidedFromLatestActedStep(), TestImportHistory_FileNameCheckConstraint(), TestImportHistory_FiltersAndPaging() (+5 more)
 
 ### Community 576 - "AdminUsersPage.test.tsx"
 Cohesion: 0.18
@@ -2903,8 +2950,8 @@ Cohesion: 0.25
 Nodes (7): Affected users and systems, Constraints, Intent: Pisah akun vendor per peran (vault vs pengisian ATM) + cakupan cabang di VendorPortal Orders, Open questions (belum dijawab — untuk PO), Problem — kata user (2026-10-20), Proposed outcome, Stages 2–6
 
 ### Community 579 - "t62Env"
-Cohesion: 0.11
-Nodes (18): routePolicy, chi.Router, newWalkRouter(), policyFor(), TestRouteWalkPermissionMapping(), newT62Env(), norm(), TestReportExportAuditShapeIntegration() (+10 more)
+Cohesion: 0.14
+Nodes (13): newT62Env(), norm(), TestReportExportAuditShapeIntegration(), TestReportExportRoleMatrixIntegration(), TestReportExportRoleRecheckAtDownloadIntegration(), newT63Env(), TestReportExportParamsStoredAndDedupeIntegration(), TestReportExportParamValidationIntegration() (+5 more)
 
 ### Community 581 - ".ListAuditLogs"
 Cohesion: 0.32
@@ -2926,9 +2973,9 @@ Nodes (6): Affected users and systems, Constraints, Intent: Pola auth & util fro
 Cohesion: 0.10
 Nodes (20): Bug Condition, Bug Details, Changes Required, Correctness Properties, Examples, Expected Behavior, Exploratory Bug Condition Checking, Fix Checking (+12 more)
 
-### Community 588 - "atm_admin.go"
-Cohesion: 0.04
-Nodes (34): CountATMsAdminParams, GetATMAdminByIDRow, ListATMsAdminParams, ListATMsAdminRow, ListLocationsForSelectRow, Queries, NewATMAdminRepository(), atmFromGetRow() (+26 more)
+### Community 588 - "atms_admin.sql.go"
+Cohesion: 0.38
+Nodes (4): CreateATMAdminParams, CreateATMAdminRow, UpdateATMAdminParams, UpdateATMAdminRow
 
 ### Community 589 - "Intent: Coverage frontend naik ke 80% (FE-13)"
 Cohesion: 0.29
@@ -2954,9 +3001,9 @@ Nodes (6): Definition of Done (CLAUDE.md Sec 11), Gates, Important, Nits, Perbai
 Cohesion: 0.40
 Nodes (4): Arah perbaikan (belum diputuskan), Kapan, Kondisi, TODO (SELESAI 2026-10-12): IP client di service Python EOD (lanjutan QC F13)
 
-### Community 595 - "Load"
-Cohesion: 0.19
-Nodes (20): Config, Load(), parseDuration(), parseSessionLifetime(), ParseTrustedProxies(), parseTrustedProxies(), setEnvForTest(), TestLoad_Error_JWTSecretTooShort() (+12 more)
+### Community 595 - "Actor"
+Cohesion: 0.12
+Nodes (5): spySvc, Actor, github.com/cimb-niaga/cms/backend-exq/internal/exportjob.ChunkIterator, contractSvc, fakeSvc
 
 ### Community 596 - "Review + deploy: vendor upload DSR"
 Cohesion: 0.29
@@ -3090,13 +3137,13 @@ Nodes (17): CitStatus, DsrStatus, filterNavByRole(), INTERNAL_ROLES, MatchStatus
 Cohesion: 0.40
 Nodes (4): Commands (dijalankan 2026-10-12, semua exit 0), Manual (tugas user, GR#10) — outstanding, Test cases (trace ke spec), Tests / feedback loop: IP client tepercaya (QC F13)
 
-### Community 636 - ".Get"
-Cohesion: 0.42
-Nodes (5): chi.Router, masterDataChangeToResponse(), NewAdminMasterDataChangeHandler(), AdminMasterDataChangeHandler, MasterDataChangeReader
+### Community 636 - "newPicImportFixture"
+Cohesion: 0.36
+Nodes (6): ImportConfirmResult, newPicImportFixture(), TestCashCountPicImport_InvalidRowStagesNothing_Integration(), TestCashCountPicImport_OneRowFailsAtApply_WholeBatchRolledBack_Integration(), TestCashCountPicImport_ReplaceAll_OneApproval_Idempotent_Audited_Integration(), picImportFixture
 
-### Community 637 - "MasterDataApprovalService"
-Cohesion: 0.07
-Nodes (43): checklistHarness(), testHelpers, TestCashCountChecklist_MigrationSeedsNothing_Integration(), TestCashCountChecklistItemApplier_Lifecycle_Integration(), TestCashCountAreaApplier_Lifecycle_Integration(), batchCauseMessage(), pgx.Tx, NewMasterDataApprovalService() (+35 more)
+### Community 637 - "TestMasterDataImport_PicRoles_Integration"
+Cohesion: 0.14
+Nodes (25): picRow(), TestMasterDataImport_PicRoles_Integration(), TestMasterDataImport_RoundTripOnRealDatabase(), TestNormalizePicRoles(), assertDirectorInvariants(), countUsers(), queryInt64s(), TestVendorPicDirector_ParallelApprove_OneAppliedOneStale_Integration() (+17 more)
 
 ### Community 638 - "Review — master data (Fase 0–6)"
 Cohesion: 0.40
@@ -3118,9 +3165,9 @@ Nodes (4): Backend (`cd backend`), Belum diuji, Frontend (`cd frontend/CompanyPo
 Cohesion: 0.31
 Nodes (9): FileStatusSection(), FileStatusSectionProps, RetryConfirmationDialogProps, RetryDrawerProps, getErrorMessage(), useEodStatus(), FILE_TYPE_LABELS, FileStatusRow (+1 more)
 
-### Community 644 - ".toggle"
-Cohesion: 0.36
-Nodes (4): chi.Router, NewAdminPksTypeHandler(), AdminPksTypeHandler, PksTypeAdminServicer
+### Community 644 - "Queries"
+Cohesion: 0.09
+Nodes (10): CountRegionsAdminParams, CreateRegionAdminParams, GetRegionAdminByIDRow, ListRegionsAdminParams, ListRegionsAdminRow, Queries, LockRegionForUpdateRow, UpdateRegionNameParams (+2 more)
 
 ### Community 645 - "Tests: Modul notifikasi (in-app + email SMTP) — Phase 0.3"
 Cohesion: 0.40
@@ -3139,20 +3186,20 @@ Cohesion: 0.20
 Nodes (9): 1. Input, 2. Alur Eksekusi (6 Langkah), Gemini CMS Orchestrator (Antigravity Subagent Dispatcher), Langkah 1: Baca Dokumen Spec & Validasi Gate Prasyarat, Langkah 2: Pemetaan Model (Claude & Gemini -> Parameter Subagent), Langkah 3: Auto-Assignment Spesialis & Skills, Langkah 4: Tampilkan Rencana & Gate Dropdown Model, Langkah 5: Dispatch Subagent (`invoke_subagent`) (+1 more)
 
 ### Community 658 - "exports/hooks.ts"
-Cohesion: 0.14
-Nodes (16): getExportJob(), claimAutoDownload(), claimed, resetAutoDownloadClaims(), errMessage(), exportKeys, PREVIEW_PAGE_SIZE, apiMock (+8 more)
+Cohesion: 0.11
+Nodes (22): getExportJob(), listMyExports(), claimAutoDownload(), claimed, resetAutoDownloadClaims(), errMessage(), exportKeys, PREVIEW_PAGE_SIZE (+14 more)
 
-### Community 659 - "AdminDsrLocationMapHandler"
-Cohesion: 0.29
-Nodes (4): chi.Router, NewAdminDsrLocationMapHandler(), AdminDsrLocationMapHandler, DsrLocationMapAdminServicer
-
-### Community 660 - "make_template.py"
-Cohesion: 0.39
-Nodes (8): build(), _calc(), _inputs(), _label(), main(), Generate the universal DSR upload template (sheets 'Daily', 'Rencana Isi',…, _row_total(), Workbook
-
-### Community 661 - "TestDecision_AuditFailureLeavesNothing"
+### Community 659 - "admin-vendor-users/api.ts"
 Cohesion: 0.20
-Nodes (10): ApproverInfo, ChainRepository, errNotFound, fakeChainRepository, BuildChain(), int32p(), int64p(), TestBuildChain() (+2 more)
+Nodes (14): listVendorUsers(), toQueryString(), STATUS_OPTIONS, VendorUserFilterBar(), VendorUserFilterBarProps, VendorUsersUrlParams, VendorUserFormProps, VendorUserCreated (+6 more)
+
+### Community 660 - "build"
+Cohesion: 0.12
+Nodes (14): build(), _calc(), _inputs(), _label(), _labels(), main(), Generate the universal DSR upload template (sheets 'Daily', 'Rencana Isi',…, _row_total() (+6 more)
+
+### Community 661 - "RoleMgmtHandler"
+Cohesion: 0.27
+Nodes (6): chi.Router, NewRoleMgmtHandler(), createRoleRequestBody, RoleMgmtHandler, RoleMgmtServicer, updateRolePermissionsRequestBody
 
 ### Community 662 - "t61Fix"
 Cohesion: 0.11
@@ -3164,43 +3211,47 @@ Nodes (3): Notes, Procedure, T5.3 Session Expiry Real-Time Test
 
 ### Community 664 - "net/url.Values"
 Cohesion: 0.08
-Nodes (41): optionalInt(), chi.Router, NewAtmPortalHandler(), parseIntParam(), parseListATMCashposParams(), parseListATMReplenishParams(), parseListATMsParams(), parseListCashposParams() (+33 more)
+Nodes (42): chi.Router, NewAtmPortalHandler(), parseIntParam(), parseListATMCashposParams(), parseListATMReplenishParams(), parseListATMsParams(), parseListCashposParams(), parsePageParam() (+34 more)
 
-### Community 665 - "PreviewTable.tsx"
-Cohesion: 0.25
-Nodes (7): buildColumns(), PreviewTable(), PreviewTableProps, Row, COLUMNS, dataset, ExportPreview
+### Community 665 - "cash_count_checklist_items_admin.sql.go"
+Cohesion: 0.10
+Nodes (12): GetCashCountChecklistItemAdminByIDRow, ListCashCountChecklistItemsAdminParams, Queries, NewCashCountChecklistItemAdminRepository(), CashCountChecklistItem, CreateCashCountChecklistItemParams, CreateCashCountChecklistItemRow, FindActiveCashCountChecklistPointParams (+4 more)
 
 ### Community 666 - "Spec: Laporan DSR telat / tidak kirim — dasar penalti FLM (Phase 2.3)"
 Cohesion: 0.08
 Nodes (23): API (flat JSON, pola handler `backend/`, mount baru `/api/v1/dsr-late-reports`), Bentuk query (ditulis rinci di `plan.md`), Data dev (dicek 2026-10-27), Data model (migrasi `033_dsr_receipts.sql` — S1, file belum dibuat), ⚠ Flagged (Sec 4 #7), FR1 — Receipt DSR (#2, #4, #8, #9, S1, K2), FR2 — Cabang wajib kirim (#3, #8, #15, S2, S3), FR3 — Pemetaan cabang dan hitung status (#8) (+15 more)
 
-### Community 668 - "producers_report_test.go"
-Cohesion: 0.32
-Nodes (15): dayAt(), Querier, ReportParams, goldenReportQ(), renderReport(), reportJob(), TestAmountMismatchPagingAndLimit(), TestDailyPagingSpansPagesInOrder() (+7 more)
+### Community 667 - "t94Fix"
+Cohesion: 0.12
+Nodes (14): newT94Fix(), t94OldCells(), TestVendorExportPks_ImportColumnsMatchOldQuery(), TestVendorExportPks_ReadOnlyColumnsMatchPksReport(), t94Fix, PksExportRow, int32Cell(), TestParsePksListFilter() (+6 more)
+
+### Community 668 - "newRouter"
+Cohesion: 0.16
+Nodes (28): newPreviewRouter(), samplePreview(), TestPreview_BadPaging(), TestPreview_Envelope(), TestPreview_GuardAndAuth(), TestPreview_LastPageNextAfterNull(), TestPreview_Unavailable(), TestProperty4_PreviewValidationMatchesExport() (+20 more)
 
 ### Community 669 - "schema.d.ts"
 Cohesion: 0.33
 Nodes (5): components, $defs, operations, paths, webhooks
 
-### Community 670 - "newRouter"
-Cohesion: 0.16
-Nodes (28): newPreviewRouter(), samplePreview(), TestPreview_BadPaging(), TestPreview_Envelope(), TestPreview_GuardAndAuth(), TestPreview_LastPageNextAfterNull(), TestPreview_Unavailable(), TestProperty4_PreviewValidationMatchesExport() (+20 more)
+### Community 670 - "store"
+Cohesion: 0.12
+Nodes (10): getUser(), oneRow(), optionalID(), timePtr(), toUser(), CreateParams, UpdateParams, GetExtUserRow (+2 more)
 
-### Community 671 - "_FakeSettings"
-Cohesion: 0.28
-Nodes (4): _FakeSettings, _PastSlaSettings, Path, time
+### Community 671 - "fakeVendorAdminRepo"
+Cohesion: 0.24
+Nodes (5): ListVendorsAdminParams, ListVendorsAdminRow, TestVendorAdminService_Count_PassesThroughToRepo(), TestVendorAdminService_Read_RBAC(), fakeVendorAdminRepo
 
-### Community 673 - "PersistDetectedFilesTest"
-Cohesion: 0.28
-Nodes (4): PersistDetectedFilesTest, Path, skipUnless, _Settings
+### Community 673 - "integrationTx"
+Cohesion: 0.07
+Nodes (44): canGet(), pgx.Tx, listIDs(), seedUpload(), TestDsrUploadScope(), pgx.Tx, integrationTx(), TestMasterDataImportBatchRepository() (+36 more)
 
 ### Community 674 - "chart.jsx"
 Cohesion: 0.31
 Nodes (9): ChartContainer, ChartContext, ChartLegendContent, ChartStyle(), ChartTooltipContent, getPayloadConfigFromPayload(), normalizeLegacyChartColor(), THEMES (+1 more)
 
-### Community 676 - "react"
-Cohesion: 0.02
-Nodes (47): TopBar(), TopBarProps, ButtonProps, CardProps, DataTableProps, PageHeader(), PageHeaderProps, SidebarNavGroupProps (+39 more)
+### Community 676 - "Topbar.tsx"
+Cohesion: 0.07
+Nodes (33): Breadcrumb(), BreadcrumbProps, CUTOFF_LABEL, OpsStatusStrip(), IS_MAC, NavigatorWithUAData, SearchTrigger(), SearchTriggerProps (+25 more)
 
 ### Community 677 - "exports_handler_property_test.go"
 Cohesion: 0.38
@@ -3208,15 +3259,15 @@ Nodes (9): checkCase(), FuzzProperty17(), rand.Rand, pick(), positiveID(), randJ
 
 ### Community 678 - "DsrLateFilter"
 Cohesion: 0.10
-Nodes (26): goldenDailyRows(), dateText(), Actor, DsrLateDailyList, DsrLateDailyView, DsrLateFilter, DsrLateSummary, DsrLateSummaryView (+18 more)
+Nodes (25): dateText(), Actor, DsrLateDailyList, DsrLateDailyView, DsrLateFilter, DsrLateSummary, DsrLateSummaryView, DsrLateWarnings (+17 more)
 
-### Community 680 - "search_stack"
-Cohesion: 0.10
-Nodes (10): _exact_stack_identifier(), _project_row(), Resolve a standalone API identifier even when its BM25 IDF is low., Search stack-specific guidelines, search_stack(), _valid_max_results(), _rows(), TestNativeDesktopStackFreshness (+2 more)
+### Community 680 - "approveChange"
+Cohesion: 0.28
+Nodes (19): approveChange(), testHelpers, TestDsrLocationMapApplier_Lifecycle_Integration(), approveTypeCreate(), testHelpers, pksTypeAudits(), pksTypeHarness(), pksTypeRow() (+11 more)
 
 ### Community 681 - "newImportFixture"
-Cohesion: 0.07
-Nodes (33): NewMasterDataExportRepository(), R, idsOf(), TestMasterDataExportRepository_KeysetPagingIsCompleteAndExact(), NewMasterDataImportBatchRepository(), exportHeaderFile(), TestExportRoundTrip_DryRunIsZeroChanges(), TestExportRoundTrip_VendorExportHeader_ZeroChanges() (+25 more)
+Cohesion: 0.20
+Nodes (14): ImportConfirmResult, MasterDataImporter, testHelpers, newImportFixture(), TestMasterDataApproval_AuditEncodeFailure_RecordsErrorWithoutBlocking_Integration(), TestMasterDataImportConfirm_InvalidFileStagesNothing_NoChangesIsAnError_Integration(), TestMasterDataImportConfirm_MiddleRowStale_ReturnsPromptlyAndRetiresWholeBatch_Integration(), TestMasterDataImportConfirm_OneBadRowRollsBackTheWholeBatch_Integration() (+6 more)
 
 ### Community 682 - "NewDmaaForecastService"
 Cohesion: 0.08
@@ -3242,41 +3293,41 @@ Nodes (17): dependencies, lucide-react, react, react-dom, react-router-dom, rech
 Cohesion: 0.15
 Nodes (12): 1. Queries — `backend/queries/<entity>_admin.sql`, 2. Repository — Read-Only, 3. Service — Validasi, lalu `Submit`, 4. Applier — Penulisan Mekanis Saja, 5. Registrasi — `backend/cmd/api/main.go`, 6. Handler — Flat JSON, HTTP 202, 7. Pengujian (Tests), 8. Frontend — `frontend/CompanyPortal-Vite` (+4 more)
 
-### Community 689 - "exports/api.ts"
-Cohesion: 0.29
-Nodes (16): downloadMasterDataTemplate(), JobEnvelope, listMyExports(), masterPath(), post(), previewExport(), qs(), requestBranchExport() (+8 more)
+### Community 689 - "NewOrchestrator"
+Cohesion: 0.24
+Nodes (23): NewOrchestrator(), stepStatuses(), submitInvoice(), TestOrchestrator_ApproveRejectErrorBranches(), TestOrchestrator_ApproverOnLeaveWithoutDelegateBlocksStep(), TestOrchestrator_DelegateActsWhileApproverOnLeave(), TestOrchestrator_FinalApproveAuditFailureIsReturned(), TestOrchestrator_MakerCannotActOnOwnRequest() (+15 more)
 
-### Community 690 - "exports/types.ts"
-Cohesion: 0.12
-Nodes (24): downloadExportFile(), ExportStatusBadge(), errText(), jobToParams(), MyExportsTable(), remainingText(), apiMock, NOW (+16 more)
+### Community 690 - "exports/api.ts"
+Cohesion: 0.11
+Nodes (36): downloadExportFile(), downloadMasterDataTemplate(), JobEnvelope, masterPath(), post(), previewExport(), qs(), requestBranchExport() (+28 more)
 
 ### Community 691 - "AuditLog"
-Cohesion: 0.07
-Nodes (33): AuditLog, ListAuditLogsByEntityParams, Queries, AuditLog, AuditLogFilter, NewAuditLogRepository(), TestAuditLogRepository(), timestamptzFromPtr() (+25 more)
+Cohesion: 0.08
+Nodes (32): AuditLog, ListAuditLogsByEntityParams, Queries, AuditLog, AuditLogFilter, NewAuditLogRepository(), TestAuditLogRepository(), timestamptzFromPtr() (+24 more)
 
 ### Community 692 - "Steering: AI Collaboration Rules, AI-Native SDLC & Scope-Driven Dev"
 Cohesion: 0.18
 Nodes (10): 1. AI Collaboration Rules — "The Leash" (Sec 4), 2. Langkah 0: Pemilihan 5 Metode Pengembangan (Wajib Tanya Dahulu), 3.1 Heading Kanonis Literal Validator (Kiro Spec Sync), 3.2 Checklist Traceability Wajib, 3.3 Aturan Ketat Eksekusi SDLC (Sequential Gate), 3. AI-Native SDLC — Rantai 6 Tahap (Sec 4a), 4. Scope-Driven Development / ScDD (Sec 4a), 5. Navigasi Kode dengan Graphify (Sec 1a) (+2 more)
 
-### Community 693 - "RequireClient"
-Cohesion: 0.09
-Nodes (33): bearerToken(), ClientReader, TokenService, grantedScopes(), remoteIP(), RequireClient(), RequireScope(), retryAfterSeconds() (+25 more)
-
-### Community 694 - "store"
+### Community 693 - "atm_portal.go"
 Cohesion: 0.06
-Nodes (17): getUser(), oneRow(), optionalID(), timePtr(), toUser(), CreateParams, UpdateParams, GetExtUserRow (+9 more)
+Nodes (45): decimalStrings(), AtmPortalService, ListCashposParams, ListCashposResult, numericToDecimalString(), rowToCashposRow(), dateToTimePtr(), AtmPortalService (+37 more)
 
-### Community 695 - "AriaLiveRegion.tsx"
-Cohesion: 0.33
-Nodes (7): announcementFor(), AriaLiveRegion(), AriaLiveRegionProps, datasetLabel(), TableModeSelect(), TableModeSelectProps, AtmPortalMode
+### Community 694 - "fakeVendorAdminServicer"
+Cohesion: 0.14
+Nodes (12): canRead(), CreateVendorRequest, DisableVendorResult, UpdateVendorRequest, isValidEmail(), normalizeNPWP(), TestNormalizeNPWP(), valueOrEmpty() (+4 more)
+
+### Community 695 - "Queries"
+Cohesion: 0.12
+Nodes (8): ListPksTypesRow, Queries, CreatePksTypeParams, GetPendingPksTypeChangeRow, LockPksTypeRow, LockPksTypeShareRow, UpdatePksTypeNameParams, VendorPksType
 
 ### Community 696 - "test_dsr_etl.py"
-Cohesion: 0.19
-Nodes (11): `base / name` only when `name` is a bare file name; anything that could leave…, safe_child(), _build_multi_vault_workbook(), _build_synthetic_workbook(), DsrSaldoAkhirPerVaultTests, Path, A minimal single-location Daily + Rencana Isi workbook, shaped like the real…, One DSR block: title in A, Deno header, denom row, SALDO AWAL, SALDO AKHIR (d0). (+3 more)
+Cohesion: 0.11
+Nodes (17): _insert_receipt(), date, `base / name` only when `name` is a bare file name; anything that could leave…, Append-only receipt (033_dsr_receipts.sql), same tx as dsr_uploads. Never…, safe_child(), _build_multi_vault_workbook(), _build_synthetic_workbook(), DsrSaldoAkhirOneVaultTests (+9 more)
 
 ### Community 697 - "DsrReceiptsDbTest"
-Cohesion: 0.27
-Nodes (4): DsrReceiptsDbTest, Path, skipUnless, Review R1: vendors.name is not unique; the id must follow the filename's code.
+Cohesion: 0.17
+Nodes (8): DsrReceiptsDbTest, Path, skipUnless, Review R1: vendors.name is not unique; the id must follow the filename's code., Pins the uploader to a new branch, optionally holding one vault., Dry-run `path` as `vendor_id` (default: a new vendor); returns (result, staged…, Filled universal template; `total_delta` != 0 breaks one row total (rejected)., Vendor with one active branch holding the active vault the template names, and…
 
 ### Community 698 - "Slices (satu concern per slice, tes hijau sebelum lanjut)"
 Cohesion: 0.12
@@ -3286,29 +3337,29 @@ Nodes (16): Alternatif yang tidak diambil, Keputusan plan (accepted engineer 202
 Cohesion: 0.12
 Nodes (15): Decision log, Definition of Done (CLAUDE.md Sec 11), Findings — Important, Findings — nit, Outstanding (user), R1 — Receipt vendor resolved by non-unique `vendors.name` (wrong vendor → false TIDAK KIRIM), R2 — Manual run before 09:00 WIB sends a premature alert and suppresses the 09:00 cron, R3 — CSV export drops the explanatory columns the audited export is meant to preserve (+7 more)
 
-### Community 700 - "Producer"
-Cohesion: 0.09
-Nodes (48): atmAssignmentsProducer(), atmsProducer(), boolStr(), branchesProducer(), cashCountPicsProducer(), dsrMapsProducer(), exportHeaderOf(), R (+40 more)
+### Community 700 - "VendorUserForm.tsx"
+Cohesion: 0.16
+Nodes (16): createVendorUser(), updateVendorUser(), Field(), FIELD_LABELS, fieldId(), toDefaultValues(), toPayload(), VendorUserForm() (+8 more)
 
 ### Community 701 - "frontend-archive/src/lib/formatters.ts"
 Cohesion: 0.23
 Nodes (9): formatBadgeCount(), formatDifference(), formatFullDate(), formatIDR(), formatIDRFull(), getGreeting(), getInitials(), progressPercent() (+1 more)
 
-### Community 702 - "NewRbacReadRepository"
-Cohesion: 0.53
-Nodes (5): NewRbacReadRepository(), TestRbacReadRepository_ListApprovalPolicies_ExactMoney(), TestRbacReadRepository_ListDelegations_OnlyActive(), TestRbacReadRepository_ListLeaves(), TestRbacReadRepository_ListUserHierarchy()
+### Community 702 - "buildRouter"
+Cohesion: 0.05
+Nodes (35): routerDeps, buildRouter(), getenvDefault(), chi.Router, redis.Client, loadNotificationConfig(), main(), chi.Router (+27 more)
 
 ### Community 703 - "Form & Input Components"
 Cohesion: 0.06
 Nodes (32): Accordion, Alert, Alert Dialog, Avatar, Badge, Button, Card, Checkbox (+24 more)
 
 ### Community 704 - "Client"
-Cohesion: 0.11
-Nodes (23): Client, ParseScopes(), ValidScope(), TokenService, jwt.RegisteredClaims, NewTokenService(), genClient(), genKey() (+15 more)
+Cohesion: 0.10
+Nodes (25): main(), run(), Client, ParseScopes(), ValidScope(), TokenService, jwt.RegisteredClaims, NewTokenService() (+17 more)
 
-### Community 705 - "DsrEtlParserTests"
-Cohesion: 0.16
-Nodes (8): cell_number(), parse_upload_filename(), Decimal, <vendor_code>__<user_id>__<original> or <vendor_code>__<original>…, Returns (amount, is_error). Blank/NaN -> (0, False). '#REF!'/unparseable ->…, Sum of the fill columns -- the sheet's own Sub Total row is derived and never…, _rencana_isi_subtotal(), DsrEtlParserTests
+### Community 705 - "sp"
+Cohesion: 0.36
+Nodes (12): showStr(), TestNormalizeCisLimit(), TestVendorVaultAdminService_CisLimitInvalid_Rejected(), TestVendorVaultAdminService_Create_CisLimitNormalized(), NewVendorVaultAdminService(), sp(), TestValidateVaultFields(), TestValidateVaultFields_EscrowAndAlamatNormalized() (+4 more)
 
 ### Community 706 - "Assessment — RBAC, Hierarchy & Multi-Layer Approval"
 Cohesion: 0.12
@@ -3322,9 +3373,9 @@ Nodes (10): dsr_commit(), dsr_dry_run(), DsrFileRequest, _last_json_line(), Base
 Cohesion: 0.33
 Nodes (5): Belum dibangun, Frontend mock (data hardcode, tidak didukung API), Known gap yang diterima (JANGAN diperbaiki kecuali diminta), Status Snapshot, Sudah dibangun dan tersambung (diverifikasi di kode)
 
-### Community 709 - "DsrPage.tsx"
-Cohesion: 0.22
-Nodes (6): columnHelper, columns, DsrPage(), statusBadgeMap, m, ROWS
+### Community 709 - ".Apply"
+Cohesion: 0.17
+Nodes (14): TestDigitsOrFallback(), TestMapPriceAndPackageDBError(), TestVendorPackagePriceApplier_RejectsBadChanges(), pgx.Tx, mapPackageDBError(), digitsOrFallback(), pgx.Tx, mapPriceDBError() (+6 more)
 
 ### Community 710 - "compoundFilter.property.test.ts"
 Cohesion: 0.15
@@ -3346,9 +3397,9 @@ Nodes (15): 1. Ringkasan Arsitektur & Area Kritis, 2.1 Perubahan Tabel `public.v
 Cohesion: 0.12
 Nodes (21): FormField(), FormFieldProps, rbacInputClass, CreateLeaveForm(), toRfc3339(), RFC-3339, CreatePolicyForm(), PolicyEditRow() (+13 more)
 
-### Community 715 - "serveNotification"
-Cohesion: 0.47
-Nodes (10): notificationRequest(), serveNotification(), TestNotificationHandler_BadRequests(), TestNotificationHandler_ListParsesQuery(), TestNotificationHandler_ListUsesCallerAndDefaults(), TestNotificationHandler_MarkReadOwnOnly(), TestNotificationHandler_ReadAll(), TestNotificationHandler_StoreErrorIs500() (+2 more)
+### Community 715 - "test_template_contract.py"
+Cohesion: 0.14
+Nodes (20): _add_second_block(), _denom_sum(), OldFormatTests, Decimal, Validator tests of spec dsr-universal-template (Properties 1, 2, 3, 5, 6, 8)…, Property 8: the pre-template vendor files are always rejected., _rename_label(), _shift_total() (+12 more)
 
 ### Community 716 - "shortcuts.property.test.ts"
 Cohesion: 0.21
@@ -3358,13 +3409,17 @@ Nodes (11): isEditableTarget(), matchShellShortcut(), EDITABLE, event, key, kind
 Cohesion: 0.17
 Nodes (11): Affected users and systems, Catatan review 2026-10-27 (fakta yang berubah sejak draft), Constraints, Implikasi yang harus diselesaikan di `spec.md` (bukan keputusan baru), Intent: laporan DSR telat / tidak kirim (dasar penalti FLM), Open questions, Out of scope, Problem (+3 more)
 
-### Community 718 - "dryRun"
-Cohesion: 0.08
-Nodes (53): dryRunEntity(), TestImport_VendorBranchCisLimit(), TestImport_VendorVaultEscrow(), TestImport_VendorVaultRevamped14Columns(), csvBytes(), dryRunRapid(), roCells(), TestImport_VendorExportHeaderExamples() (+45 more)
+### Community 718 - "input-group.jsx"
+Cohesion: 0.24
+Nodes (9): InputGroup(), InputGroupAddon(), inputGroupAddonVariants, InputGroupButton(), inputGroupButtonVariants, InputGroupInput(), InputGroupText(), InputGroupTextarea() (+1 more)
 
-### Community 720 - "TestIntegration_VendorPackagePriceApplier"
-Cohesion: 0.60
-Nodes (4): applyPriceChange(), pgx.Tx, pricePayload(), TestIntegration_VendorPackagePriceApplier()
+### Community 719 - "NewRepository"
+Cohesion: 0.13
+Nodes (16): ApproverInfo, ChainRepository, errNotFound, fakeChainRepository, BuildChain(), int32p(), int64p(), TestBuildChain() (+8 more)
+
+### Community 720 - "Queries"
+Cohesion: 0.11
+Nodes (10): ListVaultPlansRow, Queries, IsAcmAreaMemberParams, ListAcmAreaMemberIDsByRoleParams, ListVaultPlanAtmsRow, ListVaultPlansParams, LockVaultPlanRow, SetVaultPlanStatusParams (+2 more)
 
 ### Community 721 - "Lessons Learned"
 Cohesion: 0.20
@@ -3374,13 +3429,9 @@ Nodes (9): Code Style Preferences, Example: API Error Handling, Example: Import 
 Cohesion: 0.20
 Nodes (10): Cross-portal cookie leakage: guard role in both `initialize` and `refreshToken`, DB constraint evolution for dev/prod split: add a new enum value, don't relax existing ones, Docker build cache: always use `--no-cache` after frontend navigation/route changes, Literal types in API response interfaces cause dead-code elimination of runtime guards, `machine_type` means different things in `itm_cashpos` vs `atms`, Notes, Python PostgreSQL driver on Windows: use `psycopg` v3, keyword params, and override libpq config paths, RateLimiter interface in auth package for testability (+2 more)
 
-### Community 723 - "_insert_receipt"
-Cohesion: 0.25
-Nodes (6): _insert_receipt(), date, Append-only receipt (033_dsr_receipts.sql), same tx as dsr_uploads. Never…, _FakeCursor, InsertReceiptTests, Review R1: vendors.name is not unique, so the receipt must not query it.
-
 ### Community 724 - "routes/exports.tsx"
-Cohesion: 0.07
-Nodes (15): ExportCatalogPage, ExportPreviewPage, exportPreviewRoute, FILTER_SEARCH_KEYS, myExportsRoute, Guard, previewGuard, Guard (+7 more)
+Cohesion: 0.10
+Nodes (9): ExportCatalogPage, ExportPreviewPage, exportPreviewRoute, FILTER_SEARCH_KEYS, myExportsRoute, Guard, previewGuard, Guard (+1 more)
 
 ### Community 725 - "ChunkWriter"
 Cohesion: 0.13
@@ -3390,9 +3441,9 @@ Nodes (17): NewChunkWriter(), checkChunks(), FuzzChunkWriter(), rand.Rand, randS
 Cohesion: 0.27
 Nodes (5): ListVaultTicketsForRequestRow, Queries, IssueVaultTicketParams, LockVaultTicketSeqParams, SetVaultTicketActiveParams
 
-### Community 727 - "net/http.Request"
-Cohesion: 0.07
-Nodes (40): GetClientContext(), badRequest(), clientIDOf(), writeError(), writeJSON(), writeServiceError(), actorFrom(), decodeBody() (+32 more)
+### Community 727 - "writeServiceError"
+Cohesion: 0.22
+Nodes (17): badRequest(), clientIDOf(), writeError(), writeJSON(), writeServiceError(), actorFrom(), decodeBody(), decodeMessage() (+9 more)
 
 ### Community 728 - "Tailwind CSS Responsive Design"
 Cohesion: 0.06
@@ -3402,33 +3453,33 @@ Nodes (32): 1. Mobile-First Design, 2. Consistent Breakpoint Usage, 3. Test at B
 Cohesion: 0.21
 Nodes (20): CSVSafe(), exportPage(), R, NewMasterDataExporter(), spec(), export(), newTestExporter(), TestCSVSafe() (+12 more)
 
-### Community 730 - "@tanstack/react-router"
-Cohesion: 0.11
-Nodes (8): loginAsAdmin(), openTab(), approveCompletionSpy, BASE_DETAIL, submitCompletionSpy, useVendorPartiesMock, useVendorRequestMock, vendorReturnSpy
+### Community 730 - "Worker"
+Cohesion: 0.15
+Nodes (15): NewWorker(), Worker, newTestWorker(), TestNewWorker_Defaults(), TestWorker_RunStopsOnCancel(), TestWorker_SendBatch(), TestWorker_TickKeepsRetryingPurgeAfterError(), TestWorker_TickPurgesOncePerDay() (+7 more)
 
-### Community 731 - "ccPicFixture"
-Cohesion: 0.31
-Nodes (6): testHelpers, newCcPicFixture(), TestCashCountPicApplier_Lifecycle_Integration(), TestCashCountPicApplier_Reject_NoChange_Integration(), TestCashCountPicApplier_UserDisabledBeforeApprove_Integration(), ccPicFixture
+### Community 731 - "NewWriter"
+Cohesion: 0.12
+Nodes (15): NewWriter(), TestWriter_Write(), TestWriter_Write_NilBeforeAfter(), TestWriter_WriteTx(), NewMasterDataChangeRepository(), TestCashCountAreaApplier_Lifecycle_Integration(), testHelpers, newCcPicFixture() (+7 more)
 
 ### Community 732 - "Pertanyaan"
-Cohesion: 0.11
-Nodes (18): K10 — Dokumen yang dihasilkan CROWN dan tanda tangan, K11 — Ambang selisih Rp10 juta dan eskalasi, K12 — Pemilihan mesin selektif dan acuan H+1/H+2, K13 — Keterlibatan vendor di VendorPortal, K14 — Cash Valas (mata uang asing), K15 — Lampiran yang hilang dari sumber, K16 — Sumber data Remaining Bill Counter (ditambahkan 2026-11-12), K17 — Arti pembatalan "pada jadwal Cash Count di bulan berjalan" (ditambahkan 2026-11-12) (+10 more)
+Cohesion: 0.09
+Nodes (21): 5.0 Keputusan Cash Count, K10 — Dokumen yang dihasilkan CROWN dan tanda tangan, K11 — Ambang selisih Rp10 juta dan eskalasi, K12 — Pemilihan mesin selektif dan acuan H+1/H+2, K13 — Keterlibatan vendor di VendorPortal, K14 — Cash Valas (mata uang asing), K15 — Lampiran yang hilang dari sumber, K16 — Sumber data Remaining Bill Counter (ditambahkan 2026-11-12) (+13 more)
 
 ### Community 733 - "Panduan Integrasi IDM — CROWN External User API"
 Cohesion: 0.10
 Nodes (19): 1. Ringkasan, 2. Base URL, 3. Mengambil token, 4.1 Buat user — `POST /users` (scope `users:write`), 4.2 Cari berdasarkan username — `GET /users?username=` (scope `users:read`), 4.3 Ambil berdasarkan id — `GET /users/{id}` (scope `users:read`), 4.4 Ubah user — `PUT /users/{id}` (scope `users:write`), 4.5 Nonaktifkan user — `DELETE /users/{id}` (scope `users:write`) (+11 more)
 
-### Community 734 - "resolvePermissionSet"
-Cohesion: 0.08
-Nodes (35): rbacRow, dialDevDB(), chi.Router, grants(), inList(), probe(), rbacHarness(), TestRBACDenialPerMountRow() (+27 more)
+### Community 734 - "harness"
+Cohesion: 0.09
+Nodes (42): TestAssignableRoles_Rejection(), TestProperty6_ProtectedKeysImmuneToEditor(), TestAdminParamForbiddenAtService(), TestCreateRole_InvalidPortalScopeCreatesNothing(), TestCreateRole_VendorPersistsPortalScopeAndAudit(), TestListRoles_ActiveUserCount(), TestUpdateRolePermissions_CrossPortalRejectedMappingUnchanged(), vendorKeyID() (+34 more)
 
 ### Community 735 - "Steering: Frontend Architecture, UI/UX Brand & OpenAPI Sync"
 Cohesion: 0.22
 Nodes (8): 1. Dual Portal Isolation (Sec 3 & Sec 5), 2. OpenAPI 3.0.3 Contract Synchronization (Sec 2, 2a, 11), 3.1 Design System Tokens & Color Strategy (Kiro Steering Sync), 3.2 Typography & Spacing Scale (Kiro Steering Sync), 3.3 Format Finansial & 4 Status Wajib UI, 3. UI/UX, Brand Rules & Formatting (Sec 13), 4. Frontend Testing & Browser Verification (Golden Rule #10 & Sec 8), Steering: Frontend Architecture, UI/UX Brand & OpenAPI Sync
 
-### Community 736 - "rules.py"
-Cohesion: 0.22
-Nodes (13): add_workdays(), classify_offset(), demo(), is_workday(), date, Pure classification rules (.claude/sdlc/replenishment-realisasi/spec.md…, The n-th workday after d (before d when n < 0)., Workdays from the schedule to the fill; negative = early. Non-workdays don't… (+5 more)
+### Community 736 - "checklistHarness"
+Cohesion: 0.60
+Nodes (4): checklistHarness(), testHelpers, TestCashCountChecklist_MigrationSeedsNothing_Integration(), TestCashCountChecklistItemApplier_Lifecycle_Integration()
 
 ### Community 737 - "Common Pitfalls"
 Cohesion: 0.29
@@ -3454,21 +3505,21 @@ Nodes (17): 5.2 Saldo Escrow Harian (ingest file Corebanking → `escrow_batch_r
 Cohesion: 0.33
 Nodes (5): 1. Cross-Cutting Domain Rules (Sec 5 — NON-NEGOTIABLE), 2. Master-Data Maker-Checker Engine (Sec 12 D1–D4), 3. Documented Deviations dari Golden Rule #3 (Sec 12), 4. Keputusan Alur Domain Operasional (Sec 12 Summary), Steering: Security, Cross-Cutting Domain Rules & Resolved Decisions
 
-### Community 743 - "user_admin_vendor_test.go"
-Cohesion: 0.25
-Nodes (12): branchCall, TestUserAdminService_VendorBranch_Integration(), samePtr(), assertFieldError(), equalCalls(), recordingBranchRepo(), TestUserAdminService_Create_BranchCheckDBError(), TestUserAdminService_Create_VendorMatrix() (+4 more)
+### Community 743 - "importEnv"
+Cohesion: 0.28
+Nodes (5): boolCol(), importEnv, parsePicRoles(), requiredCols(), validateVendor()
 
-### Community 744 - "fakeDB"
-Cohesion: 0.22
-Nodes (4): Entry, fakeDB, fakeReader, User
+### Community 744 - "pks_list.go"
+Cohesion: 0.08
+Nodes (33): CountPksAdminParams, GetVendorPksForUpdateRow, ListPendingPksChangesParams, ListPendingPksChangesRow, ListPksAdminParams, ListPksAdminRow, Queries, NewPksListRepository() (+25 more)
 
 ### Community 745 - "graphify reference: extra exports and benchmark"
 Cohesion: 0.22
 Nodes (8): graphify reference: extra exports and benchmark, Step 6b - Wiki (only if --wiki flag), Step 7 - Neo4j export (only if --neo4j or --neo4j-push flag), Step 7a - FalkorDB export (only if --falkordb or --falkordb-push flag), Step 7b - SVG export (only if --svg flag), Step 7c - GraphML export (only if --graphml flag), Step 7d - MCP server (only if --mcp flag), Step 8 - Token reduction benchmark (only if total_words > 5000)
 
 ### Community 746 - "masterdata_import.go"
-Cohesion: 0.07
-Nodes (35): assignmentSourceCell(), buildChangePreview(), authorizeMasterDataImport(), ImportRowError, MasterDataImporter, importEntityType(), picCells(), picImportKey() (+27 more)
+Cohesion: 0.13
+Nodes (16): assignmentSourceCell(), buildChangePreview(), canonicalPicRolesCell(), importEnv, MasterDataImporter, importDataColumns(), importNatKey(), parseEntityImportCSV() (+8 more)
 
 ### Community 747 - "exq-schema.d.ts"
 Cohesion: 0.29
@@ -3483,28 +3534,32 @@ Cohesion: 0.11
 Nodes (18): 5.1 Parameter Cash Count + Mapping PIC, Acceptance Criteria, Backend / API, Catatan eksekusi, Data, Design, Frontend, Gerbang Sec 4 #7 (+10 more)
 
 ### Community 752 - "Load"
-Cohesion: 0.22
-Nodes (15): main(), run(), durationIn(), Config, intIn(), Load(), LoadCLI(), required() (+7 more)
+Cohesion: 0.28
+Nodes (13): durationIn(), Config, intIn(), Load(), LoadCLI(), required(), env(), TestLoadCLI() (+5 more)
 
 ### Community 753 - "public.dsr_receipts"
 Cohesion: 0.40
 Nodes (4): public.dsr_receipts, public, public.users, public.vendors
 
 ### Community 754 - "ExportProgressDialog.tsx"
-Cohesion: 0.23
-Nodes (10): describe(), ExportProgressDialog(), Icon, NUMBER, job(), setup(), ExportDialogProps, ExportPhase (+2 more)
+Cohesion: 0.14
+Nodes (16): describe(), ExportProgressDialog(), Icon, NUMBER, job(), setup(), PreviewExportBar(), PreviewExportBarProps (+8 more)
 
 ### Community 755 - "initials.property.test.ts"
 Cohesion: 0.50
 Nodes (3): getInitials(), spaces, word
 
-### Community 757 - "NewVendorAdminService"
-Cohesion: 0.15
-Nodes (29): GetVendorAdminByIDRow, NewVendorAdminRepository(), TestVendorAdminRepository(), NewVendorAdminService(), activeVendor(), disabledVendor(), TestVendorAdminService_Count_PassesThroughToRepo(), TestVendorAdminService_Create_CodeConflict_StagesNothing() (+21 more)
+### Community 756 - "ImportResult"
+Cohesion: 0.27
+Nodes (7): ImportConfirmResult, MasterDataImporter, importEnv, ImportResult, io.Reader, ccImportSvc, fakeImportServicer
+
+### Community 757 - "newTestRateLimiter"
+Cohesion: 0.32
+Nodes (12): miniredis.Miniredis, RateLimiter, isRateLimitError(), newTestRateLimiter(), TestRateLimiter_AllowsBeforeUsernameLimit(), TestRateLimiter_AllowsUpToIPLimit(), TestRateLimiter_AllowsUpToUsernameLimit(), TestRateLimiter_BlocksAt21stIPAttempt() (+4 more)
 
 ### Community 758 - "master-data-io/api.ts"
 Cohesion: 0.07
-Nodes (39): confirmPicImport(), dryRunPicImport(), upload(), PicImportDialog(), confirmImport(), dryRunImport(), IMPORT_MAX_BYTES, IMPORT_MAX_ROWS (+31 more)
+Nodes (40): confirmPicImport(), dryRunPicImport(), upload(), PicImportDialog(), confirmImport(), dryRunImport(), IMPORT_MAX_BYTES, IMPORT_MAX_ROWS (+32 more)
 
 ### Community 761 - "atm_portal_integration_test.go"
 Cohesion: 0.33
@@ -3526,17 +3581,17 @@ Nodes (9): Backup and Data Retention Design, Design _<User Story 1 Name>_, Desig
 Cohesion: 0.22
 Nodes (8): plugins, rules, react/only-export-components, react/rules-of-hooks, $schema, oxc, typescript, warn
 
-### Community 768 - "get_status"
-Cohesion: 0.50
-Nodes (5): get_status(), get_status_history(), date, get, Request
+### Community 768 - "ShadcnInstaller"
+Cohesion: 0.20
+Nodes (7): main(), Handle shadcn/ui component installation., ShadcnInstaller, Tests for shadcn_add.py, Test adding components that are already installed., Test listing installed components when they exist., Test getting installed components without config.
 
-### Community 769 - "get_status"
-Cohesion: 0.50
-Nodes (5): get_status(), get_status_history(), date, get, Request
+### Community 769 - ".check_shadcn_config"
+Cohesion: 0.21
+Nodes (6): Add all available shadcn/ui components. Args: overwrite: If True, overwrite…, List installed components. Returns: Tuple of (success, message with component…, Check if shadcn is initialized in project. Returns: True if components.json…, Get list of already installed components. Returns: List of installed component…, Read shadcn version from project package.json; fall back to a pinned default., Add shadcn/ui components. Args: components: List of component names to add…
 
 ### Community 785 - "radius"
-Cohesion: 0.11
-Nodes (27): $type, $value, lg, sm, $type, $value, $type, $value (+19 more)
+Cohesion: 0.10
+Nodes (28): $type, $value, lg, sm, $type, $value, $type, $value (+20 more)
 
 ### Community 786 - "TestTailwindConfigGenerator"
 Cohesion: 0.06
@@ -3566,9 +3621,9 @@ Nodes (7): Bug Analysis, Bug Condition (Formal), Bugfix Requirements Document, C
 Cohesion: 0.50
 Nodes (4): get_audit(), date, get, Request
 
-### Community 797 - "get_late"
-Cohesion: 0.50
-Nodes (4): get_late(), date, get, Request
+### Community 797 - "FilterBar.tsx"
+Cohesion: 0.16
+Nodes (13): BRAND_OPTIONS, ChipGroup(), ChipGroupProps, DEPLOYMENT_TYPE_OPTIONS, FilterBar(), FilterBarProps, MACHINE_TYPE_OPTIONS, STATUS_OPTIONS (+5 more)
 
 ### Community 798 - "public.vendor_pks"
 Cohesion: 0.29
@@ -3586,13 +3641,13 @@ Nodes (4): Component Selection, Principles, Rules, Shadcn UI
 Cohesion: 0.40
 Nodes (4): Cara paling cepat melihatnya, Catatan, Hierarki Pengguna — CROWN (Redesign), Isi source
 
-### Community 803 - "get_summary"
-Cohesion: 0.50
-Nodes (4): get_summary(), date, get, Request
+### Community 803 - "time.Duration"
+Cohesion: 0.15
+Nodes (21): APIRate, TokenFailures, redis.Client, NewTokenFailures(), miniredis.Miniredis, redis.Client, mustCheck(), newMiniRedis() (+13 more)
 
-### Community 804 - "TestProperty11SameAsOldAdminRules"
-Cohesion: 0.48
-Nodes (6): oldConflictField(), oldIsValidEmail(), oldValidateProfile(), sameErr(), TestIsPrivilegedCaseAndSpaceInsensitive(), TestProperty11SameAsOldAdminRules()
+### Community 804 - "ValidateProfile"
+Cohesion: 0.10
+Nodes (21): mapWriteError(), ConflictFieldFromConstraint(), IsValidEmail(), IsVendorRole(), NilIfEmpty(), oldConflictField(), oldIsValidEmail(), oldValidateProfile() (+13 more)
 
 ### Community 805 - "Implementation Plan: CMS Dashboard Redesign"
 Cohesion: 0.33
@@ -3602,21 +3657,21 @@ Nodes (5): Implementation Plan: CMS Dashboard Redesign, Notes, Overview, Task De
 Cohesion: 0.33
 Nodes (5): Implementation Plan, Notes, Overview, Task Dependency Graph, Tasks
 
-### Community 807 - "search"
-Cohesion: 0.10
-Nodes (8): Resolve a deprecated in-domain alias, or expose a cross-domain redirect., Main search function with auto-domain detection, search(), _style_search_destination(), TestDiagnosticsContracts, TestSearchDomains, read_rows(), TestStyleTaxonomy
+### Community 807 - "csvexport/cells.go"
+Cohesion: 0.22
+Nodes (20): TestCellsMatchCSVExport(), scopedRows(), vendorExportRow(), vendorVaultExportRow(), ATMAssignmentRow, ATMRow, VendorBranchRow, VendorPICRow (+12 more)
 
-### Community 808 - "get_audit"
-Cohesion: 0.50
-Nodes (4): get_audit(), date, get, Request
+### Community 808 - "serveNotification"
+Cohesion: 0.47
+Nodes (10): notificationRequest(), serveNotification(), TestNotificationHandler_BadRequests(), TestNotificationHandler_ListParsesQuery(), TestNotificationHandler_ListUsesCallerAndDefaults(), TestNotificationHandler_MarkReadOwnOnly(), TestNotificationHandler_ReadAll(), TestNotificationHandler_StoreErrorIs500() (+2 more)
 
 ### Community 809 - "Intent: Limit CIS per area vault vendor + escrow vault"
 Cohesion: 0.33
 Nodes (5): Intent: Limit CIS per area vault vendor + escrow vault, Keputusan yang dibawa dari `vendor-pks-cis-limit` (PO 2026-10-05 — dikonfirmasi ulang saat intent ini dibahas), Open questions (semua dijawab 2026-11-06), Out of scope (sementara), Problem
 
-### Community 810 - "vendor_request_response.go"
-Cohesion: 0.10
-Nodes (35): formatDatePtr(), NewAtmVisitQuotaHandler(), parsePositiveID(), toAtmVisitQuotaResponse(), formatDate(), formatTimestamp(), formatTimestampPtr(), toAuditLogResponse() (+27 more)
+### Community 810 - "net/http.Request"
+Cohesion: 0.06
+Nodes (41): chi.Router, holidayID(), NewAdminHolidayHandler(), chi.Router, parsePositiveID(), chi.Router, NewNotificationHandler(), parseBoundedInt() (+33 more)
 
 ### Community 811 - "frontend-archive/package.json"
 Cohesion: 0.40
@@ -3650,9 +3705,9 @@ Nodes (5): CMS Task Runner (Subagent Instruction), Input, Langkah Eksekusi, Lara
 Cohesion: 0.33
 Nodes (5): Input, Never, ScDD phase file (`spec` ends in `.md`), Skill map, Steps
 
-### Community 819 - "get_late"
-Cohesion: 0.50
-Nodes (4): get_late(), date, get, Request
+### Community 819 - "i64"
+Cohesion: 0.39
+Nodes (11): readSvc(), strp(), TestVendorUserAdmin_Get(), TestVendorUserAdmin_ListErrors(), TestVendorUserAdmin_ListMapsRows(), TestVendorUserAdmin_ListPagingAndFilters(), TestVendorUserAdmin_ListRejectsUnknownStatus(), TestVendorUserAdmin_OptionsError() (+3 more)
 
 ### Community 820 - "React + TypeScript + Vite"
 Cohesion: 0.50
@@ -3670,9 +3725,9 @@ Nodes (3): atmIds, citOrderIds, vendorIds
 Cohesion: 0.07
 Nodes (28): Absolute Don'ts, Approved Backgrounds, Before Using Logo, Clear Space, Co-branding, Color Rules, Color Usage, Color Variants (+20 more)
 
-### Community 841 - "get_summary"
-Cohesion: 0.50
-Nodes (4): get_summary(), date, get, Request
+### Community 841 - "masterdata_change.go"
+Cohesion: 0.14
+Nodes (15): authorizeMasterDataMakerFor(), makerRolesFor(), marshalOrNilJSON(), marshalPayloadJSON(), validateMasterDataOp(), collectedChange, fakePicSubmitter, fakePksSubmitter (+7 more)
 
 ### Community 845 - "042_region_standardization.sql"
 Cohesion: 0.33
@@ -3682,29 +3737,29 @@ Nodes (5): public.migration_042_backup, public.region_cities, public, public.set
 Cohesion: 0.40
 Nodes (5): buildTestRouter(), defaultPages, redirectSearchSchema, renderWithRouter(), TestPages
 
-### Community 847 - "Area 3 — ATM cash forecasting harian — ⏳ (pendukung sudah ada)"
-Cohesion: 0.50
-Nodes (4): Area 3 — ATM cash forecasting harian — ⏳ (pendukung sudah ada), Checklist, Item FSD §3, Konflik PO
+### Community 847 - "Queries"
+Cohesion: 0.11
+Nodes (7): CountDsrLocationMapsParams, CountPackagePricesParams, CountVendorBranchesParams, CountVendorPicsParams, CountVendorsParams, CountVendorVaultsParams, Queries
 
 ### Community 848 - "Component Specifications"
 Cohesion: 0.07
 Nodes (28): Alert, Anatomy, Anatomy, Anatomy, Anatomy, Anatomy, Badge, Button (+20 more)
 
-### Community 849 - "setup"
-Cohesion: 0.14
-Nodes (15): NewTxStore(), setup(), TestService_AuditFailureRollsBackUserChange(), TestService_EachChangeWritesOneAuditAsServiceUser(), TestService_ForUpdateSerialisesConcurrentRoleChange(), Queries, TxRunner, NewTxRunner() (+7 more)
+### Community 849 - "New"
+Cohesion: 0.10
+Nodes (23): Writer, marshal(), NewWriter(), fakeRow, TestWrite_MarshalFailureNeverReachesDB(), TestWrite_PassesFieldsAndNullsEmptyValues(), TestWrite_RejectsMissingActorOrAction(), TestWrite_WrapsInsertError() (+15 more)
 
 ### Community 869 - "shadcn/ui Accessibility Patterns"
 Cohesion: 0.07
 Nodes (28): Accordion, Alert, ARIA Labels, Checkbox and Radio, Color Contrast, Command Palette Navigation, Component-Specific Patterns, Dialog/Modal Navigation (+20 more)
 
-### Community 871 - "ValidClientIDFormat"
-Cohesion: 0.26
-Nodes (11): HashSecret(), NewClientID(), NewSecret(), randomBytes(), TestDummyHashCost(), TestHashAndVerifySecret(), TestHashSecretTooLong(), TestNewClientID() (+3 more)
+### Community 871 - "vendor-users.tsx"
+Cohesion: 0.15
+Nodes (6): adminVendorUsersRoute, adminVendorUsersEditRoute, VendorUserFormPage, adminVendorUsersNewRoute, VendorUserFormPage, VendorUsersPage
 
-### Community 872 - ".Get"
-Cohesion: 0.21
-Nodes (11): getRegionRowToResponse(), chi.Router, listRegionRowToResponse(), NewAdminRegionHandler(), parseRegionPageParams(), parseRegionStatusParam(), regionToResponse(), AdminRegionHandler (+3 more)
+### Community 872 - "producers_test.go"
+Cohesion: 0.15
+Nodes (29): dayAt(), Querier, ReportParams, goldenReportQ(), renderReport(), reportJob(), TestAmountMismatchPagingAndLimit(), TestDailyPagingSpansPagesInOrder() (+21 more)
 
 ### Community 874 - "html-token-validator.py"
 Cohesion: 0.13
@@ -3723,24 +3778,24 @@ Cohesion: 0.17
 Nodes (11): Hasil yang Diharapkan (Proposed Outcome), Introduction, Keputusan & Jawaban Open Questions (Dikonfirmasi User — 2026-11-11), Latar Belakang & Masalah, Penyesuaian Export & Skema Vendor Vaults, Vendor Branches, Vendors, dan Menu Export PKS (`vendor-vaults-export-revamp`), Requirement 1: Restrukturisasi Skema & Kolom Vendor Vaults (`/exports/vendor-vaults`), Requirement 2: Penyesuaian Vendor Branches (`/exports/vendor-branches`), Requirement 3: Penyesuaian Export Vendors (`/exports/vendors`) (+3 more)
 
 ### Community 878 - "AdminMasterDataImportHandler"
-Cohesion: 0.14
-Nodes (14): chi.Router, AdminMasterDataImportHandler, NewAdminMasterDataImportHandler(), queryInt(), uploadedCSV(), writeBadFilter(), writeHistoryError(), AdminMasterDataImportHandler (+6 more)
+Cohesion: 0.18
+Nodes (11): chi.Router, AdminMasterDataImportHandler, NewAdminMasterDataImportHandler(), queryInt(), writeBadFilter(), writeHistoryError(), AdminMasterDataImportHandler, redis.Cmdable (+3 more)
 
-### Community 884 - "RegionAdminService"
-Cohesion: 0.12
-Nodes (25): pgx.Tx, CreateRegionRequest, UpdateRegionNameRequest, isRegionAdminActor(), NewRegionAdminService(), normalizeRegionCode(), TestCreateRegion_InvalidInputRejectedWithoutMutation(), TestRegionCode_NormalizedAndAcceptedIffAlnum() (+17 more)
+### Community 884 - "Region"
+Cohesion: 0.17
+Nodes (15): Region, pgx.Tx, CreateRegionRequest, UpdateRegionNameRequest, isRegionAdminActor(), NewRegionAdminService(), normalizeRegionCode(), TestCreateRegion_InvalidInputRejectedWithoutMutation() (+7 more)
 
 ### Community 885 - "adminCtx"
-Cohesion: 0.09
-Nodes (45): TestCashCountCategoryParams_SubmitApprove_Integration(), checkScenarioErr(), notifyOutcome, newNotifyRig(), notifyScenarios(), runApprove(), runForOutcome(), TestApprovalNotify_CallPerScenario() (+37 more)
+Cohesion: 0.11
+Nodes (34): TestCashCountCategoryParams_SubmitApprove_Integration(), NewCashCountPicAdminService(), picInt(), picStr(), TestCashCountPicAdminService_Create(), TestCashCountPicAdminService_CreateNormalisesTarget(), TestCashCountPicAdminService_UpdateDisableEnable(), NewMasterDataChangeService() (+26 more)
 
 ### Community 886 - "Checklist 7 Langkah"
 Cohesion: 0.20
 Nodes (9): 1. Tentukan Target Service & Bentuk Response JSON, 2. Patuhi Pemisahan Layer (`handler` -> `service` -> `repository`), 3. Kepatuhan Maker-Checker & Transaksi `audit_logs`, 4. Keamanan Otorisasi & Nilai Uang, 5. Registrasi Route & Dependency Injection, 6. Pembaruan Kontrak OpenAPI (Jika di `backend/`), 7. Pengujian (Table-Driven Tests) & Linter, Checklist 7 Langkah (+1 more)
 
-### Community 887 - ".reasonAction"
-Cohesion: 0.27
-Nodes (6): chi.Router, NewAdminVendorPksHandler(), respondVendorPks(), AdminVendorPksHandler, VendorPksAdminServicer, vendorPksReasonBody
+### Community 887 - "Load"
+Cohesion: 0.20
+Nodes (19): Load(), parseDuration(), parseSessionLifetime(), ParseTrustedProxies(), parseTrustedProxies(), setEnvForTest(), TestLoad_Error_JWTSecretTooShort(), TestLoad_Error_MissingDatabaseURL() (+11 more)
 
 ### Community 892 - "Checklist 6 Langkah"
 Cohesion: 0.22
@@ -3749,6 +3804,10 @@ Nodes (8): 1. Desain Skema & File Migrasi, 2. Cek Status Migrasi, 3. Penulisan Q
 ### Community 893 - "Struktur Folder `.agents/` (Google Antigravity / Gemini)"
 Cohesion: 0.50
 Nodes (3): Ketentuan Penting Antigravity, Peta Direktori, Struktur Folder `.agents/` (Google Antigravity / Gemini)
+
+### Community 894 - "LateCheckTest"
+Cohesion: 0.12
+Nodes (9): is_source_done(), Connection, Check if the SLA deadline passed without completion (Requirement 2)., True when import_jobs has a completed row for source+date, or the legacy table…, IsSourceDoneTest, LateCheckTest, skipUnless, A13 per source, against the real legacy tables; every write is rolled back. (+1 more)
 
 ### Community 895 - "graphify reference: add a URL and watch a folder"
 Cohesion: 0.50
@@ -3766,13 +3825,13 @@ Nodes (3): For --cluster-only, For --update (incremental re-extraction), graphif
 Cohesion: 0.08
 Nodes (27): $type, $value, $type, $value, $type, $value, $type, $value (+19 more)
 
-### Community 904 - "button"
-Cohesion: 0.12
-Nodes (18): fg, font-size, hover-bg, padding-x, padding-y, button, $type, $value (+10 more)
+### Community 904 - "input"
+Cohesion: 0.10
+Nodes (27): $type, $value, $type, $value, bg, radius, bg, border (+19 more)
 
-### Community 905 - "ApprovalHandler"
-Cohesion: 0.13
-Nodes (12): chi.Router, ApprovalHandler, toInboxResponse(), ApprovalHandler, ApprovalHandler, ApprovalOrchestrator, approvalRequestResponse, inboxItemResponse (+4 more)
+### Community 905 - "CashCountAnomalyCategoryHandler"
+Cohesion: 0.36
+Nodes (4): chi.Router, NewCashCountAnomalyCategoryHandler(), CashCountAnomalyCategoryHandler, CashCountAnomalyCategoryServicer
 
 ### Community 906 - "Asset Approval Checklist"
 Cohesion: 0.08
@@ -3798,9 +3857,9 @@ Nodes (7): 1. Routing Beban Kerja (`db` vs `dbRead`), 2. Pencegahan N+1 Query, 3
 Cohesion: 0.12
 Nodes (26): $type, $value, $type, $value, $type, $value, 500, 600 (+18 more)
 
-### Community 917 - "applyAssignmentCreate"
-Cohesion: 0.36
-Nodes (8): applyAssignmentCreate(), applyAssignmentUpdate(), applyAutoAssignment(), assignmentDates(), ATMAssignmentUpdatePayload, pgx.Tx, mapAssignmentDBError(), ATMAssignmentApplier
+### Community 917 - "MasterDataIOPage.tsx"
+Cohesion: 0.16
+Nodes (13): MasterDataIOPage(), onKeyDown(), panelId(), tabId(), TABS, confirm, downloadTemplate, dryRun (+5 more)
 
 ### Community 918 - "Color Palette Management"
 Cohesion: 0.08
@@ -3818,6 +3877,14 @@ Nodes (19): BM25, detect_domain(), _load_csv(), Load CSV and return list of dict
 Cohesion: 0.60
 Nodes (5): hardDeleteRe(), stripSQLLineComments(), TestNoHardDeletePattern_ActuallyFires(), TestQueries_NoHardDelete(), regexp.Regexp
 
+### Community 922 - "menubar.jsx"
+Cohesion: 0.12
+Nodes (11): Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarLabel, MenubarRadioItem, MenubarSeparator, MenubarShortcut() (+3 more)
+
+### Community 923 - "setup"
+Cohesion: 0.26
+Nodes (10): NewReader(), NewTxStore(), setup(), TestService_AuditFailureRollsBackUserChange(), TestService_EachChangeWritesOneAuditAsServiceUser(), TestService_ForUpdateSerialisesConcurrentRoleChange(), auditRow, env (+2 more)
+
 ### Community 925 - "navigation-menu.jsx"
 Cohesion: 0.29
 Nodes (7): NavigationMenu, NavigationMenuContent, NavigationMenuIndicator, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle, NavigationMenuViewport
@@ -3830,13 +3897,21 @@ Nodes (6): public.next_vendor_vault_name(), public.vendor_branches, public.vendo
 Cohesion: 0.08
 Nodes (24): Accessibility, Accessibility Requirements, ARIA States, Color Contrast, Color Variants, Disabled States, Error Messages, Error States (+16 more)
 
+### Community 928 - "atm_portal_filter_property_test.go"
+Cohesion: 0.26
+Nodes (11): containsFold(), pgx.Tx, insertTestATMWithLifecycle(), nullableDecimalOrderOK(), nullableTimeOrderOK(), sortedPairOK(), stringOrderOK(), strOrNil() (+3 more)
+
 ### Community 929 - "gemini-cms-devplanner.md"
-Cohesion: 0.18
-Nodes (7): 2026-11-20 — Fix CI Failures on PR #5 (Go Toolchain Vulnerability & Test Statement Coverage), Bug Fix Log (Gemini / Antigravity), Small Work Log (Gemini / Antigravity), Disiplin Gate, Panduan Pemilihan LLM pada `tasks.md`, Spesifikasi Fitur (`.agents/specs/`), Struktur Folder per Fitur
+Cohesion: 0.28
+Nodes (3): 2026-11-20 — Fix CI Failures on PR #5 (Go Toolchain Vulnerability & Test Statement Coverage), Bug Fix Log (Gemini / Antigravity), Small Work Log (Gemini / Antigravity)
 
 ### Community 935 - "Tasks: Penyesuaian Export & Skema Vendor Vaults, Vendor Branches, Vendors, dan Menu Export PKS (`vendor-vaults-export-revamp`)"
 Cohesion: 0.29
 Nodes (7): Catatan eksekusi, Model Split, Notes, Overview, Task Dependency Graph, Tasks: Penyesuaian Export & Skema Vendor Vaults, Vendor Branches, Vendors, dan Menu Export PKS (`vendor-vaults-export-revamp`), Test Results
+
+### Community 936 - "db/replenish_classifications.sql.go"
+Cohesion: 0.17
+Nodes (10): Queries, ReplenishClassificationAmount, CountReplenishClassificationsParams, ListReplenishClassificationsParams, ReportReplenishTripsParams, ReportReplenishTripsRow, SummarizeReplenishClassificationsParams, SummarizeReplenishClassificationsRow (+2 more)
 
 ### Community 937 - "UI Styling Skill"
 Cohesion: 0.08
@@ -3863,28 +3938,44 @@ Cohesion: 0.40
 Nodes (5): Daftar Task, Wave 1 — Fondasi Skema Database, `sqlc`, & Kontrak `pkg/csvexport`, Wave 2 — Layer Backend (`backend/` & `backend-exq/`), Wave 3 — Layer Frontend (`frontend/CompanyPortal-Vite/`), Wave 4 — Verifikasi End-to-End, Audit Kepatuhan Finansial, & Pembaruan Graphify
 
 ### Community 943 - "github.com/jackc/pgx/v5/pgconn.CommandTag"
-Cohesion: 0.06
-Nodes (18): fakeDB, pgx.Row, pgx.Rows, fakeDB, pgx.Row, pgx.Rows, pgx.Row, pgx.Rows (+10 more)
+Cohesion: 0.04
+Nodes (21): fakeDB, pgx.Row, pgx.Rows, fakeDB, pgx.Row, pgx.Rows, NewRepository(), pgx.Row (+13 more)
+
+### Community 944 - "VendorUserFormPage.tsx"
+Cohesion: 0.29
+Nodes (7): getVendorUser(), getVendorUserOptions(), VendorUserFormPage(), OPTIONS, vendorUser(), LIST, navigate
 
 ### Community 946 - "Phase 2 — Operasional ATM (inti transaksional harian) ← SAAT INI"
 Cohesion: 0.17
 Nodes (12): 2.1 Forecast / Order ATM — ✅ DITUTUP 2026-10-08 (tanpa engine), 2.2 Replenishment (fungsi CIT di `backend/`), 2.2a Penetapan vault oleh ACM — ✅ dibangun (v1 `ef6dbfe`, v3 `94c4189`), 2.2b Kirim CIT yang disetujui ke vendor — ✅ dibangun `42e7b08` (mig `029`), 2.2c Realisasi vs order — ✅ dibangun `de5f3af` / `9a5af6d` (mig `031`), 2.2d Pisah akun vendor per peran + cakupan cabang — ✅ dibangun, task 1–14 di-commit (`950ffe1` … `aad7de4`, mig `032`), 2.3 Laporan DSR telat/tidak kirim — ✅ dibangun `67a2d72` (mig `033`, `.claude/sdlc/dsr-late-report/`), 2.4 Forecasting kas ATM harian (scope area 3, FSD v1.0 §3) — dipecah 2026-11-12 (user) (+4 more)
 
+### Community 947 - "patch"
+Cohesion: 0.18
+Nodes (6): Test adding components with overwrite flag., Test successful component addition., Test component addition with subprocess error., Test component addition when npx is not found., Test successful addition of all components., patch
+
 ### Community 948 - "download_test.go"
 Cohesion: 0.31
 Nodes (14): collect(), dlJob(), ChunkIterator, Service, newDL(), TestAbortDownload(), TestCompleteDownload_DeletesChunksAndMarksDownloaded(), TestCompleteDownload_NotDownloading_LeavesChunks() (+6 more)
+
+### Community 949 - "react"
+Cohesion: 0.02
+Nodes (44): TopBar(), TopBarProps, ButtonProps, CardProps, DataTableProps, PageHeader(), PageHeaderProps, defaultValue (+36 more)
 
 ### Community 951 - "Rencana Pengembangan CROWN — Ringkasan"
 Cohesion: 0.25
 Nodes (8): Fase, Graf dependensi, Keputusan yang sudah ditetapkan, Konvensi kerja, Rencana Pengembangan CROWN — Ringkasan, Scope CROWN (enam area), ⛔ Scope guard — baca sebelum memulai task APA PUN, Strategi urutan
 
-### Community 952 - "RoleMgmtHandler"
-Cohesion: 0.27
-Nodes (6): chi.Router, NewRoleMgmtHandler(), createRoleRequestBody, RoleMgmtHandler, RoleMgmtServicer, updateRolePermissionsRequestBody
+### Community 952 - "Repository"
+Cohesion: 0.04
+Nodes (25): MenuFeature, Role, CreateRoleParams, ListRolesWithPermissionsRow, Queries, catalogEntryToResponse(), rolesWithPermissionsToResponse(), roleToResponse() (+17 more)
 
 ### Community 953 - "Workflow"
 Cohesion: 0.08
 Nodes (23): Art Direction Styles (Reuse from Banner), Color & Contrast, Design Best Practices, HTML Design Rules, HTML Template Structure, Option A: Chrome Headless CLI (Recommended — zero dependencies), Option B: chrome-devtools skill, Option C: Playwright script (+15 more)
+
+### Community 954 - "DsrPage.tsx"
+Cohesion: 0.22
+Nodes (6): columnHelper, columns, DsrPage(), statusBadgeMap, m, ROWS
 
 ### Community 957 - "Design System"
 Cohesion: 0.09
@@ -3898,57 +3989,65 @@ Nodes (3): TOAST_CONFIG, ToastContainer(), ToastItemProps
 Cohesion: 0.29
 Nodes (6): At every gate, CMS2 ScDD driver, Don't, Gates — never self-approve, Step 0 — every time, Steps
 
-### Community 961 - "compute_checksum"
-Cohesion: 0.12
-Nodes (13): DetectedFile, date, True if file_type is late for the given processing_date., Mark a late_detections record resolved when the file achieves completed status., Find files in the not_processed directory for a given file type., Find files remaining in the input directory after the ETL window closed., Record newly detected files in import_jobs as `failed` (FR12). Idempotent per…, compute_checksum() (+5 more)
+### Community 961 - "detector.py"
+Cohesion: 0.05
+Nodes (30): DetectedFile, _FakeSettings, FileDetector, _PastSlaSettings, Any, date, datetime, Path (+22 more)
 
-### Community 963 - "mountVendorReadGroup"
+### Community 962 - "acm-areas.tsx"
+Cohesion: 0.18
+Nodes (4): AdminAcmAreasPage, adminAcmAreasRoute, AdminRegionsPage, adminRegionsRoute
+
+### Community 963 - "applyAssignmentCreate"
 Cohesion: 0.36
-Nodes (8): mountVendorReadGroup(), TestAdminPksHandler_List_Errors(), TestAdminPksHandler_List_PassesQueryAndRole(), TestAdminPksHandler_Reminder(), TestVendorReadGroup_RoleMatrix(), NewAdminVendorHandler(), fakeReminderServicer, VendorAdminServicer
+Nodes (8): applyAssignmentCreate(), applyAssignmentUpdate(), applyAutoAssignment(), assignmentDates(), ATMAssignmentUpdatePayload, pgx.Tx, mapAssignmentDBError(), ATMAssignmentApplier
 
-### Community 964 - "auth_handler_permissions_test.go"
-Cohesion: 0.29
-Nodes (9): getMyPermissions(), mountMyPermissions(), TestAuthHandler_Me_PartyScope(), TestAuthHandler_MyPermissions(), TestAuthHandler_MyPermissions_NoToken_Unauthorized(), TestAuthHandler_MyPermissions_ReflectsGrantChange(), TestAuthHandler_MyPermissions_RepoError_500(), fakePermKeys (+1 more)
+### Community 964 - "mountVendorReadGroup"
+Cohesion: 0.24
+Nodes (12): mountVendorReadGroup(), TestAdminPksHandler_List_Errors(), TestAdminPksHandler_List_PassesQueryAndRole(), TestAdminPksHandler_Reminder(), TestVendorReadGroup_RoleMatrix(), ccNumeric(), mountCashCountCategoryParamsHandler(), TestCashCountCategoryParamsHandler_Create() (+4 more)
 
 ### Community 965 - "parameters.test.tsx"
 Cohesion: 0.33
 Nodes (3): ACTIVE, { get, post, toast }, User
 
-### Community 967 - ".toggle"
-Cohesion: 0.36
-Nodes (4): chi.Router, NewCashCountAnomalyCategoryHandler(), CashCountAnomalyCategoryHandler, CashCountAnomalyCategoryServicer
+### Community 967 - "regionHarness"
+Cohesion: 0.27
+Nodes (16): longString(), queryRowScanRegion(), regionHarness(), TestCreateRegion_AuditFailureRollsBack(), TestCreateRegion_AuthorizationMatrix(), TestCreateRegion_CodeConflictRejectsAndCreatesNoRow(), TestCreateRegion_NormalizesCodeAndWritesAudit(), TestCreateRegion_ValidationRejectsBadCodeAndName() (+8 more)
 
 ### Community 969 - "Tailwind CSS Customization"
 Cohesion: 0.09
 Nodes (22): @apply Directive, Best Practices, Color Customization, Complete Tailwind Config, Configuration Examples, Content Configuration, Custom Color Palette, Custom Font Sizes (+14 more)
 
+### Community 970 - "useVendorRequestActions"
+Cohesion: 0.27
+Nodes (8): useReasonDialog(), useVendorRequestActions(), handleApproveCompletion(), handleSubmitCompletion(), runAction(), saveEditedItems(), showErrorToast(), submitWithReason()
+
 ### Community 973 - "TailwindConfigGenerator"
 Cohesion: 0.10
 Nodes (12): main(), Add custom font families. Args: fonts: Dict of font_type: [font_names] e.g.,…, Add custom spacing values. Args: spacing: Dict of name: value e.g., {'18':…, Add custom breakpoints. Args: breakpoints: Dict of name: width e.g., {'3xl':…, Add plugin requirements. Args: plugins: List of plugin names e.g.,…, Get plugin recommendations based on configuration. Returns: List of recommended…, Generate Tailwind CSS configuration files., Validate configuration. Returns: Tuple of (valid, message) (+4 more)
 
-### Community 983 - "NewCashCountCategoryParamsHandler"
-Cohesion: 0.36
-Nodes (6): cashCountAmountString(), cashCountCategoryParamsJSON(), chi.Router, NewCashCountCategoryParamsHandler(), CashCountCategoryParamsHandler, CashCountCategoryParamsServicer
+### Community 983 - "applyVendorPksCreate"
+Cohesion: 0.39
+Nodes (5): applyVendorPksCreate(), pgx.Tx, mapVendorPksInsertError(), sameInt64Ptr(), VendorPksApplier
 
-### Community 984 - ".toggle"
-Cohesion: 0.36
-Nodes (4): chi.Router, NewCashCountAreaHandler(), CashCountAreaHandler, CashCountAreaServicer
+### Community 984 - "NewService"
+Cohesion: 0.18
+Nodes (22): Message, Querier, Recipients, Service, NewService(), normalizeEmail(), optional(), resolveUsers() (+14 more)
 
-### Community 986 - "ImportJobsCommittedTest"
-Cohesion: 0.16
-Nodes (5): h(), ImportJobsCommittedTest, skipUnless, Integration tests for lib/import_jobs.py against a real Postgres with migration…, Needs committed rows: parallel connections (A4) and a real clock (A8).
+### Community 986 - "NewWriter"
+Cohesion: 0.23
+Nodes (12): main(), run(), Writer, encoding/csv.Writer, io.Writer, TestWriterAndTemplate(), FuzzCSVSafe(), FuzzWriterRoundTrip() (+4 more)
 
-### Community 990 - "BM25"
-Cohesion: 0.12
-Nodes (8): BM25, BM25 ranking algorithm for text search, Lowercase, normalize synonyms, split, remove punctuation, filter stopwords, Build BM25 index from documents, Score all documents against query, All indexed terms, for suggestion/typo-recovery purposes., TestBm25CoreBehavior, TestTokenizer
+### Community 990 - "detect_domain"
+Cohesion: 0.07
+Nodes (12): BM25, detect_domain(), BM25 ranking algorithm for text search, Lowercase, normalize synonyms, split, remove punctuation, filter stopwords, Build BM25 index from documents, Score all documents against query, All indexed terms, for suggestion/typo-recovery purposes., Auto-detect the most relevant domain from query. Matches are weighted by… (+4 more)
 
-### Community 991 - "mountAdminATMAssignmentHandler"
-Cohesion: 0.20
-Nodes (19): NewAdminATMAssignmentHandler(), assignmentTokenSvc(), mountAdminATMAssignmentHandler(), mountPackageOptions(), TestAdminATMAssignmentHandler_CoMountedWithATMCrudRouter(), TestAdminATMAssignmentHandler_Create_ErrorMapping(), TestAdminATMAssignmentHandler_Create_Returns202(), TestAdminATMAssignmentHandler_Create_VendorSourcePayloadReachesService() (+11 more)
+### Community 991 - "runner_integration_test.go"
+Cohesion: 0.38
+Nodes (14): pgx.ConnConfig, migrate(), queryInt(), status(), tableExists(), tempDB(), TestBaselineMarksWithoutRunningSQL(), TestChecksumMismatchStopsBeforeRunningAnything() (+6 more)
 
-### Community 992 - "ImportBatchDialog.test.tsx"
-Cohesion: 0.25
-Nodes (6): batch(), change(), getBatch, retryApply, router, toast
+### Community 992 - "ImportBatchDialog.tsx"
+Cohesion: 0.08
+Nodes (30): getImportBatch(), ImportBatchChange, ImportBatchFilter, ImportBatchPage, IO_ENTITIES, IoEntity, BATCH_STATUS, BATCH_STATUS_CODES (+22 more)
 
 ### Community 993 - "Routing by Task Type"
 Cohesion: 0.10
@@ -3970,25 +4069,29 @@ Nodes (3): public.vendor_pks_types, public.set_updated_at, trg_vendor_pks_types_
 Cohesion: 0.15
 Nodes (19): _e(), generate_chart_slide(), generate_cta_slide(), generate_deck(), generate_metrics_slide(), generate_problem_slide(), generate_solution_slide(), generate_testimonial_slide() (+11 more)
 
+### Community 998 - "notification/integration_test.go"
+Cohesion: 0.56
+Nodes (9): activeUserIDs(), countFor(), pgx.Tx, integrationTx(), TestIntegration_PurgeDeletesOnlyOldRows(), TestIntegration_RepositoryScopesToOwner(), TestIntegration_SendExpandsVendorUsersAndPICs(), TestIntegration_SendRollsBackWithCallerTx() (+1 more)
+
 ### Community 999 - "DsrLateReportRepository"
 Cohesion: 0.10
 Nodes (26): CountDsrLateDailyParams, ListDsrLateDailyParams, ListDsrLateDailyRow, ListDsrLateSummaryParams, ListDsrLateSummaryRow, ListDsrLateUnmappedLabelsParams, ListDsrLateUnmappedLabelsRow, ListDsrLateUnmappedVaultsParams (+18 more)
 
-### Community 1000 - "VendorPortal-Vite/src/components/ui/Button.tsx"
-Cohesion: 0.29
-Nodes (5): ButtonProps, ButtonSize, ButtonVariant, sizeStyles, variantStyles
+### Community 1000 - "dsr_upload_handler.go"
+Cohesion: 0.23
+Nodes (15): toDsrSheetDetailResponse(), toDsrSheetResponse(), toDsrUploadListResponse(), toDsrUploadResponse(), confirmRequest, dsrCaller, dsrDailyRowResponse, dsrRencanaIsiRowResponse (+7 more)
 
 ### Community 1001 - "shadcn/ui Theming & Customization"
 Cohesion: 0.10
 Nodes (19): Base Color Presets, Best Practices, Color Customization, Color Format, Component Customization, CSS Variable System, Customize Styles, Customize Variants (+11 more)
 
-### Community 1007 - "VendorPksType"
-Cohesion: 0.04
-Nodes (52): VendorPksType, GetActiveVendorPksRow, GetPendingVendorPksChangesRow, GetVendorPksByIDRow, GetVendorPksVendorRow, Queries, NewPksTypeRepository(), T (+44 more)
+### Community 1007 - "regionStdTx"
+Cohesion: 0.25
+Nodes (13): NewRegionAdminRepository(), TestRegionAdminRepository(), branchCreateChange(), pgx.Row, pgx.Tx, regionStdPool(), regionStdTx(), stdCode() (+5 more)
 
-### Community 1009 - "DsrService"
-Cohesion: 0.12
-Nodes (17): redis.Client, DsrService, NewDsrService(), TestDsrService_CheckUploadRate(), TestDsrService_ListUploads(), TestDsrService_ResolveVendor(), TestDsrService_SheetDetailIsVendorScoped(), TestDsrService_ValidateUpload() (+9 more)
+### Community 1009 - "GetVendorAdminByIDRow"
+Cohesion: 0.18
+Nodes (4): GetVendorAdminByIDRow, NewVendorAdminRepository(), TestVendorAdminRepository(), VendorAdminRepository
 
 ### Community 1010 - "Asset Organization Guide"
 Cohesion: 0.11
@@ -4018,13 +4121,13 @@ Nodes (17): Accent, Applying Semantic Tokens, Background & Foreground, Border & 
 Cohesion: 0.17
 Nodes (17): generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config(), load_brand_colors(), main() (+9 more)
 
-### Community 1020 - "input-group.jsx"
-Cohesion: 0.24
-Nodes (9): InputGroup(), InputGroupAddon(), inputGroupAddonVariants, InputGroupButton(), inputGroupButtonVariants, InputGroupInput(), InputGroupText(), InputGroupTextarea() (+1 more)
+### Community 1020 - "RequireClient"
+Cohesion: 0.09
+Nodes (34): bearerToken(), GetClientContext(), ClientReader, TokenService, grantedScopes(), remoteIP(), RequireClient(), RequireScope() (+26 more)
 
-### Community 1021 - "sp"
-Cohesion: 0.36
-Nodes (12): showStr(), TestNormalizeCisLimit(), TestVendorVaultAdminService_CisLimitInvalid_Rejected(), TestVendorVaultAdminService_Create_CisLimitNormalized(), NewVendorVaultAdminService(), sp(), TestValidateVaultFields(), TestValidateVaultFields_EscrowAndAlamatNormalized() (+4 more)
+### Community 1021 - "historyRouter"
+Cohesion: 0.34
+Nodes (14): decodeMap(), redis.Cmdable, historyGET(), historyRouter(), TestGetBatch_Defaults_NotFound_BadID(), TestGetBatch_JSONShape(), TestHistory_NotRateLimited(), TestHistory_NotWired404() (+6 more)
 
 ### Community 1022 - "TestThresholdGate"
 Cohesion: 0.13
@@ -4066,13 +4169,13 @@ Nodes (14): AIDA (Attention-Interest-Desire-Action), Before-After-Bridge, Contra
 Cohesion: 0.13
 Nodes (14): AIDA (Attention-Interest-Desire-Action), Before-After-Bridge, Contrast Patterns, Copywriting Formulas, Core Formulas, Cost of Inaction, FAB (Features-Advantages-Benefits), Formula-to-Slide Mapping (+6 more)
 
-### Community 1036 - "detect_domain"
-Cohesion: 0.23
-Nodes (3): detect_domain(), Auto-detect the most relevant domain from query. Matches are weighted by…, TestDomainDetection
+### Community 1036 - "design_system.py"
+Cohesion: 0.08
+Nodes (32): ansi_ljust(), _detect_page_type(), format_ascii_box(), format_markdown(), format_master_md(), format_page_override_md(), generate_design_system(), _generate_intelligent_overrides() (+24 more)
 
-### Community 1037 - "producers_test.go"
-Cohesion: 0.25
-Nodes (15): TestPreviewRevampedProducersAndVendorPks(), deref(), i64(), itoa(), run(), samePtrs(), str(), strp() (+7 more)
+### Community 1037 - "acmAreaHarness"
+Cohesion: 0.53
+Nodes (8): acmAreaHarness(), countAudit(), pgx.Tx, seedAcmUser(), seedRow(), TestAcmAreaAdmin_AuditFailureRollsBack_Integration(), TestAcmAreaAdmin_Lifecycle_Integration(), TestAcmAreaAdmin_Regions_Integration()
 
 ### Community 1039 - "Banner Design - Multi-Format Creative Banner System"
 Cohesion: 0.14
@@ -4106,9 +4209,9 @@ Nodes (13): Animation Tokens, Base Layer, Button Example, Component Classes, CSS
 Cohesion: 0.14
 Nodes (13): Card Styles, Component Variants, CSS Structures, Feature Grid (3 columns), Layout Decision Flow, Layout Patterns, Layout Selection by Use Case, Metric Styles (+5 more)
 
-### Community 1047 - "dsr_upload_handler.go"
-Cohesion: 0.26
-Nodes (13): toDsrSheetResponse(), toDsrUploadListResponse(), toDsrUploadResponse(), confirmRequest, dsrDailyRowResponse, dsrRencanaIsiRowResponse, dsrRowErrorResponse, dsrSheetDetailResponse (+5 more)
+### Community 1047 - "net/http.ResponseWriter"
+Cohesion: 0.05
+Nodes (44): acmAreaDetailJSON(), acmAreaJSON(), chi.Router, NewAdminAcmAreaHandler(), uploadedCSV(), writeImportError(), handleVendorPksError(), clearRefreshCookie() (+36 more)
 
 ### Community 1049 - "brand/references/update.md"
 Cohesion: 0.15
@@ -4134,21 +4237,21 @@ Nodes (11): extensions, formatReport(), fs, getFiles(), main(), parseArgs(), pat
 Cohesion: 0.17
 Nodes (11): $type, $value, dark, semantic, $schema, $type, $value, semantic (+3 more)
 
-### Community 1055 - "ShadcnInstaller"
-Cohesion: 0.20
-Nodes (7): main(), Handle shadcn/ui component installation., ShadcnInstaller, Tests for shadcn_add.py, Test adding components that are already installed., Test listing installed components when they exist., Test getting installed components without config.
+### Community 1055 - "VendorRequestDetail.test.tsx"
+Cohesion: 0.17
+Nodes (7): approveCompletionSpy, BASE_DETAIL, submitCompletionSpy, useVendorPartiesMock, useVendorRequestMock, vendorReturnSpy, VendorRequestDetail()
 
-### Community 1056 - ".check_shadcn_config"
-Cohesion: 0.21
-Nodes (6): Add all available shadcn/ui components. Args: overwrite: If True, overwrite…, List installed components. Returns: Tuple of (success, message with component…, Check if shadcn is initialized in project. Returns: True if components.json…, Get list of already installed components. Returns: List of installed component…, Read shadcn version from project package.json; fall back to a pinned default., Add shadcn/ui components. Args: components: List of component names to add…
+### Community 1056 - "VendorUserForm.test.tsx"
+Cohesion: 0.25
+Nodes (4): create, field(), fillRequired(), update
 
 ### Community 1057 - ".generate_config_string"
 Cohesion: 0.20
 Nodes (6): Generate configuration file content. Returns: Configuration file as string, Generate TypeScript configuration., Generate JavaScript configuration., Format plugins array for config. Validates each plugin name against a strict…, Add indentation to JSON string., Write configuration to file. Returns: Tuple of (success, message)
 
-### Community 1058 - "backend-exq/internal/handler/openapi_contract_test.go"
+### Community 1058 - "Queries"
 Cohesion: 0.18
-Nodes (20): contractJob(), contractQueuedJob(), contractReportJob(), contractRouter(), loadContract(), TestOpenAPIContract_Responses(), TestOpenAPIContract_RouteCoverage(), TestOpenAPIContract_SpecValid() (+12 more)
+Nodes (6): Queries, CashCountAnomalyCategory, CreateCashCountAnomalyCategoryParams, CreateCashCountAnomalyCategoryRow, UpdateCashCountAnomalyCategoryParams, UpdateCashCountAnomalyCategoryRow
 
 ### Community 1059 - "Core Visual Elements"
 Cohesion: 0.18
@@ -4166,17 +4269,21 @@ Nodes (10): Bold Dynamic, CIP Design Style Guide, Classic Traditional, Color Psy
 Cohesion: 0.18
 Nodes (8): args, fs, minimal, MINIMAL_TOKENS, path, projectRoot, tokensPath, wrapStyle
 
-### Community 1063 - "primitive"
-Cohesion: 0.18
-Nodes (11): fast, normal, slow, $type, $value, $type, $value, primitive (+3 more)
+### Community 1063 - "duration"
+Cohesion: 0.20
+Nodes (10): fast, normal, slow, $type, $value, $type, $value, duration (+2 more)
 
-### Community 1064 - "patch"
-Cohesion: 0.18
-Nodes (6): Test adding components with overwrite flag., Test successful component addition., Test component addition with subprocess error., Test component addition when npx is not found., Test successful addition of all components., patch
+### Community 1064 - "AdminDsrLocationMapHandler"
+Cohesion: 0.26
+Nodes (4): chi.Router, NewAdminDsrLocationMapHandler(), AdminDsrLocationMapHandler, DsrLocationMapAdminServicer
 
 ### Community 1065 - "test_tailwind_config_gen.py"
 Cohesion: 0.22
 Nodes (8): Tests for tailwind_config_gen.py, Reduce a generated TS/JS config to a bare assignable object so it can be handed…, Regression guard for the missing-comma bug between the ``theme`` block and…, The property preceding ``plugins`` must end with a comma (pure-Python check, so…, The emitted config parses as valid JS via ``node --check``., _strip_to_object(), TestGeneratedConfigIsValidJs, parametrize
+
+### Community 1066 - "Orchestrator"
+Cohesion: 0.23
+Nodes (6): AvailabilityRepository, Orchestrator, ResolveEffectiveApprover(), TestResolveEffectiveApprover(), AuditWriter, isDocumentConflict()
 
 ### Community 1067 - "Brand"
 Cohesion: 0.20
@@ -4206,17 +4313,17 @@ Nodes (9): Common Structures, Duarte Sparkline Pattern, Matching Strategy to Con
 Cohesion: 0.22
 Nodes (6): Any, Path, Initialize generator. Args: typescript: If True, generate .ts config, else .js…, Determine default output path., Create base configuration structure., Get default content paths for framework.
 
-### Community 1074 - "test_text_layout_resilience.py"
-Cohesion: 0.22
-Nodes (3): read_rows(), TestTextLayoutDataContracts, TestTextLayoutRetrieval
+### Community 1074 - "vendor_pks_admin_test.go"
+Cohesion: 0.42
+Nodes (12): newPksRepo(), newPksSvc(), okVendor(), pendingFor(), testPksTypes(), TestVendorPksSubmitNew_PendingPerType(), TestVendorPksSubmitNew_ReplacesPksID(), TestVendorPksSubmitNew_Validation() (+4 more)
 
-### Community 1075 - "match_fills"
-Cohesion: 0.49
-Nodes (6): Fill, match_fills(), One itm_replenish row (a physical fill reported by the ATM)., ticket id -> its fill. Nearest to the schedule first (tie: earlier date, then…, Ticket, MatchTest
+### Community 1075 - "DsrUploadDialog.tsx"
+Cohesion: 0.28
+Nodes (6): DsrUploadDialog(), DsrUploadDialogProps, errorMessage(), IssueList(), issueLocation(), Stage
 
-### Community 1076 - "ClassifyJobTest"
-Cohesion: 0.24
-Nodes (4): ClassifyJobTest, Record, skipUnless, Integration test for replenish_classify.job against real Postgres with…
+### Community 1076 - "ListVendorRealizationsForRequestRow"
+Cohesion: 0.21
+Nodes (5): ListVendorRealizationsForRequestRow, Queries, InsertVendorRealizationAmountParams, ListRequestTicketOrdersRow, UpsertVendorRealizationParams
 
 ### Community 1077 - "sync-brand-to-tokens.cjs"
 Cohesion: 0.33
@@ -4226,25 +4333,33 @@ Nodes (8): adjustBrightness(), { execFileSync }, extractColorsFromMarkdown(), fs
 Cohesion: 0.28
 Nodes (8): Path, Regression tests for validate-tokens.cjs. The validator used to skip any line…, A hardcoded hex on the same line as a var() token is still a violation., A line that references only tokens produces no false positives., _run(), test_flags_hardcoded_hex_sharing_line_with_token(), test_token_only_line_reports_no_violation(), CompletedProcess
 
-### Community 1079 - "AdminVendorPackagePriceHandler"
-Cohesion: 0.42
-Nodes (5): chi.Router, NewAdminVendorPackagePriceHandler(), packagePriceToResponse(), AdminVendorPackagePriceHandler, VendorPackagePriceAdminServicer
+### Community 1079 - "ImportBatchDialog.test.tsx"
+Cohesion: 0.25
+Nodes (6): batch(), change(), getBatch, retryApply, router, toast
 
-### Community 1080 - "CompanyPortal-Vite/src/components/ui/DataTable.tsx"
-Cohesion: 0.27
-Nodes (5): Button(), ButtonProps, DataTableProps, PageNumbers, PageNumbersProps
+### Community 1080 - "get_summary"
+Cohesion: 0.50
+Nodes (4): get_summary(), date, get, Request
+
+### Community 1081 - "serveContractCase"
+Cohesion: 0.18
+Nodes (21): contractJob(), contractQueuedJob(), contractReportJob(), contractRouter(), loadContract(), TestOpenAPIContract_Responses(), TestOpenAPIContract_RouteCoverage(), TestOpenAPIContract_SpecValid() (+13 more)
+
+### Community 1082 - "carousel.jsx"
+Cohesion: 0.21
+Nodes (11): Alert, AlertDescription, AlertTitle, alertVariants, Carousel, CarouselContent, CarouselContext, CarouselItem (+3 more)
 
 ### Community 1083 - "admin/users.tsx"
 Cohesion: 0.22
 Nodes (4): AdminUsersPage, adminUsersRoute, adminUsersNewRoute, CreateUserPage
 
-### Community 1084 - "mountAdminBranchATMHandler"
-Cohesion: 0.24
-Nodes (12): chi.Router, NewAdminBranchATMHandler(), mountAdminBranchATMHandler(), TestAdminBranchATMHandler_List_BadPageSize(), TestAdminBranchATMHandler_List_BadPathID(), TestAdminBranchATMHandler_List_BranchNotFound(), TestAdminBranchATMHandler_List_EmptyResult(), TestAdminBranchATMHandler_List_NoToken_Unauthorized() (+4 more)
+### Community 1084 - "numericFromDecimalPtr"
+Cohesion: 0.22
+Nodes (7): atmMoney(), pgx.Tx, pgx.Tx, numericFromDecimalPtr(), vaultNumerics(), ATMApplier, VendorVaultApplier
 
-### Community 1085 - "applyVendorPksCreate"
-Cohesion: 0.39
-Nodes (5): applyVendorPksCreate(), pgx.Tx, mapVendorPksInsertError(), sameInt64Ptr(), VendorPksApplier
+### Community 1085 - "ExportVendorPksBatchRow"
+Cohesion: 0.31
+Nodes (5): ExportVendorPksBatchParams, ExportVendorPksBatchRow, Queries, pksQ, CountVendorPksReportParams
 
 ### Community 1087 - "Alur E: UI Revamp Development Plan (Khusus Frontend & UI/UX)"
 Cohesion: 0.29
@@ -4262,17 +4377,17 @@ Nodes (6): Animation Classes, Background Images, Base Structure, Chart.js Integr
 Cohesion: 0.29
 Nodes (6): Animation Classes, Background Images, Base Structure, Chart.js Integration, CSS Variables Reference, HTML Slide Template
 
-### Community 1091 - "Kit.jsx"
-Cohesion: 0.04
-Nodes (41): AccordionContent, AccordionItem, AccordionTrigger, Alert, AlertDescription, AlertTitle, alertVariants, Badge() (+33 more)
+### Community 1091 - "AI-Native SDLC"
+Cohesion: 0.25
+Nodes (7): AI-Native SDLC, Artifact chain (fill in order; commit each before starting the next), Artifact templates (what each file is for), Current features, How to start a new feature, Layout, Rules that apply to every feature
 
-### Community 1093 - ".Apply"
-Cohesion: 0.48
-Nodes (4): cashCountAreaUniqueViolation(), pgx.Tx, writeCashCountAreaRegions(), CashCountAreaApplier
+### Community 1092 - "Area 6 — Invoicing trip ATM Replenish — ⏳"
+Cohesion: 0.50
+Nodes (4): Area 6 — Invoicing trip ATM Replenish — ⏳, Checklist, Item FSD §6, Konflik PO
 
-### Community 1094 - ".Apply"
-Cohesion: 0.43
-Nodes (4): ensureBranchHasNoActiveChildren(), pgx.Tx, lockActiveRegion(), VendorBranchApplier
+### Community 1093 - ".toggle"
+Cohesion: 0.31
+Nodes (3): assignmentToResponse(), chi.Router, AdminATMAssignmentHandler
 
 ### Community 1095 - "CMS2 UI Revamp driver"
 Cohesion: 0.29
@@ -4294,57 +4409,149 @@ Nodes (4): Brand Guidelines Template, Document Structure, Extractable Fields, Us
 Cohesion: 0.40
 Nodes (4): Alur 4 Tahap UI Revamp SDLC, Pemetaan Skill untuk Desain Artefak, Struktur Folder per Revamp Layar, UI Revamp Development (`.agents/ui-revamps/`)
 
-### Community 1106 - "pksApi.ts"
-Cohesion: 0.25
-Nodes (3): CreatePksTypePayload, PksType, UpdatePksTypePayload
+### Community 1104 - "AdminPksTypeHandler"
+Cohesion: 0.36
+Nodes (4): chi.Router, NewAdminPksTypeHandler(), AdminPksTypeHandler, PksTypeAdminServicer
+
+### Community 1105 - "toggle-group.jsx"
+Cohesion: 0.43
+Nodes (5): ToggleGroup, ToggleGroupContext, ToggleGroupItem, Toggle, toggleVariants
+
+### Community 1107 - ".Apply"
+Cohesion: 0.43
+Nodes (4): ensureBranchHasNoActiveChildren(), pgx.Tx, lockActiveRegion(), VendorBranchApplier
 
 ### Community 1109 - "CreateUserPage.test.tsx"
 Cohesion: 0.32
 Nodes (4): CreateUserPage(), createMutateAsync, LIST, navigate
 
-### Community 1148 - "input"
-Cohesion: 0.10
-Nodes (27): $type, $value, $type, $value, bg, radius, bg, border (+19 more)
-
-### Community 1150 - "SidebarNavItem.tsx"
+### Community 1118 - "ValidatePasswordStrength"
 Cohesion: 0.50
-Nodes (3): accessibleName(), SidebarNavItem(), SidebarNavItemProps
+Nodes (3): TestValidatePasswordStrength(), TestValidatePasswordStrength_LengthBoundaries(), ValidatePasswordStrength()
 
-### Community 1151 - "parameters.tsx"
+### Community 1119 - "mountAdminATMAssignmentHandler"
+Cohesion: 0.20
+Nodes (19): NewAdminATMAssignmentHandler(), assignmentTokenSvc(), mountAdminATMAssignmentHandler(), mountPackageOptions(), TestAdminATMAssignmentHandler_CoMountedWithATMCrudRouter(), TestAdminATMAssignmentHandler_Create_ErrorMapping(), TestAdminATMAssignmentHandler_Create_Returns202(), TestAdminATMAssignmentHandler_Create_VendorSourcePayloadReachesService() (+11 more)
+
+### Community 1120 - "@tanstack/react-router"
+Cohesion: 0.05
+Nodes (40): listVendors(), toQueryString(), AdminVendorsPage(), confirmPendingAction(), SKELETON_ROW_KEYS, KIND_OPTIONS, STATUS_OPTIONS, VendorFilterBar() (+32 more)
+
+### Community 1121 - "anomalyHarness"
+Cohesion: 0.57
+Nodes (6): anomalyBefore(), anomalyHarness(), testHelpers, TestCashCountAnomalyCategoryApplier_Lifecycle_Integration(), TestCashCountAnomalyCategoryApplier_Reject_Integration(), TestCashCountAnomalyCategoryApplier_Stale_Integration()
+
+### Community 1122 - "New"
+Cohesion: 0.09
+Nodes (14): Queries, New(), pgx.Tx, TestUserAdminRepository_ServiceAccountHidden(), pgx.Tx, pgx.Tx, pgx.Tx, mapCashCountPicErr() (+6 more)
+
+### Community 1123 - "importRouter"
+Cohesion: 0.44
+Nodes (10): importRouter(), TestAdminMasterDataImportHandler_Anonymous_401(), TestAdminMasterDataImportHandler_Confirm_202ThenExisting200(), TestAdminMasterDataImportHandler_Confirm_ErrorMapping(), TestAdminMasterDataImportHandler_Confirm_RouteGuard(), TestAdminMasterDataImportHandler_DryRun_Rejections(), TestAdminMasterDataImportHandler_DryRun_ReturnsPreview(), TestAdminMasterDataImportHandler_OversizedBody_413() (+2 more)
+
+### Community 1124 - "pksApi.ts"
+Cohesion: 0.25
+Nodes (3): CreatePksTypePayload, PksType, UpdatePksTypePayload
+
+### Community 1141 - "readImportCSV"
+Cohesion: 0.31
+Nodes (10): cleanCell(), cleanRecord(), expandLegacy(), ImportRowError, headerMatches(), invalidText(), legacyPick(), readImportCSV() (+2 more)
+
+### Community 1142 - "pics.tsx"
 Cohesion: 0.18
-Nodes (4): CashCountParametersPage, cashCountParametersRoute, RoleManagementPage, rolesRoute
+Nodes (4): CashCountPicsPage, cashCountPicsRoute, AdminPksTypesPage, adminPksTypesRoute
+
+### Community 1143 - "Spesifikasi Fitur (`.agents/specs/`)"
+Cohesion: 0.50
+Nodes (4): Disiplin Gate, Panduan Pemilihan LLM pada `tasks.md`, Spesifikasi Fitur (`.agents/specs/`), Struktur Folder per Fitur
+
+### Community 1145 - "public.final_orders"
+Cohesion: 0.42
+Nodes (8): public.final_order_adjustments, public.final_order_area_lines, public.final_order_atm_lines, public.final_orders, public, public.users, public.vendor_branches, public.dmaa_files
+
+### Community 1146 - "VaultPicker.tsx"
+Cohesion: 0.40
+Nodes (4): VaultOption, VaultPicker(), VaultPickerProps, VendorUserVaultMode
+
+### Community 1147 - "CashCountAreaHandler"
+Cohesion: 0.36
+Nodes (4): chi.Router, NewCashCountAreaHandler(), CashCountAreaHandler, CashCountAreaServicer
 
 ### Community 1152 - "Security & Financial Reviewer (Subagent Instruction — Read-Only)"
 Cohesion: 0.50
 Nodes (3): Daftar Periksa Audit (Checklist Wajib), Format Laporan Review, Security & Financial Reviewer (Subagent Instruction — Read-Only)
 
-### Community 1153 - "RoleContext.tsx"
-Cohesion: 0.33
-Nodes (3): defaultValue, RoleContext, RoleContextValue
+### Community 1153 - "ComputeAreaNeed"
+Cohesion: 0.39
+Nodes (6): ComputeAreaNeed(), TestComputeAreaNeed_PanicsOnNonPositiveDenom(), TestComputeAreaNeed_Q12(), TestProperty1_ComputeAreaNeed(), AreaInput, AreaResult
+
+### Community 1154 - ".ExportVendorPksBatch"
+Cohesion: 0.38
+Nodes (4): Queries, CountVendorPksReportParams, ExportVendorPksBatchParams, ExportVendorPksBatchRow
 
 ### Community 1158 - "settings.tsx"
 Cohesion: 0.47
 Nodes (3): SETTINGS_HUB_KEYS, SettingsHubPage, settingsRoute
 
+### Community 1159 - "dsr-late-report.tsx"
+Cohesion: 0.18
+Nodes (4): dsrLateReportRoute, DsrLateReportScreen, AdminHolidaysPage, adminHolidaysRoute
+
+### Community 1162 - "backend/internal/repository/no_hard_delete_test.go"
+Cohesion: 0.52
+Nodes (6): stripSQLLineComments(), TestNoHardDeletePattern_ActuallyFires(), TestQueries_NoHardDelete(), TestQueries_VendorPksImmutableColumns(), TestVendorPksImmutablePattern_ActuallyFires(), updatesVendorPksImmutable()
+
+### Community 1163 - ".Apply"
+Cohesion: 0.48
+Nodes (4): cashCountAreaUniqueViolation(), pgx.Tx, writeCashCountAreaRegions(), CashCountAreaApplier
+
+### Community 1164 - "MasterDataApprovalDetailReader"
+Cohesion: 0.40
+Nodes (3): ApprovalHandler, MasterDataApprovalBatchReader, MasterDataApprovalDetailReader
+
+### Community 1165 - ".Apply"
+Cohesion: 0.47
+Nodes (3): directorConstraintErr(), pgx.Tx, VendorPicApplier
+
+### Community 1166 - "masterdata_export_golden_test.go"
+Cohesion: 0.70
+Nodes (4): checkGolden(), exportEntityNames(), TestExportGolden_Bytes(), TestExportGolden_Headers()
+
+### Community 1167 - "TestExportScopedRoundTrip_DryRunIsZeroChanges"
+Cohesion: 0.60
+Nodes (4): testHelpers, seedScopedFixture(), TestExportScopedRoundTrip_DryRunIsZeroChanges(), scopedFixture
+
+### Community 1168 - "TestMasterDataExportRepository_KeysetPagingIsCompleteAndExact"
+Cohesion: 0.67
+Nodes (3): R, idsOf(), TestMasterDataExportRepository_KeysetPagingIsCompleteAndExact()
+
+### Community 1169 - "get_audit"
+Cohesion: 0.50
+Nodes (4): get_audit(), date, get, Request
+
+### Community 1170 - "get_late"
+Cohesion: 0.50
+Nodes (4): get_late(), date, get, Request
+
 ## Knowledge Gaps
-- **4986 isolated node(s):** `fs`, `path`, `fs`, `path`, `fs` (+4981 more)
+- **5009 isolated node(s):** `fs`, `path`, `fs`, `path`, `fs` (+5004 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **166 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **163 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `AuditLogSection.tsx`, `cash-flow/types.ts`, `useDmaaForecastUrlState.ts`, `AtmProfileScreen.tsx`, `CitTracker.tsx`, `vendorSide.ts`, `admin-regions/hooks.ts`, `atm-portal-components.test.tsx`, `RealizationsPage.tsx`, `feedback/index.ts`, `DsrSummary.tsx`, `AuthContext.test.tsx`, `cn`, `CompanyPortal-Vite/src/routeTree.ts`, `replenishment/api.ts`, `ReconciliationScreen.tsx`, `alert-dialog.jsx`, `InvoiceFlow.tsx`, `RealizationPanel.tsx`, `vendorScope.test.tsx`, `navigation.property.test.ts`, `CompanyPortal-Vite/src/components/ui/DataTable.tsx`, `dataHooks.test.tsx`, `frontend-archive/src/features/cash-flow/types.ts`, `datasets.ts`, `_auth/login.tsx`, `OrderDetailPage.tsx`, `Kit.jsx`, `vendor-request/types.ts`, `ErrorBoundary`, `SchedulePage.tsx`, `RbacDelegationsPage.tsx`, `useNotifications.ts`, `OrdersPage.tsx`, `Sidebar.test.tsx`, `dsr-late-report/api.ts`, `admin-users/hooks.ts`, `accessibility.property.test.tsx`, `CreateRoleDialog.tsx`, `PksListPage.tsx`, `ExportCatalogPage.tsx`, `Evidence.test.tsx`, `PrototypeScreens.test.tsx`, `hierarki-pengguna-crown/src/App.jsx`, `SidebarNavItem.tsx`, `RoleContext.tsx`, `FileStatusSection.tsx`, `ForecastBrowser.tsx`, `dsrUploadApi.ts`, `useEodQueries.test.tsx`, `VendorRequestCreate.test.tsx`, `exports/hooks.ts`, `role-management/index.ts`, `PreviewTable.tsx`, `PackagePricesPanel.tsx`, `admin-vendors/hooks.ts`, `crown-vendor-detail/src/data.js`, `chart.jsx`, `VendorPackagePriceFormDialog.tsx`, `atm-portal/types.ts`, `RetryDrawer.test.tsx`, `exports/types.ts`, `PermissionEditor.tsx`, `admin-atms/hooks.ts`, `DsrPage.tsx`, `RbacPoliciesPage.tsx`, `shortcuts.property.test.ts`, `field.jsx`, `@tanstack/react-router`, `admin-holidays/api.ts`, `ExportProgressDialog.tsx`, `master-data-io/api.ts`, `frontend-archive/src/components/layout/Sidebar.tsx`, `plugins`, `RbacUsersPage.tsx`, `LoginPage.test.tsx`, `frontend-archive/src/features/replenishment/ReplenishmentScreen.tsx`, `frontend-archive/src/features/invoice/InvoiceFlow.tsx`, `App.tsx`, `ToastContext.tsx`, `useAdminATMsUrlState.ts`, `VendorPicFormDialog.tsx`, `ImportBatchDialog.tsx`, `SettingsHubPage.tsx`, `MasterDataReviewDialog.tsx`, `vault-plan/api.ts`, `time.ts`, `frontend-archive/src/features/cit/CitTracker.tsx`, `notifications/hooks.ts`, `VaultPlan.test.tsx`, `VendorRequestList.tsx`, `audit-log/types.ts`, `AtmPortalScreen.tsx`, `EodMonitoringPage.tsx`, `useVendorRequestActions.ts`, `VendorRequestCreate.tsx`, `routerTestUtils.tsx`, `AdminVendorsPage.tsx`, `ForecastView.tsx`, `command.jsx`, `VaultPlanDetail.tsx`, `RoleManagementPage.tsx`, `MasterDataIOPage.tsx`, `useAdminUsersUrlState.ts`, `pendingApprovalMessage`, `EnrichedDsrRecord`, `CashposProfileTable.tsx`, `navigation-menu.jsx`, `AdminPksTypesPage.tsx`, `AdminUsersPage.tsx`, `frontend-archive/src/features/reconciliation/ReconciliationScreen.tsx`, `cash-count-parameters/api.ts`, `VendorBranchEditPage.tsx`, `CompanyPortal-Vite/src/components/ui/Toast.tsx`, `admin-acm-areas/api.ts`, `exportFormParts.tsx`, `VendorPortal-Vite/src/components/ui/Button.tsx`, `vendor-request/__tests__/apiHooks.test.tsx`, `input-group.jsx`?**
-  _High betweenness centrality (0.178) - this node is a cross-community bridge._
-- **Why does `VendorPackageCreatePayload` connect `vendor_package_admin.go` to `MasterDataChangeRequest`, `admin-vendors/hooks.ts`?**
-  _High betweenness centrality (0.170) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `AuditLogSection.tsx`, `cash-flow/types.ts`, `useDmaaForecastUrlState.ts`, `AtmProfileScreen.tsx`, `CitTracker.tsx`, `vendorSide.ts`, `admin-regions/hooks.ts`, `atm-portal-components.test.tsx`, `RealizationsPage.tsx`, `feedback/index.ts`, `DsrSummary.tsx`, `AuthContext.test.tsx`, `cn`, `VendorRequestDetail.test.tsx`, `CompanyPortal-Vite/src/routeTree.ts`, `replenishment/api.ts`, `ReconciliationScreen.tsx`, `VendorUsersPage.tsx`, `InvoiceFlow.tsx`, `RealizationPanel.tsx`, `DsrUploadDialog.tsx`, `vendorScope.test.tsx`, `navigation.property.test.ts`, `carousel.jsx`, `frontend-archive/src/features/cash-flow/types.ts`, `dataHooks.test.tsx`, `datasets.ts`, `_auth/login.tsx`, `OrderDetailPage.tsx`, `vendor-request/types.ts`, `ErrorBoundary`, `SchedulePage.tsx`, `toggle-group.jsx`, `RbacDelegationsPage.tsx`, `useNotifications.ts`, `OrdersPage.tsx`, `Sidebar.test.tsx`, `dsr-late-report/api.ts`, `@tanstack/react-router`, `admin-users/hooks.ts`, `accessibility.property.test.tsx`, `CreateRoleDialog.tsx`, `PksListPage.tsx`, `ExportCatalogPage.tsx`, `Evidence.test.tsx`, `PrototypeScreens.test.tsx`, `TemporaryPasswordDialog.tsx`, `hierarki-pengguna-crown/src/App.jsx`, `VaultPicker.tsx`, `FileStatusSection.tsx`, `ForecastBrowser.tsx`, `dsrUploadApi.ts`, `useEodQueries.test.tsx`, `VendorRequestCreate.test.tsx`, `exports/hooks.ts`, `role-management/index.ts`, `PackagePricesPanel.tsx`, `crown-vendor-detail/src/data.js`, `chart.jsx`, `VendorPackagePriceFormDialog.tsx`, `Topbar.tsx`, `atm-portal/types.ts`, `RetryDrawer.test.tsx`, `exports/api.ts`, `PermissionEditor.tsx`, `changeRequest.ts`, `VendorUserForm.tsx`, `RbacPoliciesPage.tsx`, `shortcuts.property.test.ts`, `input-group.jsx`, `form.jsx`, `admin-holidays/api.ts`, `ExportProgressDialog.tsx`, `master-data-io/api.ts`, `frontend-archive/src/components/layout/Sidebar.tsx`, `plugins`, `RbacUsersPage.tsx`, `LoginPage.test.tsx`, `frontend-archive/src/features/replenishment/ReplenishmentScreen.tsx`, `frontend-archive/src/features/invoice/InvoiceFlow.tsx`, `App.tsx`, `ToastContext.tsx`, `useAdminATMsUrlState.ts`, `VendorPicFormDialog.tsx`, `SettingsHubPage.tsx`, `MasterDataReviewDialog.tsx`, `vault-plan/api.ts`, `frontend-archive/src/features/cit/CitTracker.tsx`, `notifications/hooks.ts`, `VaultPlan.test.tsx`, `VendorRequestList.tsx`, `audit-log/types.ts`, `AtmPortalScreen.tsx`, `EodMonitoringPage.tsx`, `useVendorRequestActions.ts`, `VendorRequestCreate.tsx`, `routerTestUtils.tsx`, `ForecastView.tsx`, `admin-pks/hooks.ts`, `VaultPlanDetail.tsx`, `RoleManagementPage.tsx`, `field.jsx`, `DsrLocationMapsPanel.tsx`, `useAdminUsersUrlState.ts`, `PicsPanel.tsx`, `EnrichedDsrRecord`, `CashposProfileTable.tsx`, `MasterDataIOPage.tsx`, `menubar.jsx`, `navigation-menu.jsx`, `AdminPksTypesPage.tsx`, `VendorUserFormPage.tsx`, `AdminUsersPage.tsx`, `frontend-archive/src/features/reconciliation/ReconciliationScreen.tsx`, `cash-count-parameters/api.ts`, `DsrPage.tsx`, `pendingApprovalMessage`, `CompanyPortal-Vite/src/components/ui/Toast.tsx`, `admin-acm-areas/api.ts`, `ImportBatchDialog.tsx`, `exportFormParts.tsx`, `vendor-request/__tests__/apiHooks.test.tsx`?**
+  _High betweenness centrality (0.159) - this node is a cross-community bridge._
+- **Why does `VendorPackageCreatePayload` connect `vendor_package_admin.go` to `admin-vendors/hooks.ts`?**
+  _High betweenness centrality (0.157) - this node is a cross-community bridge._
 - **Why does `VendorPackageContentPayload` connect `admin-vendors/hooks.ts` to `vendor_package_admin.go`?**
-  _High betweenness centrality (0.169) - this node is a cross-community bridge._
-- **Are the 315 inferred relationships involving `doRequest()` (e.g. with `TestAdminAcmAreaHandler()` and `TestAdminApprovalHandler_AdminRole_SetHierarchy_HappyPath()`) actually correct?**
-  _`doRequest()` has 315 INFERRED edges - model-reasoned connections that need verification._
+  _High betweenness centrality (0.157) - this node is a cross-community bridge._
+- **Are the 319 inferred relationships involving `doRequest()` (e.g. with `TestAdminAcmAreaHandler()` and `TestAdminApprovalHandler_AdminRole_SetHierarchy_HappyPath()`) actually correct?**
+  _`doRequest()` has 319 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `fs`, `path`, `fs` to the rest of the system?**
-  _4986 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _5009 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `newEnv` be split into smaller, more focused modules?**
-  _Cohesion score 0.12056737588652482 - nodes in this community are weakly interconnected._
-- **Should `AttentionPanel.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.06708595387840671 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.12303422756706753 - nodes in this community are weakly interconnected._
+- **Should `Queries` be split into smaller, more focused modules?**
+  _Cohesion score 0.04341926729986431 - nodes in this community are weakly interconnected._

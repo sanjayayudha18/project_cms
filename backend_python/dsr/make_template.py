@@ -3,7 +3,7 @@
 The layout is fixed on purpose so every vendor fills the same cells. It is built to be read
 by dsr_etl.read_daily_rows / read_rencana_isi_rows unchanged (no DB change).
 
-    python -m dsr.make_template                 # writes templates/Template_DSR_Universal.xlsx
+    python -m dsr.make_template                 # writes OUT (the file embedded by the Go backend)
     python -m dsr.make_template --sample out.xlsx   # filled sample with literal totals (parser test)
 """
 from __future__ import annotations
@@ -16,7 +16,10 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter as L
 
-OUT = Path(__file__).resolve().parent / "templates" / "Template_DSR_Universal.xlsx"
+from dsr.template_contract import DAILY_LINES, RENCANA_HEADERS
+
+OUT = (Path(__file__).resolve().parents[2]
+       / "backend" / "internal" / "service" / "dsrtemplate" / "Template_DSR_Universal.xlsx")
 DENOMS = [100000, 50000, 20000, 10000, 5000, 2000, 1000]
 D0 = 6                     # first denom column (F)
 DN = D0 + len(DENOMS) - 1  # last denom column (L)
@@ -30,6 +33,10 @@ THIN = Side(style="thin", color="C9C2C1")
 BOX = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 BOLD = Font(bold=True)
 NUM = "#,##0"
+
+
+def _labels(section, flow):
+    return [label for s, f, label in DAILY_LINES if (s, f) == (section, flow)]
 
 
 def _label(ws, ref, text, bold=False):
@@ -69,7 +76,8 @@ def build(sample: bool = False) -> Workbook:
     # --- identitas laporan: label di kolom D, nilai di kolom E, satu baris per field ---
     meta = [("Kepada", "Cash Processing Center"), ("Dari", ""), ("Bank", "BANK CIMB NIAGA"),
             ("Company", "PT. NAMA VENDOR" if not sample else "PT. CONTOH VENDOR"),
-            ("Tanggal", None), ("Perihal", "Laporan saldo harian ATM")]
+            ("Tanggal", None), ("Perihal", "Laporan saldo harian ATM"),
+            ("Vault", None if not sample else "VAULT CONTOH")]
     for i, (k, v) in enumerate(meta, start=1):
         _label(ws, f"D{i}", k, True)
         ws[f"E{i}"] = v
@@ -80,7 +88,7 @@ def build(sample: bool = False) -> Workbook:
     _label(ws, "A8", "SALDO HARIAN ATM", True)
     hdr = 9
     for ref, txt in ((f"A{hdr}", "Tanggal"), (f"C{hdr}", "Uraian"),
-                     (f"{L(D0)}{hdr}", "Denom (Rupiah penuh, bukan x1.000)"),
+                     (f"{L(D0)}{hdr}", "Denom (Rupiah penuh)"),
                      (f"{L(TOT)}{hdr}", "Total Rupiah (nominal penuh)"),
                      (f"{L(REM)}{hdr}", "Keterangan")):
         ws[ref] = txt
@@ -100,13 +108,11 @@ def build(sample: bool = False) -> Workbook:
 
     # === d0: saldo posisi 00:00 ===
     date_cell(r, date(2026, 7, 15))
-    _label(ws, f"C{r}", "SALDO AWAL", True)
+    _label(ws, f"C{r}", _labels("d0", "saldo_awal")[0], True)
     _inputs(ws, r, sv_in(10)); _row_total(ws, r, sample)
     awal = r
     r += 1
-    recv = ["Dari Rekonsiliasi Cartridge ATM dan CRM", "Hasil bongkaran CDM",
-            "Uang nyangkut CRM", "Dari CIMB Niaga CIT", "Penyelesaian Klaim Nasabah",
-            "Penyelesaian Klaim Selisih Kurang Fisik"]
+    recv = _labels("d0", "penerimaan")
     first = r
     for i, t in enumerate(recv):
         if i == 0:
@@ -121,7 +127,7 @@ def build(sample: bool = False) -> Workbook:
           lambda c: sum((ws.cell(x, c).value or 0) for x in range(first, last + 1)))
     sub_in = r
     r += 1
-    pay = ["Untuk Cartridge Replenishment ATM & CRM", "Setoran Ke Cash Management"]
+    pay = _labels("d0", "pengeluaran")
     first = r
     for i, t in enumerate(pay):
         if i == 0:
@@ -147,7 +153,7 @@ def build(sample: bool = False) -> Workbook:
     _label(ws, f"C{r}", "STATUS SALDO SEMENTARA", True)
     r += 1
     _label(ws, f"C{r}", "Penerimaan", True)
-    ws[f"D{r}"] = "Dari Batal Replenishment"
+    ws[f"D{r}"] = _labels("d1", "penerimaan")[0]
     _inputs(ws, r, [0] * len(DENOMS) if sample else None); _row_total(ws, r, sample)
     first = last = r
     r += 1
@@ -156,7 +162,7 @@ def build(sample: bool = False) -> Workbook:
     sub_in2 = r
     r += 1
     first = r
-    for i, t in enumerate(["Untuk Cartridge Replenishment", "Untuk Kas Cadangan", "Untuk Lain-lain"]):
+    for i, t in enumerate(_labels("d1", "pengeluaran")):
         if i == 0:
             _label(ws, f"C{r}", "Pengeluaran", True)
         ws[f"D{r}"] = t
@@ -176,11 +182,12 @@ def build(sample: bool = False) -> Workbook:
 
     _label(ws, f"C{r}", "STATUS UANG CADANGAN ATM", True)
     r += 1
-    _label(ws, f"C{r}", "Kondisi Layak Edar")
+    layak_label, rusak_label = _labels("d1", "status_cadangan")
+    _label(ws, f"C{r}", layak_label)
     _inputs(ws, r, sv_in(9) if sample else None); _row_total(ws, r, sample)
     layak = r
     r += 1
-    _label(ws, f"C{r}", "Kondisi Rusak & Tidak Layak Edar")
+    _label(ws, f"C{r}", rusak_label)
     _inputs(ws, r, [0] * len(DENOMS) if sample else None); _row_total(ws, r, sample)
     r += 1
     _label(ws, f"C{r}", "TOTAL STATUS UANG CADANGAN", True)
@@ -210,9 +217,7 @@ def build(sample: bool = False) -> Workbook:
     ri["B2"] = date(2026, 7, 16)
     ri["B2"].number_format = "dd/mm/yyyy"
     ri["B2"].fill, ri["B2"].border = INPUT, BOX
-    heads = ["ATM ID", "Lokasi ATM", "50/100", "Jumlah Isi Denom 100rb",
-             "Jumlah Isi Denom 50rb", "Saldo Splank Pukul 08:00", "Keterangan"]
-    for i, h in enumerate(heads, start=1):
+    for i, h in enumerate(RENCANA_HEADERS, start=1):
         c = ri.cell(3, i, h)
         c.fill, c.font, c.border = HEAD, BOLD, BOX
         c.alignment = Alignment(wrap_text=True, vertical="center")
@@ -237,17 +242,18 @@ def build(sample: bool = False) -> Workbook:
         "1. Isi hanya sel berwarna kuning. Sel abu-abu berisi rumus, jangan diubah.",
         "2. Jangan mengubah nama sheet (Daily, Rencana Isi), teks label di kolom C/D, urutan baris, "
         "atau posisi kolom. Sistem membaca file berdasarkan label itu.",
-        "3. Semua nominal dalam Rupiah penuh (contoh 1.307.300), bukan dalam ribuan (x1.000).",
+        "3. Semua nominal dalam Rupiah penuh (contoh 1.307.300), bukan dalam ribuan.",
         "4. Kolom Denom berisi nominal rupiah per pecahan (bukan jumlah lembar). Pecahan yang "
         "tidak dipakai diisi 0.",
-        "5. Sheet Daily: isi Company dan Tanggal laporan (E4, E5), lalu SALDO AWAL, penerimaan, "
-        "pengeluaran. Blok STATUS SALDO SEMENTARA memakai tanggal H+1.",
+        "5. Sheet Daily: isi Company, Tanggal laporan, dan Vault (E4, E5, E7), lalu SALDO AWAL, "
+        "penerimaan, pengeluaran. Blok STATUS SALDO SEMENTARA memakai tanggal H+1.",
         "6. Sheet Rencana Isi: satu baris per ATM. ATM ID harus sama dengan data master ATM CIMB Niaga.",
         "7. Simpan sebagai .xlsx, lalu unggah di menu DSR. Sistem akan menampilkan hasil baca "
         "(dry-run) untuk Anda konfirmasi sebelum disimpan.",
-        "8. Jika vendor memiliki lebih dari satu vault, salin seluruh blok SALDO HARIAN ATM "
-        "(baris 8 sampai TOTAL STATUS UANG CADANGAN) ke bawahnya dan tulis nama vault di "
-        "kolom A tepat di atas judul 'SALDO HARIAN ATM' pada salinan itu.",
+        "8. Satu file hanya untuk satu vault. Vendor dengan beberapa vault mengunggah satu file "
+        "per vault; jangan menyalin blok SALDO HARIAN ATM.",
+        "9. Sel Vault (E7) wajib diisi persis sama dengan nama vault (vault_name) yang terdaftar "
+        "di CIMB Niaga.",
     ]
     for i, t in enumerate(lines, start=1):
         pt.cell(i, 1, t).alignment = Alignment(wrap_text=True, vertical="top")

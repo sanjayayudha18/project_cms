@@ -142,6 +142,88 @@ describe("DsrUploadDialog", () => {
   });
 });
 
+describe("DsrUploadDialog template validation", () => {
+  const unreadableCells: DsrDryRunResponse = {
+    ...dryRunResponse,
+    daily: { ...dryRunResponse.daily, error_count: 2 },
+  };
+
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn());
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  async function uploadAndPreview(response: DsrDryRunResponse) {
+    vi.mocked(fetch).mockResolvedValueOnce(jsonResponse(response));
+    const user = userEvent.setup();
+    render(<DsrUploadDialog onClose={vi.fn()} />);
+    const input = document.querySelector('input[type="file"]') as HTMLInputElement;
+    await user.upload(input, new File(["bytes"], "laporan.xlsx"));
+    expect(await screen.findByText("SALDO AWAL")).toBeInTheDocument();
+  }
+
+  it("rejects a file with errors: lists them, offers the template, hides Confirm", async () => {
+    await uploadAndPreview({
+      ...unreadableCells,
+      validation: {
+        errors: [
+          {
+            code: "CELL_INVALID",
+            message: "Nilai bukan angka",
+            sheet: "Daily",
+            row: 12,
+            column: "C",
+          },
+          { code: "META_MISSING", message: "Vault wajib diisi" },
+        ],
+        warnings: [],
+      },
+    });
+
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent(/file ditolak/i);
+    expect(alert).toHaveTextContent("Sheet Daily, baris 12, kolom C: Nilai bukan angka");
+    expect(alert).toHaveTextContent("Vault wajib diisi");
+    expect(screen.getByRole("button", { name: /unduh template/i })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /konfirmasi & simpan/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /batal.*ganti file/i })).toBeInTheDocument();
+    expect(screen.queryByText(/tetap bisa disimpan/i)).not.toBeInTheDocument();
+  });
+
+  it("keeps Confirm when there are only warnings", async () => {
+    await uploadAndPreview({
+      ...unreadableCells,
+      validation: {
+        errors: [],
+        warnings: [{ code: "VAULT_NOT_MAPPED", message: "Vault belum dipetakan" }],
+      },
+    });
+
+    expect(screen.getByRole("status")).toHaveTextContent("Vault belum dipetakan");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /konfirmasi & simpan/i })).toBeEnabled();
+    expect(screen.queryByText(/sel bermasalah/i)).not.toBeInTheDocument();
+  });
+
+  it("behaves as before when the response has no validation", async () => {
+    await uploadAndPreview(unreadableCells);
+
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(screen.getByText(/2 sel bermasalah.*tetap bisa disimpan/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /konfirmasi & simpan/i })).toBeEnabled();
+  });
+
+  it("offers the template on the file picker", () => {
+    render(<DsrUploadDialog onClose={vi.fn()} />);
+
+    expect(screen.getByRole("button", { name: /unduh template/i })).toBeInTheDocument();
+  });
+});
+
 describe("DsrUploadDialog keyboard", () => {
   it("closes on Escape", async () => {
     const user = userEvent.setup();

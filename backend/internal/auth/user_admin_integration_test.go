@@ -12,15 +12,15 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/cimb-niaga/cms/backend/internal/db"
 	"github.com/cimb-niaga/cms/backend/internal/repository"
 )
 
-// TestUserAdminService_VendorBranch_Integration proves vendor-party-scope
-// Req 10.1 (f) on a real DB: the service rejects a branch that is not an
-// active branch of the account's vendor (400 vendor_branch_id), and the
-// composite FK users_vendor_branch_owner_fk rejects it underneath the service
-// (Req 2.5). Everything runs in one transaction rolled back on cleanup.
+// TestUserAdminService_VendorBranch_Integration proves on a real DB that the
+// general Admin Users service no longer creates or re-scopes vendor users
+// (vendor-user-registration R9.3, R9.4: 422 on "role"), still edits their
+// other fields, and that the composite FK users_vendor_branch_owner_fk
+// rejects another vendor's branch underneath the service (vendor-party-scope
+// Req 2.5). Everything runs in one transaction rolled back on cleanup.
 func TestUserAdminService_VendorBranch_Integration(t *testing.T) {
 	dbURL := os.Getenv("DATABASE_URL")
 	if dbURL == "" {
@@ -57,44 +57,39 @@ func TestUserAdminService_VendorBranch_Integration(t *testing.T) {
 	auditW := &fakeAuditWriter{}
 	svc := NewUserAdminService(repo, repo, auditW)
 
-	create := func(username string, branchID int64) (db.CreateUserAdminRow, error) {
-		return svc.Create(ctx, 1, "APPACCESS", CreateUserRequest{
-			Username: username + tag, FullName: "Vendor " + username, Email: username + tag + "@example.com",
+	t.Run("service rejects vendor user create (R9.3)", func(t *testing.T) {
+		_, err := svc.Create(ctx, 1, "APPACCESS", CreateUserRequest{
+			Username: "ok." + tag, FullName: "Vendor ok", Email: "ok." + tag + "@example.com",
 			Role: "VENDOR-ATM-USER", AuthSource: "local", TemporaryPassword: "Passw0rd1",
-			VendorID: &vendorA, VendorBranchID: &branchID,
+			VendorID: &vendorA, VendorBranchID: &branchA,
 		}, "")
-	}
-
-	t.Run("service rejects other vendor's branch", func(t *testing.T) {
-		_, err := create("other.", branchB)
-		assertFieldError(t, err, "vendor_branch_id", true)
-	})
-	t.Run("service rejects inactive branch", func(t *testing.T) {
-		_, err := create("inactive.", branchAOff)
-		assertFieldError(t, err, "vendor_branch_id", true)
+		assertFieldError(t, err, "role", false)
 	})
 	if len(auditW.entries) != 0 {
-		t.Fatalf("rejected creates wrote %d audit entries", len(auditW.entries))
+		t.Fatalf("rejected create wrote %d audit entries", len(auditW.entries))
 	}
 
-	created, err := create("ok.", branchA)
-	if err != nil {
-		t.Fatalf("create with own branch: %v", err)
-	}
-	if created.VendorBranchName == nil || *created.VendorBranchName != "Medan" {
-		t.Errorf("create vendor_branch_name = %v, want Medan", created.VendorBranchName)
-	}
-	got, err := svc.Get(ctx, created.ID)
+	// Vendor users now come from the User Vendor menu; seed one directly.
+	userID := seed(`INSERT INTO users (role_id, username, full_name, email, is_karyawan, auth_source, password_hash, vendor_id, vendor_branch_id)
+		VALUES ((SELECT id FROM roles WHERE role = 'VENDOR-ATM-USER'), $1, 'Vendor ok', $2, false, 'local', 'x', $3, $4) RETURNING id`,
+		"ok."+tag, "ok."+tag+"@example.com", vendorA, branchA)
+	got, err := svc.Get(ctx, userID)
 	if err != nil || got == nil || got.VendorBranchID == nil || *got.VendorBranchID != branchA || got.Role != "VENDOR-ATM-USER" {
-		t.Fatalf("Get after create = %+v, %v", got, err)
+		t.Fatalf("Get seeded vendor user = %+v, %v", got, err)
 	}
 
-	t.Run("service rejects vendor change that keeps the branch", func(t *testing.T) {
-		_, err := svc.Update(ctx, 1, "ADMIN", created.ID, UpdateUserRequest{
-			FullName: "Vendor ok", Email: got.Email, Role: "VENDOR-ATM-USER", VendorID: &vendorB,
-		}, "")
-		assertFieldError(t, err, "vendor_branch_id", true)
-	})
+	for name, req := range map[string]UpdateUserRequest{
+		"vendor change":  {FullName: "Vendor ok", Email: got.Email, Role: "VENDOR-ATM-USER", VendorID: &vendorB},
+		"branch change":  {FullName: "Vendor ok", Email: got.Email, Role: "VENDOR-ATM-USER", VendorID: &vendorA, VendorBranchIDSet: true, VendorBranchID: &branchAOff},
+		"branch cleared": {FullName: "Vendor ok", Email: got.Email, Role: "VENDOR-ATM-USER", VendorID: &vendorA, VendorBranchIDSet: true},
+		"role change":    {FullName: "Vendor ok", Email: got.Email, Role: "VENDOR-VAULT-USER", VendorID: &vendorA},
+	} {
+		t.Run("service rejects "+name+" (R9.4)", func(t *testing.T) {
+			_, err := svc.Update(ctx, 1, "ADMIN", userID, req, "")
+			assertFieldError(t, err, "role", false)
+		})
+	}
+	created := got
 
 	t.Run("FK rejects other vendor's branch below the service", func(t *testing.T) {
 		sp, err := tx.Begin(ctx) // savepoint: the FK error must not abort the outer tx
@@ -109,18 +104,15 @@ func TestUserAdminService_VendorBranch_Integration(t *testing.T) {
 		}
 	})
 
-	t.Run("update clears branch to vendor-wide", func(t *testing.T) {
+	t.Run("update edits name, keeps vendor scope", func(t *testing.T) {
 		updated, err := svc.Update(ctx, 1, "APPACCESS", created.ID, UpdateUserRequest{
-			FullName: "Vendor ok", Email: got.Email, Role: "VENDOR-VAULT-USER", VendorID: &vendorA,
-			VendorBranchIDSet: true,
+			FullName: "Vendor renamed", Email: got.Email, Role: "VENDOR-ATM-USER", VendorID: &vendorA,
 		}, "")
-		if err != nil || updated.VendorBranchID != nil || updated.VendorBranchName != nil {
+		if err != nil || updated.FullName != "Vendor renamed" || updated.VendorBranchID == nil || *updated.VendorBranchID != branchA {
 			t.Fatalf("update = %+v, %v", updated, err)
 		}
-		last := auditW.entries[len(auditW.entries)-1]
-		before, _ := last.Before.(*db.GetUserAdminByIDRow)
-		if last.Action != "user_updated" || before == nil || before.VendorBranchID == nil || *before.VendorBranchID != branchA {
-			t.Errorf("audit = %s before=%+v, want user_updated with old branch", last.Action, before)
+		if len(auditW.entries) != 1 || auditW.entries[0].Action != "user_updated" {
+			t.Errorf("audit entries = %+v, want one user_updated", auditW.entries)
 		}
 	})
 

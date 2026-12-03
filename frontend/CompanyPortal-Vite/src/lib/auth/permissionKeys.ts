@@ -36,6 +36,7 @@ export const SCREEN_KEYS = [
   "forecasting.dmaa-forecast",
   "forecasting.holidays",
   "settings.users",
+  "settings.vendor-users",
   "settings.vendors",
   "settings.atms",
   "settings.regions",
@@ -58,4 +59,5 @@ export const LOCKED_KEYS: readonly ScreenKey[] = [
   "settings.roles.create",
   "settings.roles.edit",
   "settings.users",
+  "settings.vendor-users",
 ];

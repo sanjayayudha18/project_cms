@@ -88,6 +88,7 @@ func TestOpenAPIContract_RouteCoverage(t *testing.T) {
 		"/admin/vendors/{vendorID}/pks": NewAdminVendorPksHandler(&contractPksSvc{}).Routes(),
 		"/admin/pks-types":              NewAdminPksTypeHandler(&contractPksTypeSvc{}).Routes(),
 		"/admin/pks":                    NewAdminPksHandler(&contractPksListSvc{}, &contractPksListSvc{}).Routes(),
+		"/admin/vendor-users":           NewVendorUserAdminHandler(&fakeVendorUserSvc{}).Routes(),
 		// cash-count (ScDD 5.1): the import mount only documents dry-run/confirm, not the batch history
 		"/cash-count/category-params":    NewCashCountCategoryParamsHandler(ccParamsSvc{}).Routes(),
 		"/cash-count/anomaly-categories": NewCashCountAnomalyCategoryHandler(ccAnomalySvc{}).Routes(),
@@ -143,8 +144,9 @@ type contractCase struct {
 	pks        *contractPksSvc
 	pksTypes   *contractPksTypeSvc
 	pksList    *contractPksListSvc
-	cc         *contractCC // cash-count fakes (cash_count_contract_test.go)
-	ctype      string      // Content-Type override (multipart uploads); "" = JSON
+	cc         *contractCC        // cash-count fakes (cash_count_contract_test.go)
+	vu         *fakeVendorUserSvc // vendor-users fake (vendor_user_admin_handler_test.go)
+	ctype      string             // Content-Type override (multipart uploads); "" = JSON
 	wantStatus int
 }
 
@@ -254,6 +256,12 @@ func serveContractCase(t *testing.T, tc contractCase) (*httptest.ResponseRecorde
 	r.With(custommw.RequireAuth(ts)).Mount("/api/v1/admin/pks", NewAdminPksHandler(pksList, pksList).Routes())
 
 	mountCashCount(r, ts, tc.cc, false)
+
+	vu := tc.vu
+	if vu == nil {
+		vu = &fakeVendorUserSvc{}
+	}
+	mountVendorUsers(r, vu, ts)
 
 	req := httptest.NewRequest(tc.method, tc.path, strings.NewReader(tc.body))
 	req.Header.Set("Content-Type", "application/json")
@@ -482,12 +490,12 @@ func contractDetailFull() *service.VendorRequestDetail {
 }
 
 func contractForecast() *service.BrowseForecastResult {
-	t, quota := contractTime(), int32(2)
+	t, quota, final := contractTime(), int32(2), int64(150_000_000)
 	return &service.BrowseForecastResult{Total: 2, Page: 1, PageSize: 20, TotalPages: 1, Data: []service.ForecastRow{
 		{TerminalID: "S1ABC", PeriodePred: t, Denom: 100000, AmountReplenish: 200_000_000, DmaaFileID: 3, LokasiATM: "Mall", Brand: "NCR",
 			FLMVendor: "PT A", FLMVendorRegion: "JKT", PriorityClass: "A", Paket: "PAKET 3", Escrow: contractStr("1250000.50"),
-			IsRequested: true, VisitRemaining: &quota, VisitQuotaTotal: &quota},
-		{TerminalID: "S1XYZ", PeriodePred: t, Denom: 50000},
+			IsRequested: true, VisitRemaining: &quota, VisitQuotaTotal: &quota, FinalAmount: &final, FinalStatus: "finalized"},
+		{TerminalID: "S1XYZ", PeriodePred: t, Denom: 50000, FinalStatus: "none"},
 	}}
 }
 
@@ -731,6 +739,7 @@ func contractCases(t *testing.T) []contractCase {
 	cases = append(cases, contractPksTypeCases()...)
 	cases = append(cases, contractPksListCases()...)
 	cases = append(cases, contractCashCountCases(t)...)
+	cases = append(cases, contractVendorUserCases()...)
 	// every handleError class once, on a route that reaches it
 	for _, e := range []struct {
 		name   string

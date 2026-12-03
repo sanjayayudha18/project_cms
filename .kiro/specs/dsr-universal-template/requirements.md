@@ -1,6 +1,8 @@
 ﻿# Requirements Document
 
 > Status: accepted 2026-11-25 (PO)
+> Revisi 2026-11-25 (AI, menunggu terima ulang PO): R6.6 (`VAULT_AMBIGUOUS`), R9.5 (seed melewati nama ambigu), R8.6 diperluas. Alasan: `vault_name` hanya unik per cabang (`vendor_vaults_branch_vault_name_uq`), sedangkan pemetaan unik per vendor.
+
 ## Introduction
 
 **Masalah (kata pemohon, 2026-11-25).** Format laporan DSR berbeda-beda per vendor, dan format yang dipakai terlalu rumit. Sistem belum punya fitur untuk mengunduh format dokumen upload DSR. Vendor sudah menyetujui satu template universal "karena tidak ada pilihan lain" (konfirmasi PO, 2026-11-25).
@@ -147,6 +149,7 @@
 3. THE Template_Universal SHALL memuat satu sel wajib berlabel `Vault` di header sheet `Daily` yang berisi `vendor_vaults.vault_name`, dan THE DsrParser SHALL memakai nilainya sebagai `location` seluruh baris Daily pada file itu (tabel Rencana Isi tidak punya kolom `location`).
 4. IF sel `Vault` kosong atau berisi nilai yang bukan `vault_name` aktif milik vendor pengunggah, THEN THE TemplateValidator SHALL menolak file pada DsrDryRun dan menyebut nilai yang tidak dikenali.
 5. WHEN `vault_name` valid tetapi belum ada baris aktif di `dsr_location_vault_maps` untuk vendor dan nama itu (tanpa membedakan huruf besar kecil), THE TemplateValidator SHALL menampilkan warning `VAULT_NOT_MAPPED` pada DsrDryRun dan tetap mengizinkan konfirmasi.
+6. IF nilai sel `Vault` cocok (trim, tanpa membedakan huruf besar kecil) dengan lebih dari satu `vault_name` aktif milik vendor pengunggah, THEN THE TemplateValidator SHALL menolak file pada DsrDryRun dengan error `VAULT_AMBIGUOUS` yang menyebut nilai itu dan cabang-cabangnya.
 
 ### Requirement 7: Tidak ada perubahan skema dan keamanan data
 
@@ -170,7 +173,7 @@
 3. THE test suite SHALL memuat uji TemplateValidator untuk setiap kondisi gagal pada Requirement 4.
 4. THE test suite SHALL memuat uji DsrTemplateAPI untuk status 200, 401, dan 403 dan uji DsrTemplateButton untuk keadaan sukses dan gagal.
 5. THE test suite SHALL memuat uji bahwa file sampel format lama (TAG JAKARTA dan BIJAK JAKARTA) ditolak oleh TemplateValidator.
-6. THE test suite SHALL memuat uji DsrLocationSeed untuk idempotensi, tidak mengubah pemetaan yang ada, dan melewati vault tidak aktif, serta uji warning `VAULT_NOT_MAPPED`.
+6. THE test suite SHALL memuat uji DsrLocationSeed untuk idempotensi, tidak mengubah pemetaan yang ada, melewati vault tidak aktif, dan melewati nama ambigu tanpa gagal, serta uji warning `VAULT_NOT_MAPPED` dan error `VAULT_AMBIGUOUS`.
 
 ### Requirement 9: Pemetaan awal lokasi ke vault
 
@@ -182,3 +185,4 @@
 2. THE DsrLocationSeed SHALL tidak mengubah, menonaktifkan, atau menghapus baris pemetaan yang sudah ada.
 3. WHEN DsrLocationSeed dijalankan lebih dari sekali, THE DsrLocationSeed SHALL tidak menambah baris tambahan pada eksekusi berikutnya.
 4. THE DsrLocationSeed SHALL tidak membuat pemetaan untuk vault yang tidak aktif.
+5. IF satu nama (trim, tanpa membedakan huruf besar kecil) dipakai lebih dari satu vault aktif milik vendor yang sama, THEN THE DsrLocationSeed SHALL melewati nama itu tanpa membuat pemetaan dan tanpa gagal.

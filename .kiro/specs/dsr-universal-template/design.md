@@ -1,6 +1,8 @@
 ﻿# Design Document
 
 > Status: accepted 2026-11-25 (PO)
+> Revisi 2026-11-25 (AI, menunggu terima ulang PO): nama vault ambigu per vendor (`VAULT_AMBIGUOUS`, seed melewati nama ambigu), perbaikan blok kode langkah 9, catatan migrasi data di Overview.
+
 ## Overview
 
 Fitur ini menyatukan format upload DSR menjadi satu Template_Universal dan memaksanya di sisi server.
@@ -12,7 +14,7 @@ Empat perubahan:
 3. **Validasi kontrak.** Modul baru `backend_python/dsr/template_contract.py` membungkus `read_daily_rows` / `read_rencana_isi_rows`. Dry-run dan commit memakai satu jalur yang sama, sehingga file yang ditolak saat dry-run juga ditolak saat commit (tidak bisa dilewati lewat panggilan langsung ke `/uploads/confirm`).
 4. **Alert di dialog.** Hasil dry-run membawa daftar `errors` dan `warnings`. Dialog menampilkan alert, dan menyembunyikan tombol konfirmasi bila ada error.
 
-Tidak ada migrasi dan tidak ada tabel baru (R7.1). Format lama (TAG JAKARTA `.xls`, BIJAK JAKARTA `.xlsx`) tidak punya jalur khusus lagi: file itu gagal kontrak dan ditolak (R5).
+Tidak ada migrasi struktur dan tidak ada tabel baru (R7.1); satu migrasi data saja (`048`, DsrLocationSeed, R9). Format lama (TAG JAKARTA `.xls`, BIJAK JAKARTA `.xlsx`) tidak punya jalur khusus lagi: file itu gagal kontrak dan ditolak (R5).
 
 **Area sensitif (project-context Sec 3 rule 7):** parser memproses nominal uang, dan `location` dipakai laporan keterlambatan DSR (dasar penalti FLM) serta alokasi vault. Karena itu Property 1, 2, 5, dan 6 diuji ketat, dan Task yang menyentuh parser ditandai Opus.
 
@@ -107,7 +109,7 @@ Fungsi publik:
 class Issue:
     code: str            # SHEET_MISSING, LABEL_MISSING, META_MISSING, CELL_INVALID,
                          # TOTAL_MISMATCH, TOTAL_ZERO, MULTI_BLOCK, VAULT_MISSING,
-                         # VAULT_UNKNOWN, FORMULA_NOT_CALCULATED, ...
+                         # VAULT_UNKNOWN, VAULT_AMBIGUOUS, FORMULA_NOT_CALCULATED, ...
     message: str         # Indonesia, menyebut sheet/baris/kolom/label (R4.4)
     sheet: str | None = None
     row: int | None = None
@@ -139,7 +141,7 @@ Urutan di `read_validated` (semua temuan dikumpulkan, tidak berhenti di yang per
    JOIN public.vendor_branches b ON b.id = v.vendor_branch_id
    WHERE b.vendor_id = %s AND v.is_active AND b.is_active
    ```
-   Tak cocok: error `VAULT_UNKNOWN` yang menyebut nilai yang dikenali sistem (R6.4). Cocok: `location` semua baris Daily diisi nama kanonik dari DB.
+   Tak cocok: error `VAULT_UNKNOWN` yang menyebut nilai yang dikenali sistem (R6.4). Cocok dengan lebih dari satu vault (keunikan `vault_name` hanya per cabang, `vendor_vaults_branch_vault_name_uq`, jadi dua cabang vendor yang sama bisa punya nama sama atau hanya beda huruf besar kecil): error `VAULT_AMBIGUOUS` yang menyebut nilai dan cabang-cabangnya (R6.6). Cocok tepat satu: `location` semua baris Daily diisi nama kanonik dari DB.
 6. **Label wajib.** Setiap tuple di `DAILY_LINES` harus muncul tepat satu kali di baris hasil parse (R4.2). Header `Rencana Isi` harus memuat `RENCANA_HEADERS` (R4.2) dan tanggal rencana harus ada.
 7. **Sel nominal.** Sel yang tidak terbaca (`cell_number` mengembalikan error, termasuk `#REF!`) dilaporkan dengan sheet/baris/kolom. Untuk melokalisasi sel, `_cell_issues` membaca ulang grid dengan koordinat yang sama dengan parser (R4.4).
 8. **Total.** Untuk tiap baris Daily dengan `s = sum(denom_*)`:
@@ -150,7 +152,8 @@ Urutan di `read_validated` (semua temuan dikumpulkan, tidak berhenti di yang per
    ```sql
    SELECT 1 FROM public.dsr_location_vault_maps
    WHERE vendor_id = %s AND is_active AND lower(dsr_location) = lower(%s)
-   ```n10. **Saldo akhir.** Baris `flow='saldo_akhir'` ditambahkan oleh parser (lihat Architecture); total file (`saldo_akhir_0000_total_idr`) tetap diisi seperti sebelumnya.
+   ```
+10. **Saldo akhir.** Baris `flow='saldo_akhir'` ditambahkan oleh parser (lihat Architecture); total file (`saldo_akhir_0000_total_idr`) tetap diisi seperti sebelumnya.
 
 Aturan prioritas pada langkah 8 adalah satu-satunya tempat R4.9 dan R4.10 bisa bertabrakan: rumus yang belum dihitung dicek lebih dulu. Hasil `warnings` tidak memblokir konfirmasi; `errors` memblokir.
 
@@ -174,18 +177,24 @@ Aturan prioritas pada langkah 8 adalah satu-satunya tempat R4.9 dan R4.10 bisa b
 `backend/migrations/048_dsr_location_seed.sql`, dijalankan lewat `go run ./cmd/migrate up` (bukan `psql -f` manual):
 
 ```sql
+WITH candidates AS (
+  SELECT b.vendor_id, btrim(v.vault_name) AS label, v.id AS vault_id,
+         count(*) OVER (PARTITION BY b.vendor_id, lower(btrim(v.vault_name))) AS n
+  FROM public.vendor_vaults v
+  JOIN public.vendor_branches b ON b.id = v.vendor_branch_id
+  WHERE v.is_active AND b.is_active
+)
 INSERT INTO public.dsr_location_vault_maps (vendor_id, dsr_location, vendor_vault_id)
-SELECT b.vendor_id, btrim(v.vault_name), v.id
-FROM public.vendor_vaults v
-JOIN public.vendor_branches b ON b.id = v.vendor_branch_id
-WHERE v.is_active AND b.is_active
+SELECT c.vendor_id, c.label, c.vault_id
+FROM candidates c
+WHERE c.n = 1
   AND NOT EXISTS (
     SELECT 1 FROM public.dsr_location_vault_maps m
-    WHERE m.is_active AND m.vendor_id = b.vendor_id
-      AND lower(m.dsr_location) = lower(btrim(v.vault_name)));
+    WHERE m.is_active AND m.vendor_id = c.vendor_id
+      AND lower(m.dsr_location) = lower(c.label));
 ```
 
-Idempoten karena `NOT EXISTS` (R9.3), tidak menyentuh baris lama (R9.2), dan hanya vault aktif (R9.1, R9.4). Dibungkus transaksi, dengan komentar yang memuat cara rollback (`DELETE` baris yang `created_at`-nya sama dengan waktu seed). Seed melewati maker-checker (D11); baris yang dibuat bisa dikelola seperti pemetaan lain lewat layar admin yang ada. Vault yang dibuat setelah seed tidak otomatis dipetakan: kasus itu ditangani warning `VAULT_NOT_MAPPED`.
+Idempoten karena `NOT EXISTS` (R9.3), tidak menyentuh baris lama (R9.2), dan hanya vault aktif (R9.1, R9.4). `n = 1` mencegah dua baris dengan `(vendor_id, lower(label))` sama dalam satu `INSERT`, yang akan melanggar `dsr_location_vault_maps_active_uq` dan menggagalkan migrasi: `NOT EXISTS` hanya melihat baris yang sudah ada, bukan baris lain dari `SELECT` yang sama. Nama yang ambigu (dipakai lebih dari satu vault aktif milik vendor yang sama) dilewati, tidak dipilih salah satunya (R9.5); upload untuk nama itu ditolak `VAULT_AMBIGUOUS` sampai admin mengganti nama vault. Sebelum `INSERT`, migrasi mengeluarkan `RAISE NOTICE` berisi jumlah nama ambigu yang dilewati. Dibungkus transaksi, dengan komentar yang memuat cara rollback: semua baris seed punya `created_at` yang sama (`now()` = waktu mulai transaksi), jadi rollback = `DELETE` baris dengan `created_at` itu yang belum diubah (`updated_at = created_at`). Seed melewati maker-checker (D11); baris yang dibuat bisa dikelola seperti pemetaan lain lewat layar admin yang ada. Vault yang dibuat setelah seed tidak otomatis dipetakan: kasus itu ditangani warning `VAULT_NOT_MAPPED`.
 ### Frontend (`frontend/VendorPortal-Vite/src/features/dsr/`)
 
 #### DsrTemplateButton
@@ -243,7 +252,7 @@ For any file yang memiliki k pelanggaran kontrak yang saling lepas (sheet, label
 
 ### Property 4: Template dan kontrak tidak bisa berbeda
 
-For any isi `DAILY_LINES` dan `RENCANA_HEADERS`, berkas yang dibangun generator memuat setiap label itu, berhasil dibaca parser ke `(section, flow, label)` yang sama, dan lolos `read_validated` baik dalam keadaan kosong maupun terisi.
+For any isi `DAILY_LINES` dan `RENCANA_HEADERS`, berkas yang dibangun generator memuat setiap label itu, berhasil dibaca parser ke `(section, flow, label)` yang sama, lolos `read_validated` dalam keadaan terisi, dan dalam keadaan kosong tidak menghasilkan error struktural (sheet, label, header) — error yang muncul hanya untuk field meta wajib yang memang harus diisi vendor (`Vault`, R4.3). (Diubah 2026-11-26 atas keputusan user: kosong vs R4.3.)
 
 **Validates: Requirements 2.1, 2.3, 2.5, 2.6, 3.1, 3.2, 3.3**
 
@@ -255,9 +264,9 @@ For any baris Daily yang lolos validasi, `line_total_idr` sama dengan jumlah `de
 
 ### Property 6: Satu vault, milik pengunggah
 
-For any file yang lolos validasi, tepat satu blok `SALDO HARIAN ATM` ada, dan seluruh baris Daily memiliki `location` yang sama dengan `vault_name` aktif milik vendor pengunggah. File dengan lebih dari satu blok, `Vault` kosong, atau `Vault` yang bukan milik vendor itu ditolak.
+For any file yang lolos validasi, tepat satu blok `SALDO HARIAN ATM` ada, dan seluruh baris Daily memiliki `location` yang sama dengan `vault_name` aktif milik vendor pengunggah. File dengan lebih dari satu blok, `Vault` kosong, `Vault` yang bukan milik vendor itu, atau `Vault` yang cocok dengan lebih dari satu vault milik vendor itu ditolak.
 
-**Validates: Requirements 6.2, 6.3, 6.4, 6.5**
+**Validates: Requirements 6.2, 6.3, 6.4, 6.5, 6.6**
 
 ### Property 7: Endpoint template tetap
 
@@ -279,6 +288,7 @@ For any file yang tidak memenuhi kontrak (termasuk file sampel TAG JAKARTA dan B
 | Label wajib hilang / ganda | Satu error per label (R4.2). |
 | `Company`, tanggal, atau `Vault` kosong | Error `META_MISSING` menyebut field (R4.3). |
 | Nilai `Vault` tidak dikenal | Error `VAULT_UNKNOWN`, menyebut nilai dan daftar `vault_name` milik vendor (R6.4). |
+| Nilai `Vault` cocok dengan lebih dari satu vault milik vendor | Error `VAULT_AMBIGUOUS`, menyebut nilai dan cabang-cabangnya (R6.6). |
 | Banyak blok vault | Error `MULTI_BLOCK` (R6.2). |
 | Sel nominal berisi teks / `#REF!` | Error `CELL_INVALID` dengan sheet, baris, kolom (R4.4). |
 | Total tidak sama dengan jumlah denominasi | Error `TOTAL_MISMATCH` (R4.5). |

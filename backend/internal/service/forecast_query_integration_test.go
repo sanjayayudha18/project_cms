@@ -279,3 +279,64 @@ func TestIntegration_ListForecastForDate_NoActivePackage_EmptyVendor(t *testing.
 		t.Errorf("brand = %q, want %q (unaffected by missing vendor package)", got, want)
 	}
 }
+
+// TestIntegration_ListForecastForDate_FinalOrder covers final-replenish-order
+// Req 7.1: two orders share one target_date (newest H wins), an inactive and an
+// active adjustment, one denom without a line — and the rows never multiply.
+func TestIntegration_ListForecastForDate_FinalOrder(t *testing.T) {
+	q, tx := setupForecastQueryHarness(t)
+	ctx := context.Background()
+	marker := uuid.NewString()[:8]
+	terminalID := "ITEST-" + marker
+	seedForecastATM(t, tx, terminalID, seedForecastRegionAndLocation(t, tx, marker))
+	target := time.Date(2199, 3, 15, 0, 0, 0, 0, time.UTC)
+	for _, denom := range []int32{20000, 50000, 100000} {
+		seedForecastRow(t, tx, terminalID, target, denom)
+	}
+	list := func() map[int32]db.ListForecastForDateRow {
+		t.Helper()
+		rows, err := q.ListForecastForDate(ctx, db.ListForecastForDateParams{ForecastDate: toPgDate(target), TerminalID: terminalID, Page: 1, PageSize: 10})
+		if err != nil || len(rows) != 3 {
+			t.Fatalf("rows = %d, want 3, err=%v", len(rows), err)
+		}
+		byDenom := map[int32]db.ListForecastForDateRow{}
+		for _, r := range rows {
+			byDenom[r.Denom] = r
+		}
+		return byDenom
+	}
+	if r := list()[50000]; r.FinalOrderStatus != nil || r.FinalForecastAmount != nil {
+		t.Fatalf("no order yet, got %+v", r)
+	}
+
+	if _, err := tx.Exec(ctx, `
+		WITH o AS (
+			INSERT INTO final_orders (process_date, target_date, status, calc_trigger, calculated_at)
+			VALUES ($1::date - 2, $1, 'calculated', 'manual', now()), ($1::date - 1, $1, 'calculated', 'manual', now())
+			RETURNING id, process_date
+		), l AS (
+			INSERT INTO final_order_atm_lines (final_order_id, terminal_id, denom, forecast_amount, plan_amount, refund_amount)
+			SELECT o.id, $2, d, CASE WHEN o.process_date = $1::date - 1 THEN 70000000 ELSE 1000000 END, 0, 0
+			FROM o, unnest(ARRAY[50000, 100000]) d
+		)
+		INSERT INTO final_order_adjustments (final_order_id, terminal_id, denom, amount, reason, is_active, created_by)
+		SELECT o.id, $2, 50000, a.amount, 'integration test', a.active, (SELECT MIN(id) FROM users)
+		FROM o, (VALUES (5000000, false), (30000000, true)) AS a(amount, active)
+		WHERE o.process_date = $1::date - 1`, target, terminalID); err != nil {
+		t.Fatalf("seed final order: %v", err)
+	}
+
+	for denom, want := range map[int32]struct{ forecast, adjustment int64 }{20000: {-1, -1}, 50000: {70_000_000, 30_000_000}, 100000: {70_000_000, -1}} {
+		r := list()[denom]
+		val := func(p *int64) int64 {
+			if p == nil {
+				return -1
+			}
+			return *p
+		}
+		if str(r.FinalOrderStatus) != "calculated" || val(r.FinalForecastAmount) != want.forecast || val(r.FinalAdjustmentAmount) != want.adjustment {
+			t.Errorf("denom %d: status=%s forecast=%d adjustment=%d, want %+v (-1 = NULL)", denom,
+				str(r.FinalOrderStatus), val(r.FinalForecastAmount), val(r.FinalAdjustmentAmount), want)
+		}
+	}
+}

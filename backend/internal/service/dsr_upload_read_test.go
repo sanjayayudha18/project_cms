@@ -152,7 +152,7 @@ func TestDsrService_SheetDetailIsVendorScoped(t *testing.T) {
 	s := NewDsrService(&scopedDsrRepo{}, nil, nil, "", "", "")
 	ctx := context.Background()
 
-	daily, err := s.GetSaldoFile(ctx, "Bijak", 5)
+	daily, err := s.GetSaldoFile(ctx, "Bijak", 1, 5)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -164,7 +164,7 @@ func TestDsrService_SheetDetailIsVendorScoped(t *testing.T) {
 		t.Errorf("daily rows = %+v (NULL denom must stay nil)", daily.DailyRows)
 	}
 
-	rencana, err := s.GetRencanaIsiFile(ctx, "Bijak", 5)
+	rencana, err := s.GetRencanaIsiFile(ctx, "Bijak", 1, 5)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -173,11 +173,11 @@ func TestDsrService_SheetDetailIsVendorScoped(t *testing.T) {
 		t.Errorf("rencana detail = %+v", rencana)
 	}
 
-	for _, get := range []func(context.Context, string, int64) (*DsrSheetDetail, error){s.GetSaldoFile, s.GetRencanaIsiFile} {
-		if _, err := get(ctx, "Other Vendor", 5); !errors.Is(err, ErrDsrFileNotFound) {
+	for _, get := range []func(context.Context, string, int64, int64) (*DsrSheetDetail, error){s.GetSaldoFile, s.GetRencanaIsiFile} {
+		if _, err := get(ctx, "Other Vendor", 1, 5); !errors.Is(err, ErrDsrFileNotFound) {
 			t.Errorf("other vendor's file err = %v, want ErrDsrFileNotFound", err)
 		}
-		if _, err := get(ctx, "Bijak", 6); !errors.Is(err, ErrDsrFileNotFound) {
+		if _, err := get(ctx, "Bijak", 1, 6); !errors.Is(err, ErrDsrFileNotFound) {
 			t.Errorf("missing file err = %v, want ErrDsrFileNotFound", err)
 		}
 	}

@@ -779,7 +779,10 @@ SELECT f.terminal_id, f.periode_pred, f.denom, f.amount_replenish, f.amount_refu
              AND vr.is_canceled = false
        ) AS is_requested,
        vq.remaining   AS visit_remaining,
-       vq.quota_total AS visit_quota_total
+       vq.quota_total AS visit_quota_total,
+       fo.status           AS final_order_status,
+       fol.forecast_amount AS final_forecast_amount,
+       foa.amount          AS final_adjustment_amount
 FROM dmaa_atm_forecast f
 LEFT JOIN atms a ON a.terminal_id = f.terminal_id
 LEFT JOIN locations l ON l.id = a.location_id
@@ -807,6 +810,15 @@ LEFT JOIN LATERAL (
     ORDER BY cp.replenish_date DESC, cp.replenish_time DESC
     LIMIT 1
 ) esc ON true
+LEFT JOIN final_orders fo ON fo.id = (
+    SELECT o.id FROM final_orders o
+    WHERE o.target_date = $1::date
+    ORDER BY o.process_date DESC
+    LIMIT 1
+)
+LEFT JOIN final_order_atm_lines fol ON fol.final_order_id = fo.id AND fol.terminal_id = f.terminal_id AND fol.denom = f.denom
+LEFT JOIN final_order_adjustments foa ON foa.final_order_id = fol.final_order_id AND foa.terminal_id = fol.terminal_id
+     AND foa.denom = fol.denom AND foa.is_active
 WHERE f.periode_pred = $1::date
   AND ($2::text = '' OR f.terminal_id ILIKE '%' || $2::text || '%')
   AND ($3::text = '' OR LOWER(a.brand) = LOWER($3::text))
@@ -831,23 +843,26 @@ type ListForecastForDateParams struct {
 }
 
 type ListForecastForDateRow struct {
-	TerminalID      string         `json:"terminal_id"`
-	PeriodePred     pgtype.Date    `json:"periode_pred"`
-	Denom           int32          `json:"denom"`
-	AmountReplenish int64          `json:"amount_replenish"`
-	AmountRefund    int64          `json:"amount_refund"`
-	DmaaFileID      int64          `json:"dmaa_file_id"`
-	LokasiAtm       *string        `json:"lokasi_atm"`
-	Brand           *string        `json:"brand"`
-	FlmVendor       *string        `json:"flm_vendor"`
-	FlmVendorRegion *string        `json:"flm_vendor_region"`
-	PriorityClass   *string        `json:"priority_class"`
-	Paket           *string        `json:"paket"`
-	PaketVendor     *string        `json:"paket_vendor"`
-	Escrow          pgtype.Numeric `json:"escrow"`
-	IsRequested     bool           `json:"is_requested"`
-	VisitRemaining  *int32         `json:"visit_remaining"`
-	VisitQuotaTotal *int32         `json:"visit_quota_total"`
+	TerminalID            string         `json:"terminal_id"`
+	PeriodePred           pgtype.Date    `json:"periode_pred"`
+	Denom                 int32          `json:"denom"`
+	AmountReplenish       int64          `json:"amount_replenish"`
+	AmountRefund          int64          `json:"amount_refund"`
+	DmaaFileID            int64          `json:"dmaa_file_id"`
+	LokasiAtm             *string        `json:"lokasi_atm"`
+	Brand                 *string        `json:"brand"`
+	FlmVendor             *string        `json:"flm_vendor"`
+	FlmVendorRegion       *string        `json:"flm_vendor_region"`
+	PriorityClass         *string        `json:"priority_class"`
+	Paket                 *string        `json:"paket"`
+	PaketVendor           *string        `json:"paket_vendor"`
+	Escrow                pgtype.Numeric `json:"escrow"`
+	IsRequested           bool           `json:"is_requested"`
+	VisitRemaining        *int32         `json:"visit_remaining"`
+	VisitQuotaTotal       *int32         `json:"visit_quota_total"`
+	FinalOrderStatus      *string        `json:"final_order_status"`
+	FinalForecastAmount   *int64         `json:"final_forecast_amount"`
+	FinalAdjustmentAmount *int64         `json:"final_adjustment_amount"`
 }
 
 // forecast-browser-summary (.claude/sdlc/forecast-browser-summary): flm_vendor/
@@ -890,6 +905,10 @@ type ListForecastForDateRow struct {
 // emit a non-nullable string that crashes pgx scan on the no-active-package
 // NULL -- Req 5.4/5.8 requires that case to render "-"), while a real-table
 // LEFT JOIN yields the nullable *string the service maps via notesOrEmpty.
+// final-replenish-order (Req 7.1): header status + ATM line + active adjustment of the Final_Order whose
+// target_date is the forecast date. Real-table LEFT JOINs (nullability, see paket). target_date is not unique,
+// so the scalar subquery picks one order (newest H); the other joins hit unique keys, so the row count is
+// unchanged. The service applies adjustment-else-forecast and hides it before FINAL_ORDER_START_DATE (Req 7.4).
 // atm-visit-quota (FR5): sisa kunjungan; LEFT JOIN tabel nyata -> nullable
 // *int32 (alasan sqlc sama dengan kolom paket di atas).
 func (q *Queries) ListForecastForDate(ctx context.Context, arg ListForecastForDateParams) ([]ListForecastForDateRow, error) {
@@ -929,6 +948,9 @@ func (q *Queries) ListForecastForDate(ctx context.Context, arg ListForecastForDa
 			&i.IsRequested,
 			&i.VisitRemaining,
 			&i.VisitQuotaTotal,
+			&i.FinalOrderStatus,
+			&i.FinalForecastAmount,
+			&i.FinalAdjustmentAmount,
 		); err != nil {
 			return nil, err
 		}

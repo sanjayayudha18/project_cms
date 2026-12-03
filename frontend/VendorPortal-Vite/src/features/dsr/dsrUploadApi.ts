@@ -4,7 +4,7 @@
 // staged file server-side and actually persists it). See
 // .claude/sdlc/vendor-upload-dsr/ for the full design.
 
-import { api } from "@/lib/api/client";
+import { api, apiBlob } from "@/lib/api/client";
 
 export interface DsrDailyRow {
   row_no: number;
@@ -47,6 +47,15 @@ export interface DsrRencanaIsiPreview {
   rows?: DsrRencanaIsiRow[];
 }
 
+/** One template contract finding (backend_python/dsr/template_contract.py). */
+export interface Issue {
+  code: string;
+  message: string;
+  sheet?: string | null;
+  row?: number | null;
+  column?: string | null;
+}
+
 export interface DsrDryRunResponse {
   mode: "dry_run";
   filename: string;
@@ -58,6 +67,8 @@ export interface DsrDryRunResponse {
   staged_filename: string;
   daily: DsrDailyPreview;
   rencana_isi: DsrRencanaIsiPreview;
+  /** Absent on older servers. */
+  validation?: { errors: Issue[]; warnings: Issue[] };
 }
 
 export interface DsrRowErrorResponse {
@@ -78,6 +89,21 @@ export interface DsrConfirmResponse {
   checksum: string;
   daily: DsrSheetResponse;
   rencana_isi: DsrSheetResponse;
+}
+
+const DSR_TEMPLATE_FILENAME = "Template_DSR_Universal.xlsx";
+
+/** The endpoint needs the Authorization header, so a plain link cannot be used. */
+export async function downloadDsrTemplate(): Promise<void> {
+  const blob = await apiBlob("/api/v1/dsr/template");
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = DSR_TEMPLATE_FILENAME;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  URL.revokeObjectURL(url);
 }
 
 export async function uploadDsrFile(file: File): Promise<DsrDryRunResponse> {

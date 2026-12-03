@@ -70,13 +70,14 @@ var routePolicies = []routePolicy{
 	{"/api/v1/vendor/replenish-realizations", "vendor-realizations", 2},
 
 	// Explicitly excluded (design table): no RequirePermission by design.
-	{"/api/v1/admin/users", "-", 0},   // static APPACCESS/ADMIN (D8)
-	{"/api/v1/admin/roles", "-", 0},   // static APPACCESS/ADMIN (D8)
-	{"/api/v1/approvals", "-", 0},     // always-on / infrastructure
-	{"/api/v1/notifications", "-", 0}, // always-on
-	{"/api/v1/auth", "-", 0},          // auth
-	{"/health", "-", 0},               // public
-	{"/ready", "-", 0},                // public
+	{"/api/v1/admin/users", "-", 0},        // static APPACCESS/ADMIN (D8)
+	{"/api/v1/admin/roles", "-", 0},        // static APPACCESS/ADMIN (D8)
+	{"/api/v1/admin/vendor-users", "-", 0}, // static APPACCESS/ADMIN, Locked key
+	{"/api/v1/approvals", "-", 0},          // always-on / infrastructure
+	{"/api/v1/notifications", "-", 0},      // always-on
+	{"/api/v1/auth", "-", 0},               // auth
+	{"/health", "-", 0},                    // public
+	{"/ready", "-", 0},                     // public
 }
 
 // policyFor returns the longest-prefix policy for a route pattern. A prefix

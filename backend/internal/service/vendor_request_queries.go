@@ -83,8 +83,10 @@ func (s *VendorRequestService) BrowseForecast(ctx context.Context, params Browse
 		return nil, fmt.Errorf("counting forecast for %s: %w", params.ForecastDate, err)
 	}
 
+	useFinal := s.usesFinalOrder(forecastDate)
 	data := make([]ForecastRow, len(rows))
 	for i, r := range rows {
+		finalAmount, finalStatus := forecastFinal(r, useFinal)
 		// Req 5.10/5.11: escrow travels as an exact decimal string (never
 		// float); NULL (no itm_replenish row) maps to nil, which the wire and
 		// UI render as "-", never "0.00".
@@ -109,6 +111,8 @@ func (s *VendorRequestService) BrowseForecast(ctx context.Context, params Browse
 			IsRequested:     r.IsRequested,
 			VisitRemaining:  r.VisitRemaining,
 			VisitQuotaTotal: r.VisitQuotaTotal,
+			FinalAmount:     finalAmount,
+			FinalStatus:     finalStatus,
 		}
 	}
 
@@ -119,6 +123,18 @@ func (s *VendorRequestService) BrowseForecast(ctx context.Context, params Browse
 		PageSize:   params.PageSize,
 		TotalPages: totalPages(total, params.PageSize),
 	}, nil
+}
+
+// forecastFinal resolves final_amount / final_status of one row (final-replenish-order
+// Req 7.1): ATM_Final_Amount = active adjustment, else the order's forecast amount.
+func forecastFinal(r db.ListForecastForDateRow, useFinal bool) (*int64, string) {
+	if !useFinal || r.FinalOrderStatus == nil {
+		return nil, finalStatusNone
+	}
+	if r.FinalAdjustmentAmount != nil {
+		return r.FinalAdjustmentAmount, *r.FinalOrderStatus
+	}
+	return r.FinalForecastAmount, *r.FinalOrderStatus
 }
 
 // ForecastSummary recaps one forecast_date per (FLM vendor, region)

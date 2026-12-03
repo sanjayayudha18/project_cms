@@ -72,11 +72,10 @@ export function UserForm({ user, onSaved, onCancel }: UserFormProps) {
   const role = form.watch("role");
   const vendorId = form.watch("vendor_id");
   const branchOptions = (optionsQuery.data?.branches ?? []).filter((b) => b.vendor_id === vendorId);
-  // Vendor user -> vendor roles, internal user -> main roles (Req 8.1).
-  const { options: roleOptions } = useRoleOptions(
-    authSource === "local" ? "vendor" : "main",
-    user?.role,
-  );
+  // Vendor roles are managed in the User Vendor menu, never here (Req 9.2).
+  const { options: roleOptions } = useRoleOptions("main", user?.role);
+  // Editing a vendor user: Vendor, Cabang and Role are owned by User Vendor (Req 9.1).
+  const isVendorUserEdit = mode === "edit" && user !== null && isVendorRole(user.role);
   const isPending = createMutation.isPending || updateMutation.isPending;
 
   async function onSubmit(values: UserFormValues): Promise<void> {
@@ -145,30 +144,39 @@ export function UserForm({ user, onSaved, onCancel }: UserFormProps) {
         <input type="email" autoComplete="off" {...form.register("email")} className={inputClass} />
       </Field>
 
-      <Field label="Role" error={form.formState.errors.role?.message}>
-        <select {...form.register("role")} className={inputClass}>
-          <option value="">Pilih role</option>
-          {roleOptions.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
-          ))}
-        </select>
-      </Field>
+      {!isVendorUserEdit && (
+        <Field label="Role" error={form.formState.errors.role?.message}>
+          <select {...form.register("role")} className={inputClass}>
+            <option value="">Pilih role</option>
+            {roleOptions.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+      )}
 
-      <Field label="Auth Source" error={form.formState.errors.auth_source?.message}>
-        <select
-          {...form.register("auth_source", {
-            // A role from the other portal no longer applies (Req 8.1).
-            onChange: () => form.setValue("role", ""),
-          })}
-          disabled={mode === "edit"}
-          className={inputClass}
-        >
-          <option value="ldap">LDAP (internal)</option>
-          <option value="local">Local (vendor)</option>
-        </select>
-      </Field>
+      {mode === "create" ? (
+        // Local accounts are vendor users, created only in User Vendor (vendor-user-registration R9.2/9.3).
+        <p className="text-sm text-[var(--n-600)]">
+          Pengguna baru memakai login LDAP (internal). Akun vendor dibuat di menu{" "}
+          <a
+            href="/settings/admin/vendor-users"
+            className="font-medium text-[var(--red-600)] underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-[var(--red-100)]"
+          >
+            User Vendor
+          </a>
+          .
+        </p>
+      ) : (
+        <Field label="Auth Source">
+          <select {...form.register("auth_source")} disabled className={inputClass}>
+            <option value="ldap">LDAP (internal)</option>
+            <option value="local">Local (vendor)</option>
+          </select>
+        </Field>
+      )}
 
       {mode === "create" && authSource === "local" && (
         <Field
@@ -185,7 +193,7 @@ export function UserForm({ user, onSaved, onCancel }: UserFormProps) {
         </Field>
       )}
 
-      {authSource === "local" && (
+      {authSource === "local" && !isVendorUserEdit && (
         <Field label="Vendor" error={form.formState.errors.vendor_id?.message}>
           <Controller
             control={form.control}
@@ -212,7 +220,7 @@ export function UserForm({ user, onSaved, onCancel }: UserFormProps) {
         </Field>
       )}
 
-      {isVendorRole(role) && (
+      {isVendorRole(role) && !isVendorUserEdit && (
         <Field
           label="Cabang"
           error={form.formState.errors.vendor_branch_id?.message}

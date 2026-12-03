@@ -25,19 +25,23 @@ Folder `.agents/` adalah pusat konfigurasi, aturan (*rules*), *skills*, *plugins
 ├── rules/
 │   ├── GEMINI.md                # Aturan utama & single source of truth (auto-loaded oleh Antigravity, batas ≤ 24 KB/file)
 │   ├── graphify.md              # Aturan navigasi knowledge graph AST lokal
-│   └── steering/                # Panduan teknis domain mendalam:
-│       ├── database.md          # Skema DB, SQLC, topologi db/dbRead, migrasi 001-045
-│       ├── backend.md           # Go workspace (go.work), Flat vs Envelope JSON, Python EOD, deploy GCP
-│       ├── security-compliance.md # Maker-checker, audit logs atomik, deviasi GR#3, RBAC, LDAP vs lokal
-│       ├── frontend.md          # Dual portal CompanyPortal vs VendorPortal, brand, OpenAPI sync, 4 UI state
-│       └── sdlc-protocols.md    # 5 Metode SDLC, sequential human gate, the leash Sec 4, tech-debt
-├── scopes/                      # Scope-Driven Dev (scope.md & tasks.md untuk target MVP/Timebox)
+│   ├── steering/                # Panduan teknis domain mendalam:
+│   │   ├── database.md          # Skema DB, SQLC, topologi db/dbRead, migrasi 001-050
+│   │   ├── backend.md           # Go workspace (go.work), Flat vs Envelope JSON, Python EOD, deploy GCP
+│   │   ├── security-compliance.md # Maker-checker, audit logs atomik, deviasi GR#3, RBAC katalog 046-047, LDAP vs lokal
+│   │   ├── frontend.md          # Dual portal CompanyPortal vs VendorPortal, brand, OpenAPI sync, 4 UI state
+│   │   └── sdlc-protocols.md    # 5 Metode SDLC, sequential human gate, the leash Sec 4, tech-debt
+├── scopes/                      # Scope-Driven Dev / ScDD (README.md roadmap & <n>.<m>-<slug>.md per fase)
 │   └── done/
 ├── ui-revamps/                  # UI Revamp Dev (audit.md, design-artifact.md, ui-spec.md, tasks.md)
 │   └── done/
 ├── skills/
 │   ├── cms2-sdlc/
 │   │   └── SKILL.md             # Driver 6-tahap AI-Native SDLC
+│   ├── cms2-scope/
+│   │   └── SKILL.md             # Driver Scope-Driven Development (ScDD) per fase
+│   ├── cms2-ui-revamp/
+│   │   └── SKILL.md             # Driver 6-tahap UI Revamp layar portal
 │   ├── cms2-master-data/
 │   │   └── SKILL.md             # Checklist 9-langkah entitas master-data (maker-checker)
 │   ├── cms2-bugfix/

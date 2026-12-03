@@ -36,8 +36,8 @@ Silakan pilih metode pengembangan yang ingin digunakan:
 | Metode | Kriteria Pemicu & Karakteristik | Artefak yang Dihasilkan | Siklus & Gate |
 | :--- | :--- | :--- | :--- |
 | **1. Spec-Driven Dev** | Menyentuh area kritis: migrasi skema database, autentikasi/RBAC, perhitungan uang/jurnal, rekonsiliasi, maker-checker baru, atau lintas >3 modul. | `.agents/specs/<feature>/`<br>• `requirements.md`<br>• `design.md`<br>• `tasks.md`<br>• `review.md`<br>• `incidents.md` | 6 Tahap sequential gate (Human Gate di tiap akhir file sebelum lanjut). Dilarang buat 2 dokumen sekaligus. |
-| **2. Scope-Driven Dev** | Fitur baru atau perbaikan menengah dengan target rilis/milestone ketat (MVP/Timebox), tanpa migrasi DB besar atau sentuhan logika inti finansial; fokus isolasi *Must-Have* vs *Nice-to-Have* (MoSCoW) untuk cegah scope creep. | `.agents/scopes/<feature>/`<br>• `scope.md` (Batasan In/Out of Scope & Acceptance Criteria)<br>• `tasks.md` (Wave Breakdown & Test Results) | 2 Tahap: User menyetujui `scope.md` $\rightarrow$ buat `tasks.md` $\rightarrow$ eksekusi per Wave $\rightarrow$ automated test. |
-| **3. UI Revamp Dev** | Redesain layar, restrukturisasi komponen UI (tabel, filter toolbar, form modal), audit 4 status UI, penyelarasan brand ("Merah Sirih" vs "Merah Menyala"), responsive polish, tanpa perubahan skema database backend. | `.agents/ui-revamps/<screen>/`<br>• `audit.md` (Visual & UX Audit)<br>• `design-artifact.md` (Interactive Design Artifact)<br>• `ui-spec.md` (UI/UX Specification)<br>• `tasks.md` (Component Build Plan) | 4 Tahap sekuensial: `audit.md` $\rightarrow$ `desain artifact` $\rightarrow$ `ui-spec.md` $\rightarrow$ `tasks.md` $\rightarrow$ automated verification. |
+| **2. Scope-Driven Dev (ScDD)** | Fitur yang kebutuhannya sudah jelas di dokumen sumber resmi (DSR/FSD/URS) dengan acuan baris sumber yang tegas. | `.agents/scopes/<n>-<scope>/` *(atau `.claude/dev-plan/plan-perscope/dev-phase-perscope/<n>-<scope>/`)*<br>• `README.md` (Roadmap & Entry Checklist)<br>• `<n>.0-keputusan.md` (jika ada konflik PO)<br>• `<n>.<m>-<slug>.md` (AC $\to$ Design $\to$ `## Gerbang Sec 4 #7` $\to$ Tasks $\to$ Test Results $\to$ Review $\to$ Incidents) | Gate R (`README.md` accepted) $\rightarrow$ per fase: Gate 1 (Plan accepted) $\rightarrow$ Gate 2 (Build + Tests hijau) $\rightarrow$ Gate 3 (Review + Merge). Skill: `cms2-scope`. |
+| **3. UI Revamp Dev** | Redesain layar, restrukturisasi komponen UI (tabel, filter toolbar, form modal), audit 4 status UI, penyelarasan brand ("Merah Sirih" vs "Merah Menyala"), responsive polish, tanpa perubahan skema database backend. | `.agents/ui-revamps/<screen>/`<br>• `audit.md` (Visual & UX Audit)<br>• `design-artifact.md` (Interactive Design Artifact)<br>• `ui-spec.md` (UI/UX Specification)<br>• `tasks.md` (Component Build Plan) | 4 Tahap sekuensial: `audit.md` $\rightarrow$ `desain artifact` $\rightarrow$ `ui-spec.md` $\rightarrow$ `tasks.md` $\rightarrow$ automated verification. Skill: `cms2-ui-revamp`. |
 | **4. Bug Fix** | Gejala error, crash, bug regresi, kegagalan automated test/CI, atau deviasi perilaku dari ekspektasi tanpa menambah fitur baru. | `.agents/bugfixes.md`<br>• Entri log terstruktur (Symptom, Root Cause, Fix, Tests, Commit). | Diagnosa root cause $\rightarrow$ tulis failing test $\rightarrow$ perbaikan minimal $\rightarrow$ verifikasi $\rightarrow$ log entry. |
 | **5. Small Work Dev** | Perubahan kecil bukan bug: ubah label/teks, tambah/sembunyikan/urutkan elemen UI, tweak perilaku yang ada, docs/tooling/config. Satu concern, ≤5 file, tanpa skema/migrasi, tanpa endpoint baru/berubah, tanpa aturan bisnis baru, di luar Sec 4 #7. | `.agents/changes.md`<br>• Entri log (Request, Fit check, AC, Change, Tests, Commit). | Tulis entri (Request + Fit check + AC) $ightarrow$ **user OK AC** $ightarrow$ koding + test $ightarrow$ review $ightarrow$ commit saat user bilang "commit". |
 
@@ -93,16 +93,13 @@ Gunakan panduan 6-Tahap berikut untuk fitur berstatus Spec-Driven:
 
 ---
 
-### Alur B: Scope-Driven Development
-1. Buat folder `.agents/scopes/<feature>/`.
-2. Tulis `.agents/scopes/<feature>/scope.md` (`> Status: draft`):
-   - `## Problem & Goal`: Latar belakang kebutuhan rilis cepat/MVP.
-   - `## Scope Boundary`: Tabel eksplisit *In-Scope (Must-Have)* vs *Out-of-Scope (Deferred / Nice-to-Have)*.
-   - `## Acceptance Criteria`: EARS requirements ringkas.
-3. Tunggu persetujuan user (`accepted`).
-4. Tulis `.agents/scopes/<feature>/tasks.md`: Pembagian task per Wave + model split.
-5. Eksekusi via `gemini-cms-orchestrator` / subagent spesialis.
-6. Verifikasi automated tests dan setelah selesai pindahkan ke `.agents/scopes/done/<feature>/`.
+### Alur B: Scope-Driven Development (ScDD)
+1. Ikuti panduan skill `cms2-scope` dan standar di `.agents/rules/steering/sdlc-protocols.md` §4.
+2. Buat folder `.agents/scopes/<n>-<scope>/` (atau lanjutkan di `.claude/dev-plan/plan-perscope/dev-phase-perscope/<n>-<scope>/` jika diminta user).
+3. **Gate R (Roadmap)**: Tulis `README.md` (`> Status: draft`) berisi evaluasi *Entry Checklist* per fase (sumber resmi, rujukan baris, konflik PO diputuskan, tabel disetujui), tabel fase, dan dependensi. Jika ada poin belum lolos, tulis pertanyaan di `<n>.0-keputusan.md` tanpa menjawabnya sendiri. Tunggu persetujuan user (`accepted`).
+4. **Gate 1 (Phase Plan)**: Untuk setiap fase yang checklist-nya ✅, buat `<n>.<m>-<slug>.md` (`> Status: draft`) berisi `## Acceptance Criteria` (`AC-<n>.<m>-01` dst. + baris sumber), `## Design`, `## Gerbang Sec 4 #7` (wajib terisi lengkap jika menyentuh auth, uang, rekonsiliasi, migrasi DB, atau delete), serta `## Tasks` + `### Task Dependency Graph`. Tunggu persetujuan user (`accepted`).
+5. **Gate 2 (Build & Test)**: Eksekusi via `gemini-cms-orchestrator` / subagent spesialis, jalankan seluruh automated tests, dan isi `## Test Results` (browser check = `outstanding (user)`).
+6. **Gate 3 (Review & Merge)**: Lakukan review kepatuhan & keamanan (`## Review`, wajib `security-fin-reviewer.md` untuk fase Sec 4 #7) hingga berstatus `done <date> <sha>`.
 
 ---
 

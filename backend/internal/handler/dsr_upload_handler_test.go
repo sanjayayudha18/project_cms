@@ -195,18 +195,18 @@ func TestDsrUploadHandler_DryRunAndConfirm(t *testing.T) {
 		t.Fatalf("dry-run = %d %s", rec.Code, rec.Body.String())
 	}
 	// Filename contract: <vendor_code>__<user_id>__<basename>, path stripped.
-	if len(calls) != 1 || calls[0] != "/process/dsr/dry-run BIJAK__7__laporan.xlsx" {
+	if len(calls) != 1 || calls[0] != "/process/dsr/dry-run BIJAK__1__laporan.xlsx" {
 		t.Fatalf("etl calls = %v", calls)
 	}
 
-	rec = doRequest(router, http.MethodPost, "/api/v1/dsr/uploads/confirm", token, `{"staged_filename":"BIJAK__7__laporan.xlsx","checksum":"abc"}`)
+	rec = doRequest(router, http.MethodPost, "/api/v1/dsr/uploads/confirm", token, `{"staged_filename":"BIJAK__1__laporan.xlsx","checksum":"abc"}`)
 	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"status":"pending"`) {
 		t.Fatalf("confirm = %d %s", rec.Code, rec.Body.String())
 	}
-	if len(calls) != 2 || calls[1] != "/process/dsr/commit BIJAK__7__laporan.xlsx" {
+	if len(calls) != 2 || calls[1] != "/process/dsr/commit BIJAK__1__laporan.xlsx" {
 		t.Fatalf("etl calls = %v", calls)
 	}
-	if rec := doRequest(router, http.MethodPost, "/api/v1/dsr/uploads/confirm", token, `{"staged_filename":"BIJAK__7__x.xlsx"}`); rec.Code != http.StatusBadRequest {
+	if rec := doRequest(router, http.MethodPost, "/api/v1/dsr/uploads/confirm", token, `{"staged_filename":"BIJAK__1__x.xlsx"}`); rec.Code != http.StatusBadRequest {
 		t.Errorf("confirm without checksum = %d, want 400", rec.Code)
 	}
 }

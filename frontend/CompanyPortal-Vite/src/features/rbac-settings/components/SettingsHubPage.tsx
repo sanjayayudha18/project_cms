@@ -102,6 +102,14 @@ const CATEGORIES: HubCategory[] = [
             icon: UserPlus,
           },
           {
+            id: "admin-vendor-users",
+            permission: "settings.vendor-users",
+            title: "User Vendor",
+            description: "Daftarkan akun vendor dan atur cakupan vault yang boleh diunggah.",
+            href: "/settings/admin/vendor-users",
+            icon: Users,
+          },
+          {
             id: "role-management",
             permission: "settings.roles",
             title: "Manajemen Peran",

@@ -54,15 +54,15 @@ beforeEach(() => {
 });
 
 describe("UserFormDialog — Password Sementara visibility (Task 8)", () => {
-  it("shows Password Sementara in create mode when auth_source is local", async () => {
-    const user = userEvent.setup();
+  it("create mode offers no Local (vendor) option and points to User Vendor (Req 9.2)", () => {
     render(<UserFormDialog open onClose={vi.fn()} user={null} />);
 
-    const select = screen.getByText("LDAP (internal)").closest("select");
-    if (!select) throw new Error("auth_source select not found");
-    await user.selectOptions(select, "local");
-
-    expect(screen.getByText("Password Sementara")).toBeInTheDocument();
+    expect(screen.queryByText("Local (vendor)")).not.toBeInTheDocument();
+    expect(screen.queryByText("Auth Source", { selector: "span" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "User Vendor" })).toHaveAttribute(
+      "href",
+      "/settings/admin/vendor-users",
+    );
   });
 
   it("hides Password Sementara in create mode when auth_source is ldap (default)", () => {
@@ -135,39 +135,6 @@ describe("UserFormDialog — submit (fe-coverage C2)", () => {
     expect(onClose).toHaveBeenCalled();
   });
 
-  it("a local user needs a vendor and a temporary password before submitting", async () => {
-    const user = userEvent.setup();
-    render(<UserFormDialog open onClose={vi.fn()} user={null} />);
-
-    await fillCommon(user);
-    await user.selectOptions(control("Auth Source"), "local");
-    await user.selectOptions(control("Role"), "VENDOR-USER");
-    await user.click(screen.getByRole("button", { name: "Simpan" }));
-
-    expect(await screen.findAllByText("Wajib diisi untuk auth_source local")).toHaveLength(2);
-    expect(createMutateAsync).not.toHaveBeenCalled();
-  });
-
-  it("creates a local vendor user with temporary password and vendor", async () => {
-    createMutateAsync.mockResolvedValue({ id: 10 });
-    const user = userEvent.setup();
-    render(<UserFormDialog open onClose={vi.fn()} user={null} />);
-
-    await fillCommon(user);
-    await user.selectOptions(control("Auth Source"), "local");
-    await user.selectOptions(control("Role"), "VENDOR-USER");
-    await user.type(control("Password Sementara"), "Temp#12345");
-    await user.selectOptions(control("Vendor"), "1");
-    await user.click(screen.getByRole("button", { name: "Simpan" }));
-
-    await waitFor(() => expect(createMutateAsync).toHaveBeenCalledTimes(1));
-    expect(createMutateAsync.mock.calls[0]?.[0]).toMatchObject({
-      auth_source: "local",
-      temporary_password: "Temp#12345",
-      vendor_id: 1,
-    });
-  });
-
   it("updates an existing user without username/auth_source/password", async () => {
     updateMutateAsync.mockResolvedValue({ id: 5 });
     const onClose = vi.fn();
@@ -217,61 +184,6 @@ describe("UserFormDialog — submit (fe-coverage C2)", () => {
     expect(onClose).not.toHaveBeenCalled();
   });
 
-  it("shows Cabang only for vendor roles and lists just the chosen vendor's branches", async () => {
-    const user = userEvent.setup();
-    render(<UserFormDialog open onClose={vi.fn()} user={null} />);
-
-    expect(screen.queryByText("Cabang", { selector: "span" })).not.toBeInTheDocument();
-
-    await user.selectOptions(control("Auth Source"), "local");
-    await user.selectOptions(control("Role"), "VENDOR-ATM-USER");
-    expect(control("Cabang")).toBeDisabled();
-
-    await user.selectOptions(control("Vendor"), "1");
-    const optionTexts = Array.from(control("Cabang").querySelectorAll("option")).map(
-      (o) => o.textContent,
-    );
-    expect(optionTexts).toEqual(["Semua cabang", "Medan (MDN)", "Jakarta (JKT)"]);
-  });
-
-  it("clears the chosen branch when the vendor changes", async () => {
-    const user = userEvent.setup();
-    render(<UserFormDialog open onClose={vi.fn()} user={null} />);
-
-    await user.selectOptions(control("Auth Source"), "local");
-    await user.selectOptions(control("Role"), "VENDOR-VAULT-USER");
-    await user.selectOptions(control("Vendor"), "1");
-    await user.selectOptions(control("Cabang"), "10");
-    expect(control("Cabang")).toHaveValue("10");
-
-    await user.selectOptions(control("Vendor"), "2");
-    expect(control("Cabang")).toHaveValue("");
-  });
-
-  it("sends the chosen branch (vendor_branch_id) when creating a vendor user", async () => {
-    createMutateAsync.mockResolvedValue({ id: 11 });
-    const user = userEvent.setup();
-    render(<UserFormDialog open onClose={vi.fn()} user={null} />);
-
-    await user.type(control("Nama Pengguna"), "abacus.mdn");
-    await user.type(control("Nama Lengkap"), "Abacus Medan");
-    await user.type(control("Email"), "mdn@abacus.test");
-    await user.type(control("Employee ID"), "V9");
-    await user.selectOptions(control("Auth Source"), "local");
-    await user.selectOptions(control("Role"), "VENDOR-ATM-USER");
-    await user.type(control("Password Sementara"), "Temp#12345");
-    await user.selectOptions(control("Vendor"), "1");
-    await user.selectOptions(control("Cabang"), "10");
-    await user.click(screen.getByRole("button", { name: "Simpan" }));
-
-    await waitFor(() => expect(createMutateAsync).toHaveBeenCalledTimes(1));
-    expect(createMutateAsync.mock.calls[0]?.[0]).toMatchObject({
-      role: "VENDOR-ATM-USER",
-      vendor_id: 1,
-      vendor_branch_id: 10,
-    });
-  });
-
   it("sends vendor_branch_id null for 'Semua cabang' and for non-vendor users", async () => {
     createMutateAsync.mockResolvedValue({ id: 12 });
     const user = userEvent.setup();
@@ -284,47 +196,43 @@ describe("UserFormDialog — submit (fe-coverage C2)", () => {
     expect(createMutateAsync.mock.calls[0]?.[0]).toMatchObject({ vendor_branch_id: null });
   });
 
-  it("offers only main roles for LDAP users and only vendor roles for local users", async () => {
-    const user = userEvent.setup();
+  it("never offers vendor roles (Req 9.2)", () => {
     render(<UserFormDialog open onClose={vi.fn()} user={null} />);
-    const roles = () =>
-      Array.from(control("Role").querySelectorAll("option"))
-        .map((o) => o.getAttribute("value"))
-        .filter(Boolean);
+    const roles = Array.from(control("Role").querySelectorAll("option"))
+      .map((o) => o.getAttribute("value"))
+      .filter(Boolean);
 
-    expect(roles()).toEqual(["ADMIN", "ATM-USER"]);
-
-    await user.selectOptions(control("Auth Source"), "local");
-    expect(roles()).toEqual([
-      "VENDOR-USER",
-      "VENDOR-ATM-USER",
-      "VENDOR-VAULT-USER",
-      "VENDOR-NEW-USER",
-    ]);
+    expect(roles).toEqual(["ADMIN", "ATM-USER"]);
   });
 
-  it("clears the chosen role when Auth Source switches portal", async () => {
-    const user = userEvent.setup();
-    render(<UserFormDialog open onClose={vi.fn()} user={null} />);
-
-    await user.selectOptions(control("Role"), "ATM-USER");
-    await user.selectOptions(control("Auth Source"), "local");
-    expect(control("Role")).toHaveValue("");
-  });
-
-  it("keeps the stored branch when editing a vendor user (payload carries vendor_branch_id)", async () => {
+  it("editing a vendor user hides Role, Vendor and Cabang but sends them unchanged (Req 9.1)", async () => {
     updateMutateAsync.mockResolvedValue({ id: 5 });
     const user = userEvent.setup();
     render(<UserFormDialog open onClose={vi.fn()} user={{ ...LOCAL_USER, employee_id: "V-1" }} />);
 
-    expect(control("Cabang")).toHaveValue("10");
+    for (const label of ["Role", "Vendor", "Cabang"]) {
+      expect(screen.queryByText(label, { selector: "span" })).not.toBeInTheDocument();
+    }
     await user.click(screen.getByRole("button", { name: "Simpan" }));
 
     await waitFor(() => expect(updateMutateAsync).toHaveBeenCalledTimes(1));
     const { payload } = updateMutateAsync.mock.calls[0]?.[0] as {
       payload: Record<string, unknown>;
     };
-    expect(payload).toMatchObject({ vendor_id: 1, vendor_branch_id: 10 });
+    expect(payload).toMatchObject({ role: "VENDOR-USER", vendor_id: 1, vendor_branch_id: 10 });
+  });
+
+  it("editing an internal user still shows the Role field", () => {
+    const internal: AdminUser = {
+      ...LOCAL_USER,
+      role: "ATM-USER",
+      auth_source: "ldap",
+      vendor_id: null,
+      vendor_branch_id: null,
+    };
+    render(<UserFormDialog open onClose={vi.fn()} user={internal} />);
+
+    expect(control("Role")).toHaveValue("ATM-USER");
   });
 
   it("shows a backend portal-mismatch 422 on the Role field and keeps the dialog open", async () => {

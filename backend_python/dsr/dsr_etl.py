@@ -36,6 +36,7 @@ import logging
 import os
 import re
 import shutil
+from dataclasses import asdict
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -44,6 +45,11 @@ from typing import Any
 import pandas as pd
 import psycopg
 from dotenv import load_dotenv
+
+try:  # run from backend_python/ (package `dsr`) or as a script / from dsr/
+    from dsr import template_contract
+except ImportError:
+    import template_contract
 
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
@@ -66,6 +72,7 @@ HEADER_FIELD_KEYS = {
     "company": "company",
     "tanggal": "report_date",
     "perihal": "subject",
+    "vault": "vault",
 }
 DENOM_VALUES = {100000: "denom_100k", 50000: "denom_50k", 20000: "denom_20k",
                 10000: "denom_10k", 5000: "denom_5k", 2000: "denom_2k", 1000: "denom_1k"}
@@ -294,12 +301,15 @@ def read_daily_rows(path: Path) -> tuple[dict[str, Any], list[dict[str, Any]], i
             elif label.startswith("SUBTOTAL"):
                 flow = None
             elif label.startswith("SALDO AKHIR"):
-                if section == "d0" and location is None:
+                if section == "d0" and location is None and not file_fields.get("vault"):
                     _, total_amt, _ = totals()
                     file_fields["saldo_akhir_0000_total_idr"] = total_amt
                 elif section == "d0":
                     # Per-vault saldo akhir 00:00 -- the vault-capacity source (cit-acm-plan FR1).
                     denoms, total_amt, err = totals()
+                    if location is None:
+                        # One-vault template (header `Vault`): file total too (dsr-universal-template R3.5).
+                        file_fields["saldo_akhir_0000_total_idr"] = total_amt
                     error_count += err
                     row_no += 1
                     rows.append({"row_no": row_no, "section": section, "flow": "saldo_akhir",
@@ -497,47 +507,40 @@ def _insert_receipt(cur, vendor_label: str, vendor_id: int, report_date: date, c
     )
 
 
+class TemplateRejected(ValueError):
+    """Commit refused: the file breaks the universal template contract (R4.8, R7.3).
+    Raised before any DB write; the message lists every Issue."""
+
+    def __init__(self, issues: tuple[template_contract.Issue, ...]):
+        self.issues = issues
+        super().__init__("DSR ditolak: " + "; ".join(f"{i.code}: {i.message}" for i in issues))
+
+
 def _upsert_upload(conn, path: Path, vendor_name: str, vendor_id: int, uploaded_by: int | None) -> str:
     """Writes one workbook into dsr_uploads + both row tables, in one transaction.
 
-    Both sheets share a single dsr_uploads row (020_dsr_daily_rencana_isi.sql), so
-    they are parsed first -- tolerantly, either may fail -- and then written
-    together. A sheet that failed to parse lands as status 'failed' with its
-    error in error_message; the other sheet still ingests.
+    Both sheets share a single dsr_uploads row (020_dsr_daily_rencana_isi.sql). The
+    file goes through the same `read_validated` as the dry-run; any error raises
+    TemplateRejected before anything is written, so only fully valid files land
+    (both sheets 'completed'). Idempotent per checksum (same file twice = skipped).
 
     Amounts are stored verbatim as printed on the sheet (no x1.000 rescaling).
     """
     checksum = file_checksum(path)
 
-    daily_fields: dict[str, Any] = {}
-    daily_rows: list[dict[str, Any]] = []
-    daily_error_count = 0
-    daily_status = "completed"
-    errors: list[str] = []
-    try:
-        daily_fields, daily_rows, daily_error_count = read_daily_rows(path)
-    except Exception as exc:
-        daily_status = "failed"
-        errors.append(f"Daily: {exc}")
-        logging.exception("Failed to parse 'Daily' sheet from %s", path.name)
+    validated = template_contract.read_validated(path, vendor_id, uploaded_by, conn)
+    if validated.errors:
+        raise TemplateRejected(validated.errors)
 
-    plan_date = None
-    rencana_rows: list[dict[str, Any]] = []
-    rencana_status = "completed"
-    try:
-        plan_date, rencana_rows = read_rencana_isi_rows(path)
-    except Exception as exc:
-        rencana_status = "failed"
-        errors.append(f"Rencana Isi: {exc}")
-        logging.exception("Failed to parse 'Rencana Isi' sheet from %s", path.name)
+    daily_fields = validated.daily_fields
+    daily_rows = validated.daily_rows
+    daily_error_count = validated.daily_error_count
+    plan_date = validated.plan_date
+    rencana_rows = validated.rencana_rows
+    daily_status = rencana_status = "completed"
 
-    # report_date comes from the Daily sheet; fall back to Rencana Isi's plan
-    # date minus a day when only that sheet parsed.
     report_date = daily_fields.get("report_date")
-    if report_date is None and plan_date is not None:
-        fallback = plan_date - pd.Timedelta(days=1)
-        report_date = fallback.date() if hasattr(fallback, "date") else fallback
-    if report_date is None:
+    if report_date is None:  # META_MISSING already rejects this; kept as a hard guard
         raise ValueError(f"Could not determine report_date from {path.name}")
 
     with conn.transaction(), conn.cursor() as cur:
@@ -581,13 +584,13 @@ def _upsert_upload(conn, path: Path, vendor_name: str, vendor_id: int, uploaded_
                  rencana_isi_status, rencana_isi_row_count, rencana_isi_error_count,
                  error_message, daily_status_date, rencana_isi_plan_date,
                  saldo_akhir_0000_idr, saldo_sementara_0900_idr, status_cadangan_idr,
-                 saldo_gabungan_idr, rencana_isi_subtotal_idr, processed_at)
+                 saldo_gabungan_idr, rencana_isi_subtotal_idr, vendor_vault_id, processed_at)
             VALUES (%s, %s, %s, %s, %s,
                     %s, %s, %s, %s, %s, 'IDR',
                     %s, %s, %s,
                     %s, %s, %s,
                     %s, %s, %s,
-                    %s, %s, %s, %s, %s, now())
+                    %s, %s, %s, %s, %s, %s, now())
             RETURNING id
             """,
             (path.name, checksum, vendor_name, report_date, uploaded_by,
@@ -596,13 +599,13 @@ def _upsert_upload(conn, path: Path, vendor_name: str, vendor_id: int, uploaded_
              daily_fields.get("subject"),
              daily_status, len(daily_rows), daily_error_count,
              rencana_status, len(rencana_rows), rencana_error_count,
-             "; ".join(errors) or None,
+             None,  # error_message: rejected files never reach the DB
              daily_fields.get("status_date"), plan_date,
              daily_fields.get("saldo_akhir_0000_total_idr"),
              daily_fields.get("saldo_sementara_0900_total_idr"),
              daily_fields.get("status_cadangan_total_idr"),
              daily_fields.get("saldo_gabungan_total_idr"),
-             _rencana_isi_subtotal(rencana_rows)),
+             _rencana_isi_subtotal(rencana_rows), validated.vendor_vault_id),
         )
         upload_id = cur.fetchone()[0]
 
@@ -669,7 +672,7 @@ def dry_run_file(conn, path: Path) -> dict[str, Any]:
     trusting data echoed back from the browser for what actually gets persisted).
     """
     vendor_code, uploaded_by, original_name = parse_upload_filename(path.name)
-    _vendor_id, vendor_name = resolve_vendor(conn, vendor_code)
+    vendor_id, vendor_name = resolve_vendor(conn, vendor_code)
     checksum = file_checksum(path)
 
     result: dict[str, Any] = {
@@ -682,17 +685,23 @@ def dry_run_file(conn, path: Path) -> dict[str, Any]:
         "uploaded_by_user_id": uploaded_by,
     }
 
-    try:
-        fields, rows, error_count = read_daily_rows(path)
-        result["daily"] = {"fields": fields, "rows": rows, "error_count": error_count}
-    except Exception as exc:  # tolerate one sheet failing; the other may still be usable
-        result["daily"] = {"error": str(exc)}
-
-    try:
-        plan_date, rencana_rows = read_rencana_isi_rows(path)
-        result["rencana_isi"] = {"plan_date": plan_date, "rows": rencana_rows}
-    except Exception as exc:
-        result["rencana_isi"] = {"error": str(exc)}
+    # Same read_validated as commit (Property 2); only SELECTs, no DSR table write.
+    validated = template_contract.read_validated(path, vendor_id, uploaded_by, conn)
+    daily_error = _sheet_error(validated, DAILY_SHEET)
+    rencana_error = _sheet_error(validated, RENCANA_SHEET)
+    result["daily"] = {"error": daily_error} if daily_error else {
+        "fields": validated.daily_fields,
+        "rows": validated.daily_rows,
+        "error_count": validated.daily_error_count,
+    }
+    result["rencana_isi"] = {"error": rencana_error} if rencana_error else {
+        "plan_date": validated.plan_date,
+        "rows": validated.rencana_rows,
+    }
+    result["validation"] = {
+        "errors": [asdict(issue) for issue in validated.errors],
+        "warnings": [asdict(issue) for issue in validated.warnings],
+    }
 
     PENDING_DIR.mkdir(parents=True, exist_ok=True)
     staged = PENDING_DIR / path.name
@@ -702,6 +711,18 @@ def dry_run_file(conn, path: Path) -> dict[str, Any]:
     result["staged_filename"] = staged.name
 
     return result
+
+
+_SHEET_FAILURES = ("SHEET_MISSING", "PARSE_FAILED")
+
+
+def _sheet_error(validated: template_contract.Validated, sheet: str) -> str | None:
+    """Message of the Issue that stopped `sheet` from being read, else None; keeps
+    the old `{"error": ...}` shape per sheet for existing clients."""
+    for issue in validated.errors:
+        if issue.code == "FILE_UNREADABLE" or (issue.code in _SHEET_FAILURES and issue.sheet == sheet):
+            return issue.message
+    return None
 
 
 def resolve_vendor(conn, vendor_code: str) -> tuple[int, str]:

@@ -10,7 +10,7 @@ var AlwaysOnKeys = []string{"dashboard", "approvals"}
 
 // LockedKeys stay guarded by the static APPACCESS/ADMIN roles; the catalog
 // cannot grant or revoke them.
-var LockedKeys = []string{"settings.roles", "settings.roles.create", "settings.roles.edit", "settings.users"}
+var LockedKeys = []string{"settings.roles", "settings.roles.create", "settings.roles.edit", "settings.users", "settings.vendor-users"}
 
 // VendorAlwaysOnKeys are VendorPortal keys every vendor role always holds
 // (spec role-management-revamp Req 3.2). Not in the catalog and not guarded:

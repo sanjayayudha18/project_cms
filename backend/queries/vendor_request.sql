@@ -224,6 +224,10 @@ RETURNING *;
 -- emit a non-nullable string that crashes pgx scan on the no-active-package
 -- NULL -- Req 5.4/5.8 requires that case to render "-"), while a real-table
 -- LEFT JOIN yields the nullable *string the service maps via notesOrEmpty.
+-- final-replenish-order (Req 7.1): header status + ATM line + active adjustment of the Final_Order whose
+-- target_date is the forecast date. Real-table LEFT JOINs (nullability, see paket). target_date is not unique,
+-- so the scalar subquery picks one order (newest H); the other joins hit unique keys, so the row count is
+-- unchanged. The service applies adjustment-else-forecast and hides it before FINAL_ORDER_START_DATE (Req 7.4).
 SELECT f.terminal_id, f.periode_pred, f.denom, f.amount_replenish, f.amount_refund, f.dmaa_file_id,
        l.name    AS lokasi_atm,
        a.brand   AS brand,
@@ -244,7 +248,10 @@ SELECT f.terminal_id, f.periode_pred, f.denom, f.amount_replenish, f.amount_refu
              AND vr.is_canceled = false
        ) AS is_requested,
        vq.remaining   AS visit_remaining,
-       vq.quota_total AS visit_quota_total
+       vq.quota_total AS visit_quota_total,
+       fo.status           AS final_order_status,
+       fol.forecast_amount AS final_forecast_amount,
+       foa.amount          AS final_adjustment_amount
 FROM dmaa_atm_forecast f
 LEFT JOIN atms a ON a.terminal_id = f.terminal_id
 LEFT JOIN locations l ON l.id = a.location_id
@@ -274,6 +281,15 @@ LEFT JOIN LATERAL (
     ORDER BY cp.replenish_date DESC, cp.replenish_time DESC
     LIMIT 1
 ) esc ON true
+LEFT JOIN final_orders fo ON fo.id = (
+    SELECT o.id FROM final_orders o
+    WHERE o.target_date = sqlc.arg('forecast_date')::date
+    ORDER BY o.process_date DESC
+    LIMIT 1
+)
+LEFT JOIN final_order_atm_lines fol ON fol.final_order_id = fo.id AND fol.terminal_id = f.terminal_id AND fol.denom = f.denom
+LEFT JOIN final_order_adjustments foa ON foa.final_order_id = fol.final_order_id AND foa.terminal_id = fol.terminal_id
+     AND foa.denom = fol.denom AND foa.is_active
 WHERE f.periode_pred = sqlc.arg('forecast_date')::date
   AND (sqlc.arg('terminal_id')::text = '' OR f.terminal_id ILIKE '%' || sqlc.arg('terminal_id')::text || '%')
   AND (sqlc.arg('brand')::text = '' OR LOWER(a.brand) = LOWER(sqlc.arg('brand')::text))

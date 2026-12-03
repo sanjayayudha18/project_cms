@@ -122,6 +122,41 @@ def _build_multi_vault_workbook(path: Path) -> None:
     wb.save(path)
 
 
+class DsrSaldoAkhirOneVaultTests(unittest.TestCase):
+    def _read(self, vault: str | None):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "VENDOR__1__one.xlsx"
+            wb = openpyxl.Workbook()
+            daily = wb.active
+            daily.title = "Daily"
+            daily["D5"] = "Tanggal   :"
+            daily["E5"] = date(2026, 7, 15)
+            if vault is not None:
+                daily["D7"] = "Vault"
+                daily["E7"] = vault
+            _write_block(daily, 8, "SALDO HARIAN ATM", 9000000, 1000000)
+            wb.save(path)
+            return read_daily_rows(path)
+
+    def test_vault_header_emits_saldo_akhir_row_and_keeps_file_total(self) -> None:
+        fields, rows, error_count = self._read("VAULT LENTENG")
+        self.assertEqual("VAULT LENTENG", fields["vault"])
+        saldo = [r for r in rows if r["flow"] == "saldo_akhir"]
+        self.assertEqual(1, len(saldo))
+        self.assertEqual("d0", saldo[0]["section"])
+        self.assertEqual(Decimal("9000000"), saldo[0]["denom_100k"])
+        self.assertEqual(Decimal("1000000"), saldo[0]["denom_50k"])
+        self.assertEqual(Decimal("10000000"), saldo[0]["line_total_idr"])
+        self.assertEqual(Decimal("10000000"), fields["saldo_akhir_0000_total_idr"])
+        self.assertEqual(0, error_count)
+
+    def test_without_vault_header_no_saldo_akhir_row(self) -> None:
+        fields, rows, _ = self._read(None)
+        self.assertNotIn("vault", fields)
+        self.assertEqual([], [r for r in rows if r["flow"] == "saldo_akhir"])
+        self.assertEqual(Decimal("10000000"), fields["saldo_akhir_0000_total_idr"])
+
+
 class DsrSaldoAkhirPerVaultTests(unittest.TestCase):
     def test_saldo_akhir_stored_per_vault_block_not_for_total_block(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

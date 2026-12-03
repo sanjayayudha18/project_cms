@@ -138,7 +138,7 @@ Proyek ini memiliki knowledge graph di `graphify-out/` (god nodes, struktur komu
     *   Master Rules & Steering: `.agents/rules/GEMINI.md` & `.agents/rules/steering/*.md`
     *   Specs, Scopes, Bugfixes, Changes: `.agents/specs/`, `.agents/scopes/`, `.agents/bugfixes.md`, `.agents/changes.md`
     *   Progress & Lessons: `.agents/development-progress.md`, `.agents/lessons-learned.md`
-    *   Skills & Subagents: `.agents/skills/*/SKILL.md` (`cms2-master-data`, `cms2-sdlc`, `cms2-bugfix`, `db-migration-sqlc`, `go-chi-endpoint`, `openapi-frontend-sync`, `react-ui-ux-craft`, `sql-query-tuning`, `gemini-cms-orchestrator`, `graphify`) & `.agents/agents/*.md`.
+    *   Skills & Subagents: `.agents/skills/*/SKILL.md` (`cms2-master-data`, `cms2-sdlc`, `cms2-scope`, `cms2-ui-revamp`, `cms2-bugfix`, `db-migration-sqlc`, `go-chi-endpoint`, `openapi-frontend-sync`, `react-ui-ux-craft`, `sql-query-tuning`, `gemini-cms-orchestrator`, `graphify`) & `.agents/agents/*.md`.
 *   **Dokumentasi Referensi Mendalam (*Read on Demand*)**:
     *   Penjelasan sederhana konsep bisnis CMS: [.claude/eli5.md](file:///c:/Users/RB%20Yudha%20Rangga/OneDrive/Documents/Development/CMS2/.claude/eli5.md)
     *   Ringkasan URS lengkap: [.claude/docs/requirements.md](file:///c:/Users/RB%20Yudha%20Rangga/OneDrive/Documents/Development/CMS2/.claude/docs/requirements.md)

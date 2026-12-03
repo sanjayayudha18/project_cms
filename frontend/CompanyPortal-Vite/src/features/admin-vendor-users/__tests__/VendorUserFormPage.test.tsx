@@ -1,0 +1,82 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { createVendorUser, getVendorUser, getVendorUserOptions } from "../api";
+import { VendorUserFormPage } from "../components/VendorUserFormPage";
+import { OPTIONS, vendorUser } from "./fixtures";
+
+const navigate = vi.fn();
+
+vi.mock("../api", () => ({
+  createVendorUser: vi.fn(),
+  updateVendorUser: vi.fn(),
+  getVendorUser: vi.fn(),
+  getVendorUserOptions: vi.fn(),
+}));
+
+vi.mock("@tanstack/react-router", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@tanstack/react-router")>()),
+  useNavigate: () => navigate,
+}));
+
+const LIST = { to: "/settings/admin/vendor-users" };
+
+function renderPage(id?: number) {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(
+    <QueryClientProvider client={client}>
+      <VendorUserFormPage id={id} />
+    </QueryClientProvider>,
+  );
+  return userEvent.setup();
+}
+
+beforeEach(() => {
+  vi.resetAllMocks();
+  vi.mocked(getVendorUserOptions).mockResolvedValue(OPTIONS);
+});
+
+describe("VendorUserFormPage", () => {
+  it("shows the temporary password after create and leaves only once it is closed (Req 3.4)", async () => {
+    vi.mocked(createVendorUser).mockResolvedValue({
+      user: vendorUser(),
+      temporary_password: "Abcd1234Efgh5678",
+    });
+    const user = renderPage();
+
+    await user.type(await screen.findByLabelText(/^Nama Pengguna/), "budi");
+    await user.type(screen.getByLabelText(/^Nama lengkap/), "Budi Santoso");
+    await user.type(screen.getByLabelText(/^Email/), "budi@vendor.test");
+    await user.selectOptions(screen.getByLabelText(/^Vendor/), "1");
+    await user.selectOptions(screen.getByLabelText(/^Role/), "VENDOR-USER");
+    await user.click(screen.getByRole("button", { name: "Daftarkan" }));
+
+    const dialog = await screen.findByRole("dialog", { name: "Password sementara" });
+    expect(dialog.querySelector("code")?.textContent).toBe("Abcd1234Efgh5678");
+    expect(navigate).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole("button", { name: "Saya sudah menyimpan password" }));
+    expect(navigate).toHaveBeenCalledWith(LIST);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("loads the user in edit mode", async () => {
+    vi.mocked(getVendorUser).mockResolvedValue(vendorUser());
+    renderPage(5);
+
+    expect(await screen.findByDisplayValue("Budi Santoso")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Ubah User Vendor" })).toBeInTheDocument();
+    expect(getVendorUser).toHaveBeenCalledWith(5);
+  });
+
+  it("shows a load error and retries", async () => {
+    vi.mocked(getVendorUserOptions).mockRejectedValueOnce({ status: 500, message: "x" });
+    const user = renderPage();
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Data tidak dapat dimuat");
+    await user.click(screen.getByRole("button", { name: "Coba lagi" }));
+
+    await waitFor(() => expect(screen.getByLabelText(/^Nama Pengguna/)).toBeInTheDocument());
+  });
+});

@@ -26,3 +26,17 @@ Template:
 ```
 
 ---
+
+## 2026-12-03 — Sinkronisasi dokumentasi `.agents/` dengan `.claude/` (Delta migrasi 046–050, RBAC katalog, ScDD & UI Revamp skills)
+- **Request**: "cek folder '.claude' apakah dokumen kita untuk antigravity sudah sesuai quality dan isi nya untuk melanjutkan development CROWN" → "setuju"
+- **Fit check**: lolos — dokumentasi/rules/skills di `.agents/` saja, tanpa perubahan kode aplikasi, tanpa skema/migrasi baru, tanpa endpoint baru/berubah, bukan bug, bukan redesign layar.
+- **AC**: (accepted 2026-12-03 oleh user)
+  1. `GEMINI.md` dan `steering/database.md` memuat urutan migrasi terbaru hingga `050_final_replenish_order.sql` (next free: `051`) beserta tabel/kolom/fungsi baru dari migrasi `046`–`050` dengan ukuran tiap file di `.agents/rules/` tetap di bawah batas 24 KB.
+  2. `steering/security-compliance.md` dan `steering/backend.md` memuat aturan penegakan RBAC katalog `menu_features` (`RequirePermission`, `RequireVendorPermission`, `roles.party_scope` di `046`–`047`), deviasi GR#3 `admin/vendor-users` (`049`), state machine `final_orders` (`050`), dan kontrak DSR Universal Template (`048`).
+  3. `gemini-cms-devplanner.md` dan `.agents/scopes/README.md` selaras dengan standar ScDD (`README.md` roadmap + `<n>.<m>-<slug>.md` per fase + `## Gerbang Sec 4 #7`), serta skill `cms2-scope` dan `cms2-ui-revamp` tersedia di `.agents/skills/`.
+  4. `.agents/development-progress.md` tersinkronisasi dengan status fitur aktif terbaru dari `.claude/development-progress.md`.
+- **Change**: `.agents/rules/GEMINI.md`, `.agents/rules/steering/{database,security-compliance,backend,sdlc-protocols}.md`, `.agents/agents/gemini-cms-devplanner.md`, `.agents/scopes/README.md`, `.agents/README.md`, `.agents/skills/cms2-scope/SKILL.md`, `.agents/skills/cms2-ui-revamp/SKILL.md`, `.agents/development-progress.md`, `.agents/changes.md`.
+- **Tests**: verifikasi ukuran seluruh file di `.agents/rules/` `< 24.000` bytes; tidak ada perubahan kode aplikasi.
+- **Commit**: —
+
+---

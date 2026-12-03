@@ -66,7 +66,7 @@ func TestAuthHandler_MyPermissions(t *testing.T) {
 		"VENDOR-VAULT-USER": {},
 	}
 	alwaysOn := []string{"dashboard", "approvals"}
-	locked := []string{"settings.roles", "settings.roles.create", "settings.roles.edit", "settings.users"}
+	locked := []string{"settings.roles", "settings.roles.create", "settings.roles.edit", "settings.users", "settings.vendor-users"}
 	cat := func(parts ...[]string) []string {
 		out := []string{}
 		for _, p := range parts {

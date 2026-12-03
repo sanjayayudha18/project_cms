@@ -656,6 +656,110 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/vendor-users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description APPACCESS / ADMIN. Vendor (VENDOR-*, local) users with vault scope summary (replica). Default `status` = active. */
+        get: operations["listVendorUsers"];
+        put?: never;
+        /** @description APPACCESS / ADMIN. Creates a local vendor user with a system-generated temporary password (returned once, `Cache-Control: no-store`). Applies immediately, audit in the same tx. 409 = username or email in use (details field). 422 = invalid role / vendor / branch / vaults. */
+        post: operations["createVendorUser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/vendor-users/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description APPACCESS / ADMIN. Form lookups (replica). `branches` and `vaults` are filled only when `vendor_id` is sent. */
+        get: operations["getVendorUserOptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/vendor-users/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description APPACCESS / ADMIN. 404 = unknown id, or the user is not a local vendor user. */
+        get: operations["getVendorUser"];
+        /** @description APPACCESS / ADMIN. Replaces profile, role, branch and vault assignment; vendor and username cannot change (422). Applies immediately, audit in the same tx. */
+        put: operations["updateVendorUser"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/vendor-users/{id}/disable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description APPACCESS / ADMIN. Soft-disables the user; the vault assignment is kept. */
+        post: operations["disableVendorUser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/vendor-users/{id}/enable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description APPACCESS / ADMIN. Re-enables a disabled vendor user. */
+        post: operations["enableVendorUser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/vendor-users/{id}/reset-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description APPACCESS / ADMIN. Sets a new system-generated temporary password (returned once, `Cache-Control: no-store`) and forces a change at next login. */
+        post: operations["resetVendorUserPassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/cash-count/category-params": {
         parameters: {
             query?: never;
@@ -996,6 +1100,95 @@ export interface components {
         FieldError: {
             field: string;
             message: string;
+        };
+        VendorUserRef: {
+            /** Format: int64 */
+            id: number;
+            name: string;
+        };
+        VendorUserVault: {
+            /** Format: int64 */
+            id: number;
+            vault_name: string;
+            is_effective: boolean;
+        };
+        VendorUser: {
+            /** Format: int64 */
+            id: number;
+            username: string;
+            full_name: string;
+            email: string;
+            role: string;
+            vendor: components["schemas"]["VendorUserRef"] | null;
+            branch: components["schemas"]["VendorUserRef"] | null;
+            is_active: boolean;
+            must_change_password: boolean;
+            /** @enum {string} */
+            vault_mode: "branch_all" | "selected";
+            vaults: components["schemas"]["VendorUserVault"][];
+            scope_summary: string;
+            assignment_invalid: boolean;
+        };
+        VendorUserEnvelope: {
+            user: components["schemas"]["VendorUser"];
+        };
+        VendorUserCreated: {
+            user: components["schemas"]["VendorUser"];
+            temporary_password: string;
+        };
+        VendorUserTemporaryPassword: {
+            temporary_password: string;
+        };
+        VendorUserPage: {
+            items: components["schemas"]["VendorUser"][];
+            /** Format: int64 */
+            total: number;
+            page: number;
+            page_size: number;
+        };
+        /** @description On PUT, `username` and `vendor_id` are optional and must equal the stored values; `vendor_branch_id` null = vendor-wide. */
+        VendorUserRequest: {
+            username?: string;
+            full_name: string;
+            email: string;
+            role: string;
+            /** Format: int64 */
+            vendor_id?: number;
+            /** Format: int64 */
+            vendor_branch_id?: number | null;
+            /** @enum {string} */
+            vault_mode?: "branch_all" | "selected";
+            vault_ids?: number[];
+        };
+        VendorUserOptions: {
+            roles: {
+                /** Format: int64 */
+                id: number;
+                role: string;
+            }[];
+            vendors: {
+                /** Format: int64 */
+                id: number;
+                code: string;
+                name: string;
+            }[];
+            branches: {
+                /** Format: int64 */
+                id: number;
+                /** Format: int64 */
+                vendor_id: number;
+                branch_code: string;
+                branch_name: string;
+                region_code: string | null;
+            }[];
+            vaults: {
+                /** Format: int64 */
+                id: number;
+                /** Format: int64 */
+                vendor_branch_id: number;
+                vault_name: string;
+                vault_code: string;
+            }[];
         };
         ChangeRequestAccepted: {
             /** Format: int64 */
@@ -2078,6 +2271,7 @@ export interface components {
         VendorID: number;
         PksID: number;
         PksTypeID: number;
+        VendorUserID: number;
         Page: number;
         PageSize: number;
         /** @description YYYY-MM, not after the current month (WIB) */
@@ -3311,6 +3505,231 @@ export interface operations {
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
             422: components["responses"]["Unprocessable"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    listVendorUsers: {
+        parameters: {
+            query?: {
+                page?: components["parameters"]["Page"];
+                page_size?: components["parameters"]["PageSize"];
+                vendor_id?: components["parameters"]["DsrLateVendorID"];
+                vendor_branch_id?: components["parameters"]["DsrLateVendorBranchID"];
+                status?: "active" | "inactive" | "all";
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VendorUserPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            422: components["responses"]["Unprocessable"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    createVendorUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VendorUserRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VendorUserCreated"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["Unprocessable"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getVendorUserOptions: {
+        parameters: {
+            query?: {
+                vendor_id?: components["parameters"]["DsrLateVendorID"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VendorUserOptions"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getVendorUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["VendorUserID"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VendorUserEnvelope"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    updateVendorUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["VendorUserID"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VendorUserRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VendorUserEnvelope"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["Unprocessable"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    disableVendorUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["VendorUserID"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    enableVendorUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["VendorUserID"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    resetVendorUserPassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["VendorUserID"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VendorUserTemporaryPassword"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             500: components["responses"]["InternalError"];
         };
     };

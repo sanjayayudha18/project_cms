@@ -9,7 +9,6 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
-	"golang.org/x/crypto/bcrypt"
 
 	"github.com/cimb-niaga/cms/backend/internal/db"
 	pkgauth "github.com/cimb-niaga/cms/pkg/auth"
@@ -179,17 +178,13 @@ func TestUserAdminService_Create_Validation(t *testing.T) {
 			r.AuthSource = "local"
 			r.TemporaryPassword = "Passw0rd1"
 		}, "vendor_id"},
-		{"local without temporary_password", func(r *CreateUserRequest) {
+		// Vendor (= local) users are created via the User Vendor menu (R9.3).
+		{"vendor role local", func(r *CreateUserRequest) {
 			r.Role = "VENDOR-USER"
 			r.AuthSource = "local"
 			r.VendorID = ptrInt64(1)
-		}, "temporary_password"},
-		{"local with weak temporary_password remaps to temporary_password field", func(r *CreateUserRequest) {
-			r.Role = "VENDOR-USER"
-			r.AuthSource = "local"
-			r.VendorID = ptrInt64(1)
-			r.TemporaryPassword = "short"
-		}, "temporary_password"},
+			r.TemporaryPassword = "Passw0rd1"
+		}, "role"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -245,38 +240,6 @@ func TestUserAdminService_Create_LdapForbiddenFields(t *testing.T) {
 }
 
 // --- Create: local password handling ---------------------------------
-
-func TestUserAdminService_Create_Local_HashesPasswordAndForcesChange(t *testing.T) {
-	repo := &fakeUserAdminRepo{}
-	auditW := &fakeAuditWriter{}
-	svc := NewUserAdminService(repo, nil, auditW)
-
-	req := validCreateReq()
-	req.Role = "VENDOR-USER"
-	req.AuthSource = "local"
-	req.VendorID = ptrInt64(1)
-	req.TemporaryPassword = "Passw0rd1"
-
-	_, err := svc.Create(context.Background(), 1, "APPACCESS", req, "10.0.0.1")
-	if err != nil {
-		t.Fatalf("Create: %v", err)
-	}
-	if !repo.createCalled {
-		t.Fatal("repo.Create was not called")
-	}
-	if repo.createArg.PasswordHash == nil {
-		t.Fatal("CreateUserAdminParams.PasswordHash is nil, want a bcrypt hash")
-	}
-	if *repo.createArg.PasswordHash == req.TemporaryPassword {
-		t.Error("PasswordHash equals the plaintext temporary password -- it must be hashed")
-	}
-	if err := bcrypt.CompareHashAndPassword([]byte(*repo.createArg.PasswordHash), []byte(req.TemporaryPassword)); err != nil {
-		t.Errorf("stored hash does not verify against the temporary password: %v", err)
-	}
-	if !repo.createArg.MustChangePassword {
-		t.Error("MustChangePassword = false, want true for a local create (Resolved Decision 3)")
-	}
-}
 
 func TestUserAdminService_Create_Ldap_NoPasswordHash(t *testing.T) {
 	repo := &fakeUserAdminRepo{}
@@ -376,18 +339,6 @@ func TestUserAdminService_Create_ReferenceErrors(t *testing.T) {
 			}, validCreateReq, "role",
 		},
 		{
-			"unknown vendor_id", &fakeUserAdminRepo{
-				vendorExistsFunc: func(ctx context.Context, vendorID int64) (bool, error) { return false, nil },
-			}, func() CreateUserRequest {
-				r := validCreateReq()
-				r.Role = "VENDOR-USER"
-				r.AuthSource = "local"
-				r.VendorID = ptrInt64(99)
-				r.TemporaryPassword = "Passw0rd1"
-				return r
-			}, "vendor_id",
-		},
-		{
 			"unknown supervisor_id", &fakeUserAdminRepo{
 				supervisorExistsFunc: func(ctx context.Context, userID int64) (bool, error) { return false, nil },
 			}, func() CreateUserRequest { r := validCreateReq(); r.SupervisorID = ptrInt64(99); return r }, "supervisor_id",
@@ -418,10 +369,6 @@ func TestUserAdminService_Create_Success_AuditsOnce_NoPasswordInPayload(t *testi
 	svc := NewUserAdminService(repo, nil, auditW)
 
 	req := validCreateReq()
-	req.Role = "VENDOR-USER"
-	req.AuthSource = "local"
-	req.VendorID = ptrInt64(1)
-	req.TemporaryPassword = "Passw0rd1"
 
 	got, err := svc.Create(context.Background(), 7, "APPACCESS", req, "10.0.0.1")
 	if err != nil {
@@ -442,9 +389,6 @@ func TestUserAdminService_Create_Success_AuditsOnce_NoPasswordInPayload(t *testi
 	payload, err := json.Marshal(entry.After)
 	if err != nil {
 		t.Fatalf("marshal audit After: %v", err)
-	}
-	if strings.Contains(string(payload), req.TemporaryPassword) {
-		t.Error("audit payload contains the plaintext temporary password")
 	}
 	if strings.Contains(string(payload), "password_hash") || strings.Contains(string(payload), "password") {
 		t.Errorf("audit payload contains a password-related key: %s", payload)
@@ -718,8 +662,12 @@ func TestUserAdminService_Update_ReferenceErrors(t *testing.T) {
 
 	t.Run("unknown vendor_id", func(t *testing.T) {
 		repo := base()
+		// Existing vendor user whose vendor no longer resolves (scope unchanged).
 		repo.getByIDFunc = func(ctx context.Context, id int64) (*db.GetUserAdminByIDRow, error) {
-			return activeUserRow(id, "u", "local", "u@example.com"), nil
+			row := activeUserRow(id, "u", "local", "u@example.com")
+			row.Role = "VENDOR-USER"
+			row.VendorID = ptrInt64(99)
+			return row, nil
 		}
 		repo.vendorExistsFunc = func(ctx context.Context, vendorID int64) (bool, error) { return false, nil }
 		svc := NewUserAdminService(repo, nil, &fakeAuditWriter{})
@@ -844,5 +792,51 @@ func TestVendorFields_RoleAuthSourceVendorID(t *testing.T) {
 				t.Fatalf("err = %v, want field error on %q", err, tt.wantField)
 			}
 		})
+	}
+}
+
+// --- vendor-user-registration Property 9: one path for vendor users --------
+
+func TestUserAdminService_Update_VendorUser_ProfileFieldsStillEditable(t *testing.T) {
+	var gotArg db.UpdateUserAdminParams
+	repo := &fakeUserAdminRepo{
+		getByIDFunc: func(context.Context, int64) (*db.GetUserAdminByIDRow, error) { return vendorUserRow(), nil },
+		updateFunc: func(_ context.Context, arg db.UpdateUserAdminParams) (db.UpdateUserAdminRow, error) {
+			gotArg = arg
+			return db.UpdateUserAdminRow{ID: arg.ID, FullName: arg.FullName, Email: arg.Email}, nil
+		},
+	}
+	auditW := &fakeAuditWriter{}
+	svc := NewUserAdminService(repo, nil, auditW)
+
+	got, err := svc.Update(context.Background(), 2, "ADMIN", 1, UpdateUserRequest{
+		FullName: "Renamed Vendor", Email: "renamed@example.com", Role: "VENDOR-ATM-USER", VendorID: ptrInt64(5),
+	}, "")
+	if err != nil {
+		t.Fatalf("name/email change of a vendor user must succeed: %v", err)
+	}
+	if got.FullName != "Renamed Vendor" || gotArg.Email != "renamed@example.com" || len(auditW.entries) != 1 {
+		t.Errorf("got %+v arg %+v audits %d", got, gotArg, len(auditW.entries))
+	}
+}
+
+func TestUserAdminService_Update_InternalUser_NotAffectedByVendorNarrowing(t *testing.T) {
+	repo := &fakeUserAdminRepo{
+		getByIDFunc: func(context.Context, int64) (*db.GetUserAdminByIDRow, error) {
+			row := activeUserRow(1, "ldap.user", "ldap", "ldap.user@example.com")
+			row.Role = "OPERATOR"
+			return row, nil
+		},
+	}
+	svc := NewUserAdminService(repo, nil, &fakeAuditWriter{})
+
+	// internal -> internal role change stays allowed
+	if _, err := svc.Update(context.Background(), 2, "ADMIN", 1, UpdateUserRequest{
+		FullName: "Ldap User", Email: "ldap.user@example.com", Role: "APPACCESS",
+	}, ""); err != nil {
+		t.Fatalf("internal user role change must still succeed: %v", err)
+	}
+	if !repo.updateCalled {
+		t.Error("update not written")
 	}
 }

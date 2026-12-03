@@ -25,8 +25,20 @@ vi.mock("@/lib/hooks/useToast", () => ({
   }),
 }));
 
-vi.mock("@/components/ui/BackLink", () => ({
-  BackLink: () => <div data-testid="back-link" />,
+vi.mock("@tanstack/react-router", () => ({
+  Link: ({
+    to,
+    children,
+    ...rest
+  }: {
+    to: string;
+    children: React.ReactNode;
+    [key: string]: unknown;
+  }) => (
+    <a href={to} {...rest}>
+      {children}
+    </a>
+  ),
 }));
 
 vi.mock("@/features/master-data/components/PendingApprovalBadge", () => ({
@@ -85,6 +97,11 @@ describe("AdminPksTypesPage", () => {
     );
 
     expect(screen.getByLabelText("Memuat data type PKS")).toBeInTheDocument();
+    const breadcrumb = screen.getByRole("navigation", { name: "Breadcrumb" });
+    expect(within(breadcrumb).getByRole("link", { name: "Kembali ke Pengaturan" })).toHaveAttribute(
+      "href",
+      "/settings",
+    );
 
     await waitFor(() => {
       expect(screen.getByText("Maintenance Rutin")).toBeInTheDocument();

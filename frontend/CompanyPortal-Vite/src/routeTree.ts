@@ -34,9 +34,13 @@ import { adminPksRoute } from "./routes/settings/admin/pks";
 import { adminPksTypesRoute } from "./routes/settings/admin/pks-types";
 import { adminRegionsRoute } from "./routes/settings/admin/regions";
 import { adminUsersRoute } from "./routes/settings/admin/users";
+import { adminUsersNewRoute } from "./routes/settings/admin/users-new";
 import { adminVendorBranchDetailRoute } from "./routes/settings/admin/vendor-branch-detail";
 import { adminVendorBranchEditRoute } from "./routes/settings/admin/vendor-branch-edit";
 import { adminVendorDetailRoute } from "./routes/settings/admin/vendor-detail";
+import { adminVendorUsersRoute } from "./routes/settings/admin/vendor-users";
+import { adminVendorUsersEditRoute } from "./routes/settings/admin/vendor-users-edit";
+import { adminVendorUsersNewRoute } from "./routes/settings/admin/vendor-users-new";
 import { adminVendorsRoute } from "./routes/settings/admin/vendors";
 import { rbacDelegationsRoute } from "./routes/settings/rbac/delegations";
 import { rbacLeavesRoute } from "./routes/settings/rbac/leaves";
@@ -71,6 +75,10 @@ export const routeTree = rootRoute.addChildren([
     auditLogsRoute,
     settingsRoute,
     adminUsersRoute,
+    adminUsersNewRoute,
+    adminVendorUsersRoute,
+    adminVendorUsersNewRoute,
+    adminVendorUsersEditRoute,
     adminVendorsRoute,
     adminVendorDetailRoute,
     adminVendorBranchDetailRoute,

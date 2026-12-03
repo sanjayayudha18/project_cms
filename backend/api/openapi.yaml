@@ -278,7 +278,9 @@ paths:
       description: >-
         VENDOR-USER, VENDOR-ATM-USER, or VENDOR-VAULT-USER, scoped to the caller's vendor (+ branch).
         VENDOR-ATM-USER sees only replenish parties; VENDOR-VAULT-USER sees only vault parties;
-        VENDOR-USER sees both.
+        VENDOR-USER sees both. 403 when the vendor role lacks the `vendor-orders` permission
+        (checked per request, so a revoked grant applies without re-login); this applies to every
+        `/vendor/replenish-orders*` route.
       parameters:
         - { name: party_status, in: query, schema: { type: string, enum: [pending, accepted, rejected, withdrawn] } }
         - { name: request_status, in: query, schema: { type: string } }
@@ -334,7 +336,8 @@ paths:
       tags: [vendor-order]
       description: >-
         Replenish party only; every ATM of the request at once. Callable by VENDOR-ATM-USER and
-        VENDOR-USER; VENDOR-VAULT-USER gets 404 (party outside scope).
+        VENDOR-USER; VENDOR-VAULT-USER gets 404 (party outside scope). 403 when the role lacks
+        `vendor-orders` or `vendor-realizations`.
       requestBody:
         required: true
         content: { application/json: { schema: { $ref: '#/components/schemas/RealizationPayload' } } }
@@ -543,6 +546,130 @@ paths:
       description: ADMIN / ADMIN_PARAM. Stages a re-enable through maker-checker.
       parameters: [ { $ref: '#/components/parameters/PksTypeID' } ]
       responses: *pksTypeWriteResponses
+
+  /admin/vendor-users:
+    get:
+      operationId: listVendorUsers
+      tags: [vendor-users]
+      description: >-
+        APPACCESS / ADMIN. Vendor (VENDOR-*, local) users with vault scope summary (replica).
+        Default `status` = active.
+      parameters:
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/PageSize' }
+        - { $ref: '#/components/parameters/DsrLateVendorID' }
+        - { $ref: '#/components/parameters/DsrLateVendorBranchID' }
+        - { name: status, in: query, required: false, schema: { type: string, enum: [active, inactive, all] } }
+        - { name: q, in: query, required: false, schema: { type: string } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/VendorUserPage' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '500': { $ref: '#/components/responses/InternalError' }
+    post:
+      operationId: createVendorUser
+      tags: [vendor-users]
+      description: >-
+        APPACCESS / ADMIN. Creates a local vendor user with a system-generated temporary password
+        (returned once, `Cache-Control: no-store`). Applies immediately, audit in the same tx.
+        409 = username or email in use (details field). 422 = invalid role / vendor / branch / vaults.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/VendorUserRequest' } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/VendorUserCreated' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /admin/vendor-users/options:
+    get:
+      operationId: getVendorUserOptions
+      tags: [vendor-users]
+      description: APPACCESS / ADMIN. Form lookups (replica). `branches` and `vaults` are filled only when `vendor_id` is sent.
+      parameters: [ { $ref: '#/components/parameters/DsrLateVendorID' } ]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/VendorUserOptions' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /admin/vendor-users/{id}:
+    get:
+      operationId: getVendorUser
+      tags: [vendor-users]
+      description: APPACCESS / ADMIN. 404 = unknown id, or the user is not a local vendor user.
+      parameters: [ { $ref: '#/components/parameters/VendorUserID' } ]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/VendorUserEnvelope' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+    put:
+      operationId: updateVendorUser
+      tags: [vendor-users]
+      description: >-
+        APPACCESS / ADMIN. Replaces profile, role, branch and vault assignment; vendor and username
+        cannot change (422). Applies immediately, audit in the same tx.
+      parameters: [ { $ref: '#/components/parameters/VendorUserID' } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/VendorUserRequest' } } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/VendorUserEnvelope' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /admin/vendor-users/{id}/disable:
+    post:
+      operationId: disableVendorUser
+      tags: [vendor-users]
+      description: APPACCESS / ADMIN. Soft-disables the user; the vault assignment is kept.
+      parameters: [ { $ref: '#/components/parameters/VendorUserID' } ]
+      responses: &vendorUserToggleResponses
+        '204': { description: No content }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /admin/vendor-users/{id}/enable:
+    post:
+      operationId: enableVendorUser
+      tags: [vendor-users]
+      description: APPACCESS / ADMIN. Re-enables a disabled vendor user.
+      parameters: [ { $ref: '#/components/parameters/VendorUserID' } ]
+      responses: *vendorUserToggleResponses
+
+  /admin/vendor-users/{id}/reset-password:
+    post:
+      operationId: resetVendorUserPassword
+      tags: [vendor-users]
+      description: >-
+        APPACCESS / ADMIN. Sets a new system-generated temporary password (returned once,
+        `Cache-Control: no-store`) and forces a change at next login.
+      parameters: [ { $ref: '#/components/parameters/VendorUserID' } ]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/VendorUserTemporaryPassword' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
 
   # -- cash-count parameters (ScDD 5.1) ----------------------------------------
   # Reads: the listed maker role + ADMIN. Writes are maker-checker: 202 = pending approval; the maker
@@ -815,6 +942,7 @@ components:
     VendorID: { name: vendorID, in: path, required: true, schema: { type: integer, format: int64, minimum: 1 } }
     PksID: { name: pksID, in: path, required: true, schema: { type: integer, format: int64, minimum: 1 } }
     PksTypeID: { name: id, in: path, required: true, schema: { type: integer, format: int64, minimum: 1 } }
+    VendorUserID: { name: id, in: path, required: true, schema: { type: integer, format: int64, minimum: 1 } }
     Page: { name: page, in: query, schema: { type: integer, minimum: 1, maximum: 1000000 } }
     PageSize: { name: page_size, in: query, schema: { type: integer } }
     DsrLateMonth: { name: month, in: query, required: true, description: 'YYYY-MM, not after the current month (WIB)', schema: { type: string, pattern: '^\d{4}-\d{2}$' } }
@@ -829,7 +957,7 @@ components:
   responses:
     BadRequest: { description: 'Malformed id, query or body', content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
     Unauthorized: { description: Missing or invalid token, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
-    Forbidden: { description: Role or four-eyes rule denies the action, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+    Forbidden: { description: Role or four-eyes rule denies the action (on vendor routes also a missing permission key), content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
     NotFound: { description: Not found or outside the caller's scope, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
     Conflict: { description: Status does not allow the action, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
     Unprocessable: { description: Field validation failed, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
@@ -861,6 +989,124 @@ components:
       properties:
         field: { type: string }
         message: { type: string }
+    # -- vendor-users ---------------------------------------------------------
+    VendorUserRef:
+      type: object
+      additionalProperties: false
+      required: [id, name]
+      properties:
+        id: { type: integer, format: int64 }
+        name: { type: string }
+    VendorUserVault:
+      type: object
+      additionalProperties: false
+      required: [id, vault_name, is_effective]
+      properties:
+        id: { type: integer, format: int64 }
+        vault_name: { type: string }
+        is_effective: { type: boolean }
+    VendorUser:
+      type: object
+      additionalProperties: false
+      required: [id, username, full_name, email, role, vendor, branch, is_active, must_change_password, vault_mode, vaults, scope_summary, assignment_invalid]
+      properties:
+        id: { type: integer, format: int64 }
+        username: { type: string }
+        full_name: { type: string }
+        email: { type: string }
+        role: { type: string }
+        vendor: { nullable: true, allOf: [ { $ref: '#/components/schemas/VendorUserRef' } ] }
+        branch: { nullable: true, allOf: [ { $ref: '#/components/schemas/VendorUserRef' } ] }
+        is_active: { type: boolean }
+        must_change_password: { type: boolean }
+        vault_mode: { type: string, enum: [branch_all, selected] }
+        vaults: { type: array, items: { $ref: '#/components/schemas/VendorUserVault' } }
+        scope_summary: { type: string }
+        assignment_invalid: { type: boolean }
+    VendorUserEnvelope:
+      type: object
+      additionalProperties: false
+      required: [user]
+      properties:
+        user: { $ref: '#/components/schemas/VendorUser' }
+    VendorUserCreated:
+      type: object
+      additionalProperties: false
+      required: [user, temporary_password]
+      properties:
+        user: { $ref: '#/components/schemas/VendorUser' }
+        temporary_password: { type: string }
+    VendorUserTemporaryPassword:
+      type: object
+      additionalProperties: false
+      required: [temporary_password]
+      properties:
+        temporary_password: { type: string }
+    VendorUserPage:
+      type: object
+      additionalProperties: false
+      required: [items, total, page, page_size]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/VendorUser' } }
+        total: { type: integer, format: int64 }
+        page: { type: integer }
+        page_size: { type: integer }
+    VendorUserRequest:
+      type: object
+      additionalProperties: false
+      description: On PUT, `username` and `vendor_id` are optional and must equal the stored values; `vendor_branch_id` null = vendor-wide.
+      required: [full_name, email, role]
+      properties:
+        username: { type: string }
+        full_name: { type: string }
+        email: { type: string }
+        role: { type: string }
+        vendor_id: { type: integer, format: int64 }
+        vendor_branch_id: { type: integer, format: int64, nullable: true }
+        vault_mode: { type: string, enum: [branch_all, selected] }
+        vault_ids: { type: array, items: { type: integer, format: int64 } }
+    VendorUserOptions:
+      type: object
+      additionalProperties: false
+      required: [roles, vendors, branches, vaults]
+      properties:
+        roles:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, role]
+            properties: { id: { type: integer, format: int64 }, role: { type: string } }
+        vendors:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, code, name]
+            properties: { id: { type: integer, format: int64 }, code: { type: string }, name: { type: string } }
+        branches:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, vendor_id, branch_code, branch_name, region_code]
+            properties:
+              id: { type: integer, format: int64 }
+              vendor_id: { type: integer, format: int64 }
+              branch_code: { type: string }
+              branch_name: { type: string }
+              region_code: { type: string, nullable: true }
+        vaults:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, vendor_branch_id, vault_name, vault_code]
+            properties:
+              id: { type: integer, format: int64 }
+              vendor_branch_id: { type: integer, format: int64 }
+              vault_name: { type: string }
+              vault_code: { type: string }
     # -- vendor-pks -----------------------------------------------------------
     ChangeRequestAccepted:
       type: object
@@ -1118,7 +1364,8 @@ components:
       type: object
       additionalProperties: false
       required: [terminal_id, periode_pred, denom, amount_replenish, amount_refund, dmaa_file_id, lokasi_atm, brand,
-        flm_vendor, flm_vendor_region, priority_class, paket, escrow, is_requested, visit_remaining, visit_quota_total]
+        flm_vendor, flm_vendor_region, priority_class, paket, escrow, is_requested, visit_remaining, visit_quota_total,
+        final_amount, final_status]
       properties:
         terminal_id: { type: string }
         periode_pred: { type: string, format: date }
@@ -1136,6 +1383,8 @@ components:
         is_requested: { type: boolean }
         visit_remaining: { type: integer, format: int32, nullable: true }
         visit_quota_total: { type: integer, format: int32, nullable: true }
+        final_amount: { type: integer, format: int64, nullable: true, description: "IDR; adjusted order amount, null = no final order line" }
+        final_status: { type: string, enum: [none, calculated, finalized] }
     ForecastResponse:
       type: object
       additionalProperties: false

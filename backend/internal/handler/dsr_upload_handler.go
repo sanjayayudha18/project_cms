@@ -13,6 +13,7 @@ import (
 	"github.com/go-chi/chi/v5"
 
 	"github.com/cimb-niaga/cms/backend/internal/service"
+	"github.com/cimb-niaga/cms/backend/internal/service/dsrtemplate"
 	"github.com/cimb-niaga/cms/pkg/middleware"
 )
 
@@ -31,6 +32,7 @@ func NewDsrUploadHandler(svc *service.DsrService) *DsrUploadHandler {
 // LDAP users) get 403 inside each handler.
 func (h *DsrUploadHandler) Routes() chi.Router {
 	r := chi.NewRouter()
+	r.Get("/template", h.Template)
 	r.Post("/uploads", h.Upload)
 	r.Post("/uploads/confirm", h.Confirm)
 	r.Get("/uploads", h.ListUploads)
@@ -43,29 +45,64 @@ func (h *DsrUploadHandler) Routes() chi.Router {
 // resolves it to the vendor's code + display name (code is what
 // backend_python/dsr/dsr_etl.py's parse_upload_filename/resolve_vendor_name
 // expects in the on-disk filename; name is what's stored in
-// dsr_uploads.vendor and used for DB-side scoping). Returns ok=false
-// after writing the appropriate error response.
-func (h *DsrUploadHandler) vendorContext(w http.ResponseWriter, r *http.Request) (vendorID int64, vendorCode, vendorName string, ok bool) {
+// dsr_uploads.vendor and used for DB-side scoping). UserID is the JWT claim
+// id: the vault scope (user_vault_scope) is resolved from it per request, so
+// an assignment change applies without re-login (vendor-user-registration
+// R4.5, R6.5). Returns ok=false after writing the appropriate error response.
+func (h *DsrUploadHandler) vendorContext(w http.ResponseWriter, r *http.Request) (dsrCaller, bool) {
 	authCtx, found := middleware.GetAuthContext(r.Context())
 	if !found {
 		writeUnauthorized(w, "Token tidak valid")
-		return 0, "", "", false
+		return dsrCaller{}, false
 	}
 	if authCtx.VendorID == nil {
 		writeForbidden(w, "Endpoint ini khusus untuk vendor")
-		return 0, "", "", false
+		return dsrCaller{}, false
 	}
 
 	code, name, err := h.service.ResolveVendor(r.Context(), *authCtx.VendorID)
 	if err != nil {
 		if errors.Is(err, service.ErrDsrVendorNotFound) {
 			writeForbidden(w, "Vendor tidak ditemukan atau tidak aktif")
-			return 0, "", "", false
+			return dsrCaller{}, false
 		}
 		writeError(w, http.StatusInternalServerError, "internal_error", "Terjadi kesalahan internal")
-		return 0, "", "", false
+		return dsrCaller{}, false
 	}
-	return *authCtx.VendorID, code, name, true
+	return dsrCaller{VendorID: *authCtx.VendorID, UserID: authCtx.UserID, VendorCode: code, VendorName: name}, true
+}
+
+// dsrCaller is the authenticated vendor user behind a DSR request.
+type dsrCaller struct {
+	VendorID   int64
+	UserID     int64
+	VendorCode string
+	VendorName string
+}
+
+// Template handles GET /template: the embedded universal DSR workbook, same
+// bytes for every vendor. Deliberately no vendorContext() (no DB query) and no
+// audit_logs -- nothing vendor-specific is read and no state changes.
+func (h *DsrUploadHandler) Template(w http.ResponseWriter, r *http.Request) {
+	authCtx, found := middleware.GetAuthContext(r.Context())
+	if !found {
+		writeUnauthorized(w, "Token tidak valid")
+		return
+	}
+	if authCtx.VendorID == nil {
+		writeForbidden(w, "Endpoint ini khusus untuk vendor")
+		return
+	}
+	if len(dsrtemplate.Bytes) == 0 {
+		writeError(w, http.StatusInternalServerError, "internal_error", "Terjadi kesalahan internal")
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+	w.Header().Set("Content-Disposition", `attachment; filename="Template_DSR_Universal.xlsx"`)
+	w.Header().Set("X-Content-Type-Options", "nosniff")
+	w.Header().Set("Cache-Control", "no-store")
+	_, _ = w.Write(dsrtemplate.Bytes) // client gone mid-download: nothing to recover
 }
 
 // Upload handles POST /uploads (multipart "file"). Returns a DRY-RUN preview
@@ -73,12 +110,12 @@ func (h *DsrUploadHandler) vendorContext(w http.ResponseWriter, r *http.Request)
 // parsed data in the FE and calls POST /uploads/confirm to actually persist
 // it (see service.DsrService's dry-run/confirm split for why).
 func (h *DsrUploadHandler) Upload(w http.ResponseWriter, r *http.Request) {
-	vendorID, vendorCode, _, ok := h.vendorContext(w, r)
+	caller, ok := h.vendorContext(w, r)
 	if !ok {
 		return
 	}
 
-	if err := h.service.CheckUploadRate(r.Context(), vendorID); err != nil {
+	if err := h.service.CheckUploadRate(r.Context(), caller.VendorID); err != nil {
 		if errors.Is(err, service.ErrDsrRateLimited) {
 			writeTooManyRequests(w, "Batas upload per jam tercapai, coba lagi nanti", 3600)
 			return
@@ -114,7 +151,10 @@ func (h *DsrUploadHandler) Upload(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	result, err := h.service.WriteAndDryRun(r.Context(), vendorCode, vendorID, sanitizedName, content)
+	// The staged filename embeds the uploader's user id (claim id, never the
+	// vendor id): Python checks it against user_vault_scope and Confirm
+	// requires the same user (R7.4).
+	result, err := h.service.WriteAndDryRun(r.Context(), caller.VendorCode, caller.UserID, sanitizedName, content)
 	if err != nil {
 		writeError(w, http.StatusBadGateway, "dry_run_failed", err.Error())
 		return
@@ -137,7 +177,7 @@ type confirmRequest struct {
 // the staged file server-side (never trusting data echoed back by the
 // browser) before writing to the DSR tables.
 func (h *DsrUploadHandler) Confirm(w http.ResponseWriter, r *http.Request) {
-	_, vendorCode, _, ok := h.vendorContext(w, r)
+	caller, ok := h.vendorContext(w, r)
 	if !ok {
 		return
 	}
@@ -152,9 +192,18 @@ func (h *DsrUploadHandler) Confirm(w http.ResponseWriter, r *http.Request) {
 	// (dsr_etl.py's contract) -- reject if it doesn't belong to the confirming
 	// vendor, so one vendor can never commit another vendor's staged upload even
 	// with a guessed/leaked filename (FR13).
-	stagedVendorCode, _, ok := strings.Cut(req.StagedFilename, "__")
-	if !ok || stagedVendorCode != vendorCode {
+	stagedVendorCode, rest, ok := strings.Cut(req.StagedFilename, "__")
+	if !ok || stagedVendorCode != caller.VendorCode {
 		writeForbidden(w, "File ini bukan milik vendor Anda")
+		return
+	}
+	// Only the user who uploaded may commit: Python re-checks the vault scope
+	// of the user id in the filename, so another user of the same vendor must
+	// not commit it under the uploader's scope (vendor-user-registration R7.4).
+	// The 2-part legacy form (no user id) is never produced by Upload -> 403.
+	stagedUserID, _, ok := strings.Cut(rest, "__")
+	if !ok || stagedUserID != strconv.FormatInt(caller.UserID, 10) {
+		writeForbidden(w, "File ini bukan milik Anda")
 		return
 	}
 
@@ -169,7 +218,7 @@ func (h *DsrUploadHandler) Confirm(w http.ResponseWriter, r *http.Request) {
 
 // GetDaily handles GET /uploads/daily/{fileId}.
 func (h *DsrUploadHandler) GetDaily(w http.ResponseWriter, r *http.Request) {
-	_, _, vendorName, ok := h.vendorContext(w, r)
+	caller, ok := h.vendorContext(w, r)
 	if !ok {
 		return
 	}
@@ -179,7 +228,8 @@ func (h *DsrUploadHandler) GetDaily(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	detail, err := h.service.GetSaldoFile(r.Context(), vendorName, fileID)
+	// Out-of-scope upload -> ErrDsrFileNotFound -> 404 (R8.2), checked before any row is read.
+	detail, err := h.service.GetSaldoFile(r.Context(), caller.VendorName, caller.UserID, fileID)
 	if err != nil {
 		h.handleServiceError(w, err)
 		return
@@ -189,7 +239,7 @@ func (h *DsrUploadHandler) GetDaily(w http.ResponseWriter, r *http.Request) {
 
 // GetRencanaIsi handles GET /uploads/rencana-isi/{fileId}.
 func (h *DsrUploadHandler) GetRencanaIsi(w http.ResponseWriter, r *http.Request) {
-	_, _, vendorName, ok := h.vendorContext(w, r)
+	caller, ok := h.vendorContext(w, r)
 	if !ok {
 		return
 	}
@@ -199,7 +249,8 @@ func (h *DsrUploadHandler) GetRencanaIsi(w http.ResponseWriter, r *http.Request)
 		return
 	}
 
-	detail, err := h.service.GetRencanaIsiFile(r.Context(), vendorName, fileID)
+	// Out-of-scope upload -> ErrDsrFileNotFound -> 404 (R8.2), checked before any row is read.
+	detail, err := h.service.GetRencanaIsiFile(r.Context(), caller.VendorName, caller.UserID, fileID)
 	if err != nil {
 		h.handleServiceError(w, err)
 		return
@@ -209,12 +260,12 @@ func (h *DsrUploadHandler) GetRencanaIsi(w http.ResponseWriter, r *http.Request)
 
 // ListUploads handles GET /uploads (?date_from=&date_to=&page=&page_size=).
 func (h *DsrUploadHandler) ListUploads(w http.ResponseWriter, r *http.Request) {
-	_, _, vendorName, ok := h.vendorContext(w, r)
+	caller, ok := h.vendorContext(w, r)
 	if !ok {
 		return
 	}
 
-	params, err := parseDsrListUploadsParams(vendorName, r.URL.Query())
+	params, err := parseDsrListUploadsParams(caller.VendorName, caller.UserID, r.URL.Query())
 	if err != nil {
 		writeError(w, http.StatusBadRequest, "bad_request", err.Error())
 		return
@@ -237,7 +288,7 @@ func parseFileID(r *http.Request) (int64, error) {
 	return id, nil
 }
 
-func parseDsrListUploadsParams(vendorName string, q url.Values) (service.DsrListUploadsParams, error) {
+func parseDsrListUploadsParams(vendorName string, userID int64, q url.Values) (service.DsrListUploadsParams, error) {
 	page, err := parsePageParam(q, defaultPage)
 	if err != nil {
 		return service.DsrListUploadsParams{}, fmt.Errorf("page harus berupa angka (maksimal 1000000)")
@@ -248,6 +299,7 @@ func parseDsrListUploadsParams(vendorName string, q url.Values) (service.DsrList
 	}
 	return service.DsrListUploadsParams{
 		VendorName: vendorName,
+		UserID:     userID,
 		Page:       page,
 		PageSize:   pageSize,
 		DateFrom:   q.Get("date_from"),

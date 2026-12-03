@@ -10,7 +10,9 @@ import (
 )
 
 // vendor-party-scope task 5: vendor role + vendor_branch_id rules and the
-// APPACCESS/ADMIN re-check (Req 1.4, 2.2-2.4, 2.6, D8).
+// APPACCESS/ADMIN re-check (Req 1.4, 2.2-2.4, 2.6, D8). Since
+// vendor-user-registration R9.3/R9.4 vendor users are created and re-scoped
+// only through the User Vendor menu: this path answers 422 on field "role".
 
 type branchCall struct{ branchID, vendorID int64 }
 
@@ -48,15 +50,14 @@ func TestUserAdminService_Create_VendorMatrix(t *testing.T) {
 		wantRef    bool   // ReferenceError (400) instead of ValidationError (422)
 		wantCheck  []branchCall
 	}{
-		{name: "atm user vendor-wide", role: "VENDOR-ATM-USER", authSource: "local", vendorID: ptrInt64(5)},
-		{name: "vault user own branch", role: "VENDOR-VAULT-USER", authSource: "local", vendorID: ptrInt64(5), branchID: ptrInt64(7), belongs: true, wantCheck: []branchCall{{7, 5}}},
-		{name: "legacy vendor user own branch", role: "VENDOR-USER", authSource: "local", vendorID: ptrInt64(5), branchID: ptrInt64(7), belongs: true, wantCheck: []branchCall{{7, 5}}},
-		{name: "vendor role ldap", role: "VENDOR-USER", authSource: "ldap", wantField: "auth_source"},
-		{name: "vendor role without vendor", role: "VENDOR-ATM-USER", authSource: "local", wantField: "vendor_id"},
-		{name: "branch of other vendor or inactive", role: "VENDOR-ATM-USER", authSource: "local", vendorID: ptrInt64(5), branchID: ptrInt64(8), wantField: "vendor_branch_id", wantRef: true, wantCheck: []branchCall{{8, 5}}},
+		{name: "atm user vendor-wide (R9.3)", role: "VENDOR-ATM-USER", authSource: "local", vendorID: ptrInt64(5), wantField: "role"},
+		{name: "vault user own branch (R9.3)", role: "VENDOR-VAULT-USER", authSource: "local", vendorID: ptrInt64(5), branchID: ptrInt64(7), belongs: true, wantField: "role"},
+		{name: "legacy vendor user lower-case (R9.3)", role: "vendor-user", authSource: "local", vendorID: ptrInt64(5), wantField: "role"},
+		{name: "vendor role ldap (R9.3)", role: "VENDOR-USER", authSource: "ldap", wantField: "role"},
+		{name: "vendor role without vendor (R9.3)", role: "VENDOR-ATM-USER", authSource: "local", wantField: "role"},
 		{name: "internal ldap role with branch", role: "APPACCESS", authSource: "ldap", branchID: ptrInt64(7), wantField: "vendor_branch_id", wantRef: true},
 		{name: "internal local role with branch", role: "OPERATOR", authSource: "local", vendorID: ptrInt64(5), branchID: ptrInt64(7), wantField: "vendor_branch_id", wantRef: true},
-		{name: "internal local role without branch", role: "OPERATOR", authSource: "local", vendorID: ptrInt64(5)},
+		{name: "internal local role with vendor (Req 2.5)", role: "OPERATOR", authSource: "local", vendorID: ptrInt64(5), wantField: "vendor_id", wantRef: true},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -91,22 +92,6 @@ func TestUserAdminService_Create_VendorMatrix(t *testing.T) {
 				t.Error("rejected request must not insert or audit")
 			}
 		})
-	}
-}
-
-func TestUserAdminService_Create_BranchCheckDBError(t *testing.T) {
-	var calls []branchCall
-	dbErr := errors.New("db down")
-	svc := NewUserAdminService(recordingBranchRepo(false, dbErr, &calls), nil, &fakeAuditWriter{})
-
-	_, err := svc.Create(context.Background(), 1, "ADMIN", vendorCreateReq("VENDOR-ATM-USER", "local", ptrInt64(5), ptrInt64(7)), "")
-
-	if !errors.Is(err, dbErr) {
-		t.Fatalf("err = %v, want wrapped db error", err)
-	}
-	var refErr *ReferenceError
-	if errors.As(err, &refErr) {
-		t.Error("a DB failure must not look like a 400 reference error")
 	}
 }
 
@@ -168,13 +153,16 @@ func TestUserAdminService_Update_VendorBranch(t *testing.T) {
 		wantCheck  []branchCall
 	}{
 		{name: "absent keeps branch, no re-check", before: vendorUserRow, role: "VENDOR-ATM-USER", vendorID: ptrInt64(5), wantBranch: ptrInt64(7)},
-		{name: "null clears to vendor-wide", before: vendorUserRow, role: "VENDOR-ATM-USER", vendorID: ptrInt64(5), branchSet: true},
-		{name: "new branch checked", before: vendorUserRow, role: "VENDOR-VAULT-USER", vendorID: ptrInt64(5), branchSet: true, branchID: ptrInt64(9), belongs: true, wantBranch: ptrInt64(9), wantCheck: []branchCall{{9, 5}}},
-		{name: "vendor changed, branch kept -> rejected", before: vendorUserRow, role: "VENDOR-ATM-USER", vendorID: ptrInt64(6), wantField: "vendor_branch_id", wantRef: true, wantCheck: []branchCall{{7, 6}}},
-		{name: "role to internal with kept branch -> rejected", before: vendorUserRow, role: "OPERATOR", vendorID: ptrInt64(5), wantField: "vendor_branch_id", wantRef: true},
-		{name: "role to internal clearing branch", before: vendorUserRow, role: "OPERATOR", vendorID: ptrInt64(5), branchSet: true},
-		{name: "vendor role on ldap user", before: func() *db.GetUserAdminByIDRow { return activeUserRow(1, "ldap.user", "ldap", "vendor.user@example.com") }, role: "VENDOR-USER", vendorID: ptrInt64(5), wantField: "auth_source"},
-		{name: "vendor role without vendor", before: vendorUserRow, role: "VENDOR-ATM-USER", branchSet: true, wantField: "vendor_id"},
+		{name: "same branch sent explicitly", before: vendorUserRow, role: "VENDOR-ATM-USER", vendorID: ptrInt64(5), branchSet: true, branchID: ptrInt64(7), wantBranch: ptrInt64(7)},
+		{name: "null clears to vendor-wide (R9.4)", before: vendorUserRow, role: "VENDOR-ATM-USER", vendorID: ptrInt64(5), branchSet: true, wantField: "role"},
+		{name: "new branch (R9.4)", before: vendorUserRow, role: "VENDOR-ATM-USER", vendorID: ptrInt64(5), branchSet: true, branchID: ptrInt64(9), belongs: true, wantField: "role"},
+		{name: "other vendor role (R9.4)", before: vendorUserRow, role: "VENDOR-VAULT-USER", vendorID: ptrInt64(5), wantField: "role"},
+		{name: "vendor changed (R9.4)", before: vendorUserRow, role: "VENDOR-ATM-USER", vendorID: ptrInt64(6), wantField: "role"},
+		{name: "vendor cleared (R9.4)", before: vendorUserRow, role: "VENDOR-ATM-USER", wantField: "role"},
+		{name: "role to internal (R9.4)", before: vendorUserRow, role: "OPERATOR", vendorID: ptrInt64(5), wantField: "role"},
+		{name: "internal user to vendor role (R9.3)", before: func() *db.GetUserAdminByIDRow {
+			return activeUserRow(1, "ldap.user", "ldap", "vendor.user@example.com")
+		}, role: "VENDOR-USER", vendorID: ptrInt64(5), wantField: "role"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -285,3 +273,51 @@ func equalCalls(a, b []branchCall) bool {
 	}
 	return true
 }
+
+func TestUserAdminHelpers_VendorAndLocalRules(t *testing.T) {
+	vID, bID := int64(5), int64(7)
+
+	if err := vendorFields("VENDOR-USER", "ldap", &vID, nil); err == nil {
+		t.Error("expected validation error for vendor role with ldap")
+	}
+	if err := vendorFields("VENDOR-USER", "local", nil, nil); err == nil {
+		t.Error("expected validation error for vendor role without vendor_id")
+	}
+	if err := vendorFields("VENDOR-USER", "local", &vID, &bID); err != nil {
+		t.Errorf("unexpected error for valid vendorFields: %v", err)
+	}
+
+	var calls []branchCall
+	svc := NewUserAdminService(recordingBranchRepo(true, nil, &calls), nil, nil)
+	if err := svc.checkVendorBranch(context.Background(), nil, &bID); err == nil {
+		t.Error("expected reference error when branchID set without vendorID")
+	}
+	if err := svc.checkVendorBranch(context.Background(), &vID, &bID); err != nil {
+		t.Errorf("unexpected error when branch belongs to vendor: %v", err)
+	}
+	svcNotBelong := NewUserAdminService(recordingBranchRepo(false, nil, &calls), nil, nil)
+	if err := svcNotBelong.checkVendorBranch(context.Background(), &vID, &bID); err == nil {
+		t.Error("expected reference error when branch does not belong to vendor")
+	}
+	svcErr := NewUserAdminService(recordingBranchRepo(false, errors.New("db err"), &calls), nil, nil)
+	if err := svcErr.checkVendorBranch(context.Background(), &vID, &bID); err == nil {
+		t.Error("expected wrapped error from repo")
+	}
+
+	if _, err := localCredentials("local", nil, "Passw0rd1"); err == nil {
+		t.Error("expected validation error for local without vendor_id")
+	}
+	if _, err := localCredentials("local", &vID, ""); err == nil {
+		t.Error("expected validation error for local without temporary_password")
+	}
+	if _, err := localCredentials("local", &vID, "weak"); err == nil {
+		t.Error("expected validation error for weak temporary_password")
+	}
+	if h, err := localCredentials("local", &vID, "Passw0rd1"); err != nil || h == nil || *h == "" {
+		t.Errorf("localCredentials valid = %v, %v", h, err)
+	}
+	if err := remapPasswordFieldError(errors.New("plain")); err == nil || err.Error() != "plain" {
+		t.Errorf("remapPasswordFieldError non-validation = %v", err)
+	}
+}
+

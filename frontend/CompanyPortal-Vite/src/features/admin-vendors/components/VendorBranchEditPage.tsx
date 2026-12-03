@@ -1,9 +1,9 @@
 import { Button } from "@/components/ui/Button";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { SettingsBreadcrumb } from "@/components/ui/SettingsBreadcrumb";
 import { useToast } from "@/lib/hooks/useToast";
 import { applyServerFieldError } from "@/lib/utils/applyServerFieldError";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { pendingApprovalMessage } from "../../master-data/changeRequest";
@@ -60,6 +60,17 @@ export function VendorBranchEditPage({ vendorId, branchId }: VendorBranchEditPag
     if (branch) form.reset(toDefaultValues(branch));
   }, [branch]);
 
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent): void {
+      if (e.key !== "Escape" || updateMutation.isPending) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.tagName === "SELECT") return;
+      navigate({ to: "/settings/admin/vendors/$vendorId", params: { vendorId: String(vendorId) } });
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [navigate, updateMutation.isPending, vendorId]);
+
   function backToVendor(): void {
     navigate({ to: "/settings/admin/vendors/$vendorId", params: { vendorId: String(vendorId) } });
   }
@@ -92,72 +103,111 @@ export function VendorBranchEditPage({ vendorId, branchId }: VendorBranchEditPag
 
   return (
     <div className="flex flex-col gap-6 p-6">
-      <PageHeader
-        eyebrow="Manajemen Vendor"
-        title={branch ? `Ubah Cabang · ${branch.branch_code}` : "Ubah Cabang"}
-        description="Perubahan diajukan untuk persetujuan (maker-checker), belum langsung berlaku."
-      />
-      <Link to="/settings/admin/vendors/$vendorId" params={{ vendorId: String(vendorId) }}>
-        <Button variant="ghost">← Kembali ke detail vendor</Button>
-      </Link>
+      <div className="mx-auto flex w-full max-w-xl flex-col gap-3">
+        <SettingsBreadcrumb
+          items={[
+            { label: "Pengaturan", to: "/settings" },
+            { label: "Daftar Vendor", to: "/settings/admin/vendors", search: {} },
+            {
+              label: "Detail Vendor",
+              to: "/settings/admin/vendors/$vendorId",
+              params: { vendorId: String(vendorId) },
+              ariaLabel: "Kembali ke detail vendor",
+            },
+            { label: "Ubah Cabang" },
+          ]}
+        />
 
-      {branchQuery.isLoading && <p className="text-sm text-[var(--n-500)]">Memuat…</p>}
-      {branchQuery.isError && (
-        <p role="alert" className="text-sm text-[var(--danger-fg)]">
-          Cabang tidak ditemukan
-        </p>
-      )}
-
-      {branch && (
-        <form
-          onSubmit={form.handleSubmit(onSubmit)}
-          className="flex max-w-lg flex-col gap-4 rounded-lg border border-[var(--n-200)] p-6"
-        >
-          <Field label="Kode Cabang" error={form.formState.errors.branch_code?.message}>
-            <input {...form.register("branch_code")} disabled className={inputClass} />
-          </Field>
-
-          <Field label="Nama Cabang" error={form.formState.errors.branch_name?.message}>
-            <input {...form.register("branch_name")} className={inputClass} />
-          </Field>
-
-          <Field label="Kode Region" error={form.formState.errors.region_code?.message}>
-            <RegionCodeSelect
-              registration={form.register("region_code")}
-              currentCode={branch.region_code ?? undefined}
-              className={inputClass}
-            />
-          </Field>
-
-          <Field label="Tipe" error={form.formState.errors.category?.message}>
-            <select {...form.register("category")} className={inputClass}>
-              {VENDOR_VAULT_CATEGORIES.map((value) => (
-                <option key={value} value={value}>
-                  {value}
-                </option>
-              ))}
-            </select>
-          </Field>
-
-          <Field label="ID Lokasi (opsional)" error={form.formState.errors.location_id?.message}>
-            <input {...form.register("location_id")} inputMode="numeric" className={inputClass} />
-          </Field>
-
-          <div className="flex justify-end gap-3 pt-2">
-            <Button
-              type="button"
-              variant="secondary"
-              disabled={updateMutation.isPending}
-              onClick={backToVendor}
-            >
-              Batal
-            </Button>
-            <Button type="submit" disabled={updateMutation.isPending}>
-              Simpan
-            </Button>
+        <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--n-200)] bg-[var(--n-0)]">
+          <div className="flex items-start justify-between gap-4 border-b border-[var(--n-200)] px-6 py-5">
+            <div>
+              <h1 className="text-xl font-bold tracking-tight text-[var(--n-900)]">
+                {branch ? `Ubah Cabang · ${branch.branch_code}` : "Ubah Cabang"}
+              </h1>
+              <p className="mt-1 text-xs text-[var(--n-600)]">
+                Perubahan diajukan untuk persetujuan (maker-checker), belum langsung berlaku.
+              </p>
+            </div>
           </div>
-        </form>
-      )}
+
+          <div className="p-6">
+            {branchQuery.isLoading && <p className="text-sm text-[var(--n-500)]">Memuat…</p>}
+            {branchQuery.isError && (
+              <p role="alert" className="text-sm text-[var(--danger-fg)]">
+                Cabang tidak ditemukan
+              </p>
+            )}
+
+            {branch && (
+              <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4">
+                <Field label="Kode Cabang" error={form.formState.errors.branch_code?.message}>
+                  <input
+                    {...form.register("branch_code")}
+                    disabled
+                    className={`${inputClass} font-mono`}
+                  />
+                </Field>
+
+                <Field label="Nama Cabang" error={form.formState.errors.branch_name?.message}>
+                  <input {...form.register("branch_name")} className={inputClass} />
+                </Field>
+
+                <Field label="Kode Region" error={form.formState.errors.region_code?.message}>
+                  <RegionCodeSelect
+                    registration={form.register("region_code")}
+                    currentCode={branch.region_code ?? undefined}
+                    className={inputClass}
+                  />
+                </Field>
+
+                <Field label="Tipe" error={form.formState.errors.category?.message}>
+                  <select {...form.register("category")} className={inputClass}>
+                    {VENDOR_VAULT_CATEGORIES.map((value) => (
+                      <option key={value} value={value}>
+                        {value}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+
+                <Field
+                  label="ID Lokasi (opsional)"
+                  error={form.formState.errors.location_id?.message}
+                >
+                  <input
+                    {...form.register("location_id")}
+                    inputMode="numeric"
+                    className={inputClass}
+                  />
+                </Field>
+
+                <div className="-mx-6 -mb-6 mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--n-200)] bg-[var(--n-50)] px-6 py-4">
+                  <span className="text-xs text-[var(--n-500)]">
+                    Tekan{" "}
+                    <kbd className="rounded border border-[var(--n-300)] bg-[var(--n-0)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--n-700)]">
+                      Esc
+                    </kbd>{" "}
+                    atau Batal untuk kembali
+                  </span>
+                  <div className="flex items-center gap-3">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      disabled={updateMutation.isPending}
+                      onClick={backToVendor}
+                    >
+                      Batal
+                    </Button>
+                    <Button type="submit" disabled={updateMutation.isPending}>
+                      Simpan
+                    </Button>
+                  </div>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -176,9 +226,7 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-xs font-medium uppercase tracking-wider text-[var(--n-600)]">
-        {label}
-      </span>
+      <span className="text-sm font-medium text-[var(--n-800)]">{label}</span>
       {children}
       {error && <span className="text-xs text-[var(--danger-fg)]">{error}</span>}
     </div>

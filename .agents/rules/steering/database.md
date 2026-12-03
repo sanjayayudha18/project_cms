@@ -1,6 +1,6 @@
 # Steering: Database Architecture, Canonical Data Map, SQLC & Migrations
 
-> **Scope**: PostgreSQL topology (`db` vs `dbRead`), monetary precision, sqlc v1.31.1, migration runner (`cmd/migrate`), dan Canonical DB Table Map (Migrations `001`–`045`).  
+> **Scope**: PostgreSQL topology (`db` vs `dbRead`), monetary precision, sqlc v1.31.1, migration runner (`cmd/migrate`), dan Canonical DB Table Map (Migrations `001`–`050`).  
 > **Source of Truth**: Disinkronkan dari `.claude/CLAUDE.md` (Sec 0a, 2a, 3, 6, 12) & [data-map.md](file:///c:/Users/RB%20Yudha%20Rangga/OneDrive/Documents/Development/CMS2/.claude/docs/data-map.md).  
 > **Referenced by**: [GEMINI.md](file:///c:/Users/RB%20Yudha%20Rangga/OneDrive/Documents/Development/CMS2/.agents/rules/GEMINI.md)
 
@@ -40,7 +40,7 @@
     2. **Immutability**: Jangan pernah mengedit file migrasi yang sudah applied (perubahan SHA-256 akan menghentikan seluruh eksekusi `migrate`). Buat file baru `NNN_*.sql`.
     3. **Mekanisme Internal**: Hanya membaca top-level `NNN_*.sql` di `backend/migrations/` (bukan `archives/`). Setiap file dijalankan utuh melalui `psql -v ON_ERROR_STOP=1 -X -q -f` di bawah `pg_advisory_lock(hashtext('cms.schema_migrations'))`. Kredensial dikirim via env `PG*` dari `pgx.ParseConfig`.
     4. **Host Dev**: `backend/.env` memakai `host.docker.internal` (hanya resolve di dalam container). Dari shell host lokal, gunakan `localhost:5432`.
-    5. **Urutan Nomor Migrasi**: Saat ini terpakai hingga **`045_drop_old_vendor_pks_functions.sql`** (44 applied, 0 pending di dev per 2026-11-19). Nomor bebas berikutnya adalah **`046`**. Baseline awal: `001_baseline_schema.sql` + `002_baseline_seed.sql` (migrasi lama 001–040 pra-baseline diarsipkan di `backend/migrations/archives/2026-09-18_pre-baseline/`).
+    5. **Urutan Nomor Migrasi**: Saat ini terpakai hingga **`050_final_replenish_order.sql`** (49 applied di dev per 2026-11-27: `046_permission_catalog_coverage.sql`, `047_role_portal.sql`, `048_dsr_location_seed.sql`, `049_vendor_user_vaults.sql`, `050_final_replenish_order.sql`). Nomor bebas berikutnya adalah **`051`**. Baseline awal: `001_baseline_schema.sql` + `002_baseline_seed.sql` (migrasi lama 001–040 pra-baseline diarsipkan di `backend/migrations/archives/2026-09-18_pre-baseline/`).
 
 ---
 
@@ -49,8 +49,20 @@
 > **Aturan**: Jangan pernah mengarang tabel atau kolom di luar daftar ini tanpa persetujuan. Detail skema per kolom tersedia di [.claude/docs/data-map.md](file:///c:/Users/RB%20Yudha%20Rangga/OneDrive/Documents/Development/CMS2/.claude/docs/data-map.md).
 
 ### 3.1 Auth & Role Management
-*   **Auth Dasar**: `roles`, `users` (`auth_source` = `ldap` | `local` | `service`; password hash hanya untuk `local`).
+*   **Auth Dasar**: `roles`, `users` (`auth_source` = `ldap` | `local` | `service`; password hash hanya untuk `local`; constraint `users_id_vendor_branch_uq` UNIQUE `(id, vendor_branch_id)` ditambahkan di `049`).
 *   **Role Management** (bagian dari `001_baseline_schema.sql` + `002_baseline_seed.sql`): `menu_features`, `role_permissions` (keberadaan baris = grant akses; role baru mulai dengan 0 akses).
+*   **Permission Catalog Coverage (`046_permission_catalog_coverage.sql`)**:
+    *   `menu_features.assignable_roles text[]` (`NULL` = semua role internal boleh di-grant; non-NULL = hanya role dalam array yang boleh diberi grant baru, di luar itu `422 role_not_assignable`).
+    *   Menambahkan menu `approvals`, `exports` + 19 feature keys. `Always_On` keys selalu lolos dan tidak bisa dicabut; `Locked` keys (`settings.users`, `settings.roles`, `settings.vendor-users`) statis khusus `APPACCESS`/`ADMIN` (tanpa baris `role_permissions`).
+*   **Role Portal & Cakupan Pihak (`047_role_portal.sql`)**:
+    *   `roles.portal` (`main` | `vendor` | `service`, dikunci ke prefix nama via `roles_portal_prefix_chk`: `portal = 'vendor'` $\iff$ `role LIKE 'VENDOR-%'`, tidak bisa diubah setelah dibuat).
+    *   `roles.party_scope text[]` ($\subseteq$ `{replenish, vault}`, wajib non-empty untuk role `vendor`, `NULL` untuk lainnya via `roles_party_scope_portal_chk`; menggantikan daftar statis `vendorrole.PartyRoles`).
+    *   `menu_features.portal` (`main` | `vendor`, `menu_features_portal_chk`); katalog vendor: `vendor-dsr`, `vendor-orders`, `vendor-realizations` (grant wajib cocok dengan portal role, lintas portal → `422 role_not_assignable`).
+*   **Penugasan Vault User Vendor (`049_vendor_user_vaults.sql`)**:
+    *   `user_vendor_vaults`: tabel link murni (`user_id`, `vendor_branch_id`, `vendor_vault_id`, `created_at`, `created_by`), **tanpa soft-delete** (baris dihapus saat ganti assignment seperti `branch_coverage_areas`, dikecualikan di `no_hard_delete_test.go`, histori di `audit_logs`).
+    *   FK `user_vendor_vaults_user_branch_fk (user_id, vendor_branch_id) → users (id, vendor_branch_id)` + trigger `trg_user_vendor_vaults_branch_chk` (memastikan vault milik cabang user saat write tanpa memblokir pemindahan vault).
+    *   Fungsi SQL `user_vault_scope(p_user_id)` & `user_vault_scope_is_vendor_wide(p_user_id)` (`STABLE`, dipanggil Go & Python untuk menentukan cakupan vault DSR; tanpa baris di `user_vendor_vaults` = seluruh cabang/vendor).
+    *   Menu `settings.vendor-users` ("User Vendor", Locked key `APPACCESS`/`ADMIN`).
 *   **External User API / CIMB IDM (`039_ext_api_clients.sql`)**:
     *   Role `EXT-CLIENT` (tanpa `role_permissions`, tidak bisa login).
     *   `users.auth_source='service'` = akun layanan client (inactive, tidak bisa login, tidak tampil di admin user list).
@@ -96,7 +108,11 @@
 *   **Belum Dimigrasi (`vendor-cis-limit`)**: `vendor_branches.cis_limit_amount/cis_limit_currency`, `vendor_vaults.escrow_account`.
 
 ### 3.4 ATM Operations
-*   **DSR & Instruksi**: `atm_dsr_uploads`, `atm_dsr_rows`, `replenishment_instructions`, `dsr_receipts` (`033`: append-only, satu baris per commit ETL DSR yang sukses, ditulis `dsr_etl.py` dalam tx yang sama dengan `dsr_uploads`).
+*   **DSR & Instruksi**: `atm_dsr_uploads` / `dsr_uploads` (migrasi `049` menambah `vendor_vault_id bigint NULL` FK → `vendor_vaults(id)` untuk upload template universal DSR satu file satu vault; `NULL` = upload legacy pra-049 yang hanya terlihat oleh user vendor-wide), `atm_dsr_rows` / `dsr_daily_rows` / `dsr_rencana_isi_rows`, `replenishment_instructions`, `dsr_receipts` (`033`: append-only, satu baris per commit ETL DSR yang sukses, ditulis `dsr_etl.py` dalam tx yang sama dengan `dsr_uploads`).
+*   **Order Replenish Final — Penyesuaian DSR (`050_final_replenish_order.sql`)**:
+    *   `final_orders`: satu header per `process_date` (`target_date`, `status` = `calculated` | `finalized`, `currency_code` default `'IDR'`, `dmaa_file_id`, `plan_dmaa_file_id`, `warnings text[]`, `calc_trigger` = `schedule` | `dsr_commit` | `manual`, `calculated_by/at`, `finalized_by/at`).
+    *   `final_order_atm_lines` & `final_order_area_lines`: baris turunan kalkulasi order final (`bigint` IDR), dihapus & ditulis ulang selama status masih `calculated`.
+    *   `final_order_adjustments`: penyesuaian nominal per `(order, ATM, denom)`, tidak pernah dihapus (satu baris aktif per kombinasi). Menu `final-order` (`assignable_roles`: `ATM-USER`, `ATM-SPV`, `BRANCH-ATM-SPV`, `ADMIN`).
 *   **Kuota Kunjungan Replenish (`021_atm_visit_quota.sql`)**:
     *   `atm_visit_quotas` (sisa per ATM; `remaining` boleh negatif = over-quota; tidak ada reset otomatis).
     *   `atm_visits` (satu kunjungan terhitung per `(vendor_request, ATM)`, UNIQUE, hanya soft-cancel).
@@ -110,8 +126,8 @@
     *   `replenish_classifications` (+ `_amounts`): per tiket atau `no_order` untuk baris `itm_replenish` tanpa order; hanya ditulis oleh job Python `replenish_classify`; baris final tidak pernah dihitung ulang; menyimpan nominal order/ITM/vendor + generated `diff` (`bigint` IDR).
 
 ### 3.5 CIT & Vault ACM
-*   **Penetapan & Alokasi Vault ACM (`027`, `028`, `030_vault_allocation.sql`)**:
-    *   `dsr_location_vault_maps`: pemetaan label lokasi DSR → `vendor_vaults` (master-data maker-checker).
+*   **Penetapan & Alokasi Vault ACM (`027`, `028`, `030_vault_allocation.sql`, `048_dsr_location_seed.sql`)**:
+    *   `dsr_location_vault_maps`: pemetaan label lokasi DSR → `vendor_vaults` (master-data maker-checker; migrasi `048` men-seed 400 baris pemetaan awal dari `btrim(vault_name)` untuk template DSR universal).
     *   `acm_areas`, `acm_area_regions` (`030`: `region_code` → satu Area ACM), `acm_area_members` (`acm_area_branches` & `vendor_request_vault_assignments` dari `027` dipertahankan tapi tidak dipakai lagi untuk plan baru).
     *   `vendor_request_vault_plans`: satu plan aktif per request (partial unique) + `buffer_reason`.
     *   `vendor_request_vault_allocations` (+ `_amounts`, kelipatan denominasi): alokasi per vault (`CASH`/`ATM_CASH`) dalam satu plan.

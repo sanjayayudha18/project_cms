@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { DataTable } from "@/components/ui/DataTable";
+import { isVendorRole } from "@/lib/auth/store";
 import type { ColumnDef } from "@tanstack/react-table";
 import { CheckCircle, XCircle } from "lucide-react";
 import type { AdminUser } from "../types";
@@ -60,9 +61,19 @@ export function UsersTable({ users, vendorsById, onEdit, onDisable, onEnable }: 
         const user = row.original;
         return (
           <div className="flex justify-end gap-2">
-            <Button variant="secondary" onClick={() => onEdit(user)}>
-              Ubah
-            </Button>
+            {isVendorRole(user.role) ? (
+              // Plain anchor: the typed route (task 8.1) does not exist yet.
+              <a
+                href={`/settings/admin/vendor-users/${user.id}`}
+                className="inline-flex min-h-[44px] items-center px-2 text-sm font-medium text-[var(--red-600)] underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-[var(--red-100)]"
+              >
+                Kelola di User Vendor
+              </a>
+            ) : (
+              <Button variant="secondary" onClick={() => onEdit(user)}>
+                Ubah
+              </Button>
+            )}
             {user.is_active ? (
               <Button variant="danger" onClick={() => onDisable(user)}>
                 Nonaktifkan

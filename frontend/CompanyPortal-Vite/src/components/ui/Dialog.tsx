@@ -9,10 +9,15 @@ interface DialogProps {
   title: string;
   children: ReactNode;
   className?: string;
+  /** false = no close button, and Escape/overlay clicks are ignored; children must offer the way out. */
+  dismissible?: boolean;
 }
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const OVERLAY_CLASS =
+  "absolute inset-0 bg-black/40 animate-[dialog-overlay-enter_200ms_ease-out_forwards]";
 
 /**
  * Accessible modal dialog (design-system Sec 9): role="dialog" + aria-modal,
@@ -21,7 +26,14 @@ const FOCUSABLE_SELECTOR =
  * Transition is transform+opacity only (200ms ease-out enter / 150ms exit)
  * via Tailwind's `animate-` utilities defined in styles/index.css.
  */
-export function Dialog({ open, onClose, title, children, className = "" }: DialogProps) {
+export function Dialog({
+  open,
+  onClose,
+  title,
+  children,
+  className = "",
+  dismissible = true,
+}: DialogProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<Element | null>(null);
 
@@ -35,7 +47,7 @@ export function Dialog({ open, onClose, title, children, className = "" }: Dialo
 
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
-        onClose();
+        if (dismissible) onClose();
         return;
       }
       if (e.key !== "Tab" || !panel) return;
@@ -61,18 +73,22 @@ export function Dialog({ open, onClose, title, children, className = "" }: Dialo
         triggerRef.current.focus();
       }
     };
-  }, [open, onClose]);
+  }, [open, onClose, dismissible]);
 
   if (!open) return null;
 
   return createPortal(
     <div className="fixed inset-0 z-[9998] flex items-center justify-center p-4">
-      <button
-        type="button"
-        aria-label="Tutup dialog"
-        onClick={onClose}
-        className="absolute inset-0 bg-black/40 animate-[dialog-overlay-enter_200ms_ease-out_forwards]"
-      />
+      {dismissible ? (
+        <button
+          type="button"
+          aria-label="Tutup dialog"
+          onClick={onClose}
+          className={OVERLAY_CLASS}
+        />
+      ) : (
+        <div aria-hidden="true" className={OVERLAY_CLASS} />
+      )}
       <div
         ref={panelRef}
         // biome-ignore lint/a11y/useSemanticElements: native <dialog>.showModal() renders in the top layer, which would cover ToastContainer (z-[9999]) and make it inert, so error toasts raised from inside a dialog would be invisible/undismissable. Focus trap, Escape, focus restore and aria-modal are implemented above.
@@ -81,7 +97,7 @@ export function Dialog({ open, onClose, title, children, className = "" }: Dialo
         aria-labelledby="dialog-title"
         tabIndex={-1}
         className={cn(
-          "relative w-full max-w-lg rounded-[var(--radius-lg)] bg-[var(--n-0)] p-6 shadow-[var(--shadow-md)] outline-none",
+          "relative w-full max-w-lg rounded-[var(--radius-lg)] bg-[var(--n-0)] p-6 shadow-[var(--shadow-md)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--red-100)]",
           "animate-[dialog-panel-enter_200ms_ease-out_forwards]",
           className,
         )}
@@ -90,14 +106,16 @@ export function Dialog({ open, onClose, title, children, className = "" }: Dialo
           <h2 id="dialog-title" className="text-lg font-semibold text-[var(--n-900)]">
             {title}
           </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Tutup"
-            className="shrink-0 rounded-[var(--radius-sm)] p-1 text-[var(--n-500)] hover:bg-[var(--n-100)] hover:text-[var(--n-700)] transition-colors duration-150"
-          >
-            <X className="size-4" />
-          </button>
+          {dismissible && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Tutup"
+              className="shrink-0 rounded-[var(--radius-sm)] p-1 text-[var(--n-500)] hover:bg-[var(--n-100)] hover:text-[var(--n-700)] focus-visible:ring-2 focus-visible:ring-[var(--red-100)] transition-colors duration-150"
+            >
+              <X className="size-4" />
+            </button>
+          )}
         </div>
         <div className="mt-4">{children}</div>
         <div aria-live="polite" className="sr-only">

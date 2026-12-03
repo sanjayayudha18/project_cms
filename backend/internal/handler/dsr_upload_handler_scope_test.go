@@ -146,6 +146,21 @@ func TestDsrConfirm_OtherVendorStagedFile_Forbidden(t *testing.T) {
 	}
 }
 
+// vendor-user-registration R7.4: another user of the SAME vendor must not commit
+// a staged file (the uploader's id is in the filename). Also the legacy 2-part
+// form (no user id) is refused. 403 comes before any call to service_dsr_etl.
+func TestDsrConfirm_OtherUserStagedFile_Forbidden(t *testing.T) {
+	router, ts := mountDsrUploadHandler("BIJAK")
+	for _, staged := range []string{"BIJAK__2__laporan.xlsx", "BIJAK__laporan.xlsx", "BIJAK__12__laporan.xlsx"} {
+		rec := doRequest(router, http.MethodPost, "/api/v1/dsr/uploads/confirm",
+			tokenForVendor(t, ts, 1, 7),
+			`{"staged_filename":"`+staged+`","checksum":"abc123"}`)
+		if rec.Code != http.StatusForbidden {
+			t.Fatalf("%s: status = %d, want 403, body=%s", staged, rec.Code, rec.Body.String())
+		}
+	}
+}
+
 // T5c: the guard must NOT reject a vendor committing their OWN staged file.
 // With the vendor_code prefix matching, control passes the guard and reaches
 // the service, which then fails trying to call the unreachable service_dsr_etl
@@ -156,7 +171,7 @@ func TestDsrConfirm_OwnStagedFile_PassesGuard(t *testing.T) {
 
 	rec := doRequest(router, http.MethodPost, "/api/v1/dsr/uploads/confirm",
 		tokenForVendor(t, ts, 1, 7),
-		`{"staged_filename":"BIJAK__7__laporan.xlsx","checksum":"abc123"}`)
+		`{"staged_filename":"BIJAK__1__laporan.xlsx","checksum":"abc123"}`)
 
 	if rec.Code == http.StatusForbidden {
 		t.Fatalf("own-vendor commit was wrongly forbidden by the scoping guard, body=%s",

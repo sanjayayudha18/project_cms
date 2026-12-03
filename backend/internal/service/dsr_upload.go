@@ -379,9 +379,10 @@ type DsrSheetDetail struct {
 }
 
 // GetSaldoFile fetches one upload's Daily-sheet detail, scoped to the caller's
-// vendor (FR13: a vendor may only see files scoped to their own vendor_id).
-func (s *DsrService) GetSaldoFile(ctx context.Context, vendorName string, fileID int64) (*DsrSheetDetail, error) {
-	upload, err := s.getUploadForVendor(ctx, vendorName, fileID)
+// vendor (FR13) and to the caller's vault scope (userID = JWT claim id,
+// vendor-user-registration R8.2).
+func (s *DsrService) GetSaldoFile(ctx context.Context, vendorName string, userID, fileID int64) (*DsrSheetDetail, error) {
+	upload, err := s.getUploadForVendor(ctx, vendorName, userID, fileID)
 	if err != nil {
 		return nil, err
 	}
@@ -403,9 +404,9 @@ func (s *DsrService) GetSaldoFile(ctx context.Context, vendorName string, fileID
 }
 
 // GetRencanaIsiFile fetches one upload's Rencana Isi-sheet detail, scoped to
-// the caller's vendor.
-func (s *DsrService) GetRencanaIsiFile(ctx context.Context, vendorName string, fileID int64) (*DsrSheetDetail, error) {
-	upload, err := s.getUploadForVendor(ctx, vendorName, fileID)
+// the caller's vendor and vault scope.
+func (s *DsrService) GetRencanaIsiFile(ctx context.Context, vendorName string, userID, fileID int64) (*DsrSheetDetail, error) {
+	upload, err := s.getUploadForVendor(ctx, vendorName, userID, fileID)
 	if err != nil {
 		return nil, err
 	}
@@ -426,9 +427,10 @@ func (s *DsrService) GetRencanaIsiFile(ctx context.Context, vendorName string, f
 	return detail, nil
 }
 
-// getUploadForVendor fetches the upload row with vendor scoping applied in SQL.
-func (s *DsrService) getUploadForVendor(ctx context.Context, vendorName string, uploadID int64) (db.GetDsrUploadByIDForVendorRow, error) {
-	row, err := s.repo.GetDsrUploadByIDForVendor(ctx, db.GetDsrUploadByIDForVendorParams{ID: uploadID, Vendor: vendorName})
+// getUploadForVendor fetches the upload row with vendor + vault scoping applied
+// in SQL; an upload outside the user's scope is ErrDsrFileNotFound (404).
+func (s *DsrService) getUploadForVendor(ctx context.Context, vendorName string, userID, uploadID int64) (db.GetDsrUploadByIDForVendorRow, error) {
+	row, err := s.repo.GetDsrUploadByIDForVendor(ctx, db.GetDsrUploadByIDForVendorParams{ID: uploadID, Vendor: vendorName, UserID: userID})
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return row, ErrDsrFileNotFound
@@ -467,6 +469,7 @@ type DsrUploadListItem struct {
 // DsrListUploadsParams holds validated request parameters for ListUploads.
 type DsrListUploadsParams struct {
 	VendorName string
+	UserID     int64 // JWT claim id; the list is filtered by user_vault_scope (R8.1)
 	Page       int
 	PageSize   int
 	DateFrom   string
@@ -509,14 +512,14 @@ func (s *DsrService) ListUploads(ctx context.Context, params DsrListUploadsParam
 	}
 
 	uploads, err := s.repo.ListDsrUploadsByVendor(ctx, db.ListDsrUploadsByVendorParams{
-		Vendor: params.VendorName, DateFrom: params.DateFrom, DateTo: params.DateTo,
+		Vendor: params.VendorName, UserID: params.UserID, DateFrom: params.DateFrom, DateTo: params.DateTo,
 		Page: int32(params.Page), PageSize: int32(params.PageSize), //nolint:gosec // G115: page <= maxPage, page_size <= 100 (handler)
 	})
 	if err != nil {
 		return nil, fmt.Errorf("listing uploads: %w", err)
 	}
 	total, err := s.repo.CountDsrUploadsByVendor(ctx, db.CountDsrUploadsByVendorParams{
-		Vendor: params.VendorName, DateFrom: params.DateFrom, DateTo: params.DateTo,
+		Vendor: params.VendorName, UserID: params.UserID, DateFrom: params.DateFrom, DateTo: params.DateTo,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("counting uploads: %w", err)

@@ -1,4 +1,3 @@
-import { BackLink } from "@/components/ui/BackLink";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { type KeyboardEvent, useRef } from "react";
 import { type MasterDataIoTab, useMasterDataIoTab } from "../useMasterDataIoTab";
@@ -42,11 +41,11 @@ export function MasterDataIOPage() {
 
   return (
     <div className="flex flex-col gap-6 p-6">
-      <div className="self-start">
-        <BackLink to="/settings" label="Kembali ke Pengaturan" />
-      </div>
       <PageHeader
-        eyebrow="Data master"
+        breadcrumbs={[
+          { label: "Pengaturan", to: "/settings", ariaLabel: "Kembali ke Pengaturan" },
+          { label: "Impor CSV Data Master" },
+        ]}
         title="Impor CSV Data Master"
         description="Unduh templat, ubah di spreadsheet, lalu impor. Data baru berubah setelah pengajuan disetujui."
       />

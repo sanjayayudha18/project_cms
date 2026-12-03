@@ -71,13 +71,16 @@ handler/ (HTTP) ──► service/ (business rules, maker-checker Submit, applie
 
 > Ringkasan URS lengkap ada di [.claude/docs/requirements.md](file:///c:/Users/RB%20Yudha%20Rangga/OneDrive/Documents/Development/CMS2/.claude/docs/requirements.md). Apa pun di sana yang belum ada di kode/skema adalah spesifikasi, bukan perilaku live — periksa kode terlebih dahulu.
 
-*   **Forecast / Order ATM (Keputusan 2026-11-12, menggantikan 2026-10-08)**:
+*   **Forecast / Order ATM (Keputusan 2026-11-12, menggantikan 2026-10-08; Spec 2.4a `.kiro/specs/final-replenish-order/`, Migrasi `050`)**:
     *   CROWN tidak menjalankan model prediksi sendiri — tim DMAA mengirim `Order_All_*.xlsx` (siap pukul 06:00 WIB), dimuat oleh `backend_python/dmaa/dmaa_etl.py` ke `dmaa_files` + `dmaa_atm_forecast`.
     *   Nominal `amount_replenish` dari DMAA **bukan lagi angka order final**: CROWN menyesuaikannya dengan DSR vendor menjadi order replenishment final sesuai FSD v1.0 §3 (langkah 8):
         $$\text{Order} = (\text{Forecast Replenish} + \text{Plan Replenish}) - (\text{Saldo DSR} + \text{Forecast Refund})$$
-        pada pukul 09:30–10:00 WIB (`Plan Replenish` = file forecast H-1), upload complaint/project dengan drop duplikat ATM ID + email info, pengisian order nominal kosong oleh ATM Monitoring, penyesuaian manual 11:45–12:00, order final tampil 12:30. *(Catatan: saat ini masih dalam antrean spec 2.4a; Vendor Request eksisting masih mengambil angka DMAA langsung. `amount_refund = 0` sampai DMAA mengirimnya).*
+        pada pukul 09:30–10:00 WIB (`Plan Replenish` = file forecast H-1), upload complaint/project dengan drop duplikat ATM ID + email info, pengisian order nominal kosong oleh ATM Monitoring, penyesuaian manual 11:45–12:00, order final tampil 12:30. *(Catatan: spec `.kiro/specs/final-replenish-order/` sedang dalam tahap Build/revisi PO atas pertanyaan P2/P3/P5/P21–P23; migrasi `050_final_replenish_order.sql` sudah applied ke dev. `amount_refund = 0` sampai DMAA mengirimnya).*
     *   Eksklusi ATM bermasalah ("problem") dan daftar input FSD (complaint/project/problem/adjustment) adalah tugas CROWN.
     *   **Penting**: Jangan campurkan formula *Order ATM* harian ini dengan formula *EOD Final Realisasi* di bagian 4.3!
+*   **DSR Universal Template & Cakupan Vault (`dsr-universal-template` `048` & `vendor-user-registration` `049`)**:
+    *   Format upload DSR wajib menggunakan **Template DSR Universal** (`Template_DSR_Universal.xlsx`, satu file = satu vault, diunduh via `GET /api/v1/dsr/template`); format lama banyak-vault ditolak oleh validator `backend_python/dsr/template_contract.py` (`read_validated`).
+    *   Validasi upload DSR (dry-run & commit) serta daftar/detail DSR dibatasi sesuai `user_vault_scope(p_user_id)` (`049`).
 *   **Batas Waktu DSR**: Deadline upload DSR adalah **09:00:00 WIB inklusif**; DSR terlambat atau tidak dikirim masuk ke laporan penalti FLM (`dsr_receipts`).
 *   **Aturan Order Ekstra**: Tidak ada order tambahan untuk ATM yang sudah memiliki order emergency/adhoc yang diterbitkan hingga H-1 atau aktif pada H0; ATM berstatus "problem" dikecualikan dari rekomendasi.
 *   **Key NFRs**: Dashboard ≤ 3 detik (p95) · Upload DSR ≤ 30 detik/dokumen · 300 pengguna konkuren · Jam operasional kantor 07:00–20:00 WIB, uptime sistem 24×7.

@@ -1,4 +1,3 @@
-import { BackLink } from "@/components/ui/BackLink";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { FilterSelect } from "@/components/ui/FilterSelect";
@@ -66,11 +65,11 @@ export function AdminHolidaysPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="self-start">
-        <BackLink to="/settings" label="Kembali ke Pengaturan" />
-      </div>
       <PageHeader
-        eyebrow="Data master"
+        breadcrumbs={[
+          { label: "Pengaturan", to: "/settings", ariaLabel: "Kembali ke Pengaturan" },
+          { label: "Hari Libur" },
+        ]}
         title="Hari Libur"
         description="Kalender libur untuk menghitung hari kerja pada klasifikasi realisasi pengisian. Perubahan langsung berlaku dan tercatat di audit log."
       />

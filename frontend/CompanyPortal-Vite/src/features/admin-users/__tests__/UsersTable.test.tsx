@@ -96,3 +96,34 @@ describe("UsersTable status badge (Task 8: icon+label)", () => {
     expect(badge.parentElement?.querySelector("svg")).toBeInTheDocument();
   });
 });
+
+describe("UsersTable vendor rows (vendor-user-registration Req 9.1)", () => {
+  function renderTable(users: AdminUser[], onEdit = vi.fn()) {
+    render(
+      <UsersTable
+        users={users}
+        vendorsById={new Map()}
+        onEdit={onEdit}
+        onDisable={vi.fn()}
+        onEnable={vi.fn()}
+      />,
+    );
+  }
+
+  it("links a vendor user to the User Vendor menu instead of offering Ubah", () => {
+    renderTable([user({ id: 7, role: "VENDOR-ATM-USER", vendor_id: 1 })]);
+
+    expect(screen.getByRole("link", { name: "Kelola di User Vendor" })).toHaveAttribute(
+      "href",
+      "/settings/admin/vendor-users/7",
+    );
+    expect(screen.queryByRole("button", { name: "Ubah" })).not.toBeInTheDocument();
+  });
+
+  it("keeps Ubah, without the link, for an internal user", () => {
+    renderTable([user()]);
+
+    expect(screen.getByRole("button", { name: "Ubah" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Kelola di User Vendor" })).not.toBeInTheDocument();
+  });
+});

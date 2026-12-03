@@ -1,4 +1,3 @@
-import { BackLink } from "@/components/ui/BackLink";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -113,11 +112,11 @@ export function PksListPage() {
 
   return (
     <div className="flex flex-col gap-6 p-6">
-      <div className="self-start">
-        <BackLink to="/settings" label="Kembali ke Pengaturan" />
-      </div>
       <PageHeader
-        eyebrow="Pengaturan"
+        breadcrumbs={[
+          { label: "Pengaturan", to: "/settings", ariaLabel: "Kembali ke Pengaturan" },
+          { label: "Daftar PKS" },
+        ]}
         title="Daftar PKS"
         actions={
           <>

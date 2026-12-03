@@ -458,6 +458,8 @@ type DsrUpload struct {
 	ProcessedAt           pgtype.Timestamptz `json:"processed_at"`
 	CreatedAt             pgtype.Timestamptz `json:"created_at"`
 	UpdatedAt             pgtype.Timestamptz `json:"updated_at"`
+	// Vault the DSR file was validated for, set by the Python DSR commit (spec vendor-user-registration). NULL = upload from before migration 049 (no backfill); visible only to vendor-wide users (user_vault_scope_is_vendor_wide).
+	VendorVaultID *int64 `json:"vendor_vault_id"`
 }
 
 // Permintaan ekspor asinkron (backend-exq). Status teknis queued -> running -> succeeded|failed; succeeded -> downloading -> downloaded|succeeded; succeeded -> expired. Baris disimpan sebagai riwayat, file ada di export_job_chunks. Migrasi 034.
@@ -496,6 +498,79 @@ type ExportJobChunk struct {
 	ExportJobID int64  `json:"export_job_id"`
 	Seq         int32  `json:"seq"`
 	Data        []byte `json:"data"`
+}
+
+// Order replenish final per tanggal proses H (spec final-replenish-order, migration 050). Own state machine calculated -> finalized (documented deviation, not approval_requests). After finalized the order and its lines never change.
+type FinalOrder struct {
+	ID int64 `json:"id"`
+	// H: tanggal proses (Workday) saat order dihitung dan difinalisasi.
+	ProcessDate pgtype.Date `json:"process_date"`
+	// T: tanggal replenish = Workday berikutnya setelah H (periode_pred DMAA).
+	TargetDate   pgtype.Date `json:"target_date"`
+	Status       string      `json:"status"`
+	CurrencyCode string      `json:"currency_code"`
+	// File DMAA H (Forecast Replenish). NULL = dmaa_missing.
+	DmaaFileID *int64 `json:"dmaa_file_id"`
+	// File DMAA H-1 (Plan Replenish). NULL = plan_missing.
+	PlanDmaaFileID *int64 `json:"plan_dmaa_file_id"`
+	// Kode warning hitungan terakhir: dmaa_missing, plan_missing, atm_unassigned, adjustment_orphan.
+	Warnings    []string `json:"warnings"`
+	CalcTrigger string   `json:"calc_trigger"`
+	// User pemicu hitungan manual; NULL untuk schedule / dsr_commit.
+	CalculatedBy *int64             `json:"calculated_by"`
+	CalculatedAt pgtype.Timestamptz `json:"calculated_at"`
+	FinalizedBy  *int64             `json:"finalized_by"`
+	FinalizedAt  pgtype.Timestamptz `json:"finalized_at"`
+	CreatedAt    pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt    pgtype.Timestamptz `json:"updated_at"`
+}
+
+// Penyesuaian nominal ATM-USER per (order, ATM, denom). Never deleted: replaced/cancelled rows get is_active=false. At most one active row (final_order_adjustments_active_uq). Survives recalculation; an adjustment whose ATM line disappears is ignored + adjustment_orphan.
+type FinalOrderAdjustment struct {
+	ID           int64  `json:"id"`
+	FinalOrderID int64  `json:"final_order_id"`
+	TerminalID   string `json:"terminal_id"`
+	Denom        int32  `json:"denom"`
+	// Nominal pengganti forecast DMAA (IDR, kelipatan denom, >= 0).
+	Amount        int64              `json:"amount"`
+	Reason        string             `json:"reason"`
+	IsActive      bool               `json:"is_active"`
+	CreatedBy     int64              `json:"created_by"`
+	CreatedAt     pgtype.Timestamptz `json:"created_at"`
+	DeactivatedBy *int64             `json:"deactivated_by"`
+	DeactivatedAt pgtype.Timestamptz `json:"deactivated_at"`
+}
+
+// Kebutuhan per area (cabang vendor) x denom: raw_need = (final_total + plan_total) - (saldo_dsr + refund_total); area_need = max(raw_need, 0) dibulatkan ke atas ke kelipatan denom. Derived, rewritten while calculated. Money = bigint IDR.
+type FinalOrderAreaLine struct {
+	ID             int64 `json:"id"`
+	FinalOrderID   int64 `json:"final_order_id"`
+	VendorBranchID int64 `json:"vendor_branch_id"`
+	Denom          int32 `json:"denom"`
+	// Jumlah ATM_Final_Amount (forecast atau penyesuaian aktif) ATM area ini.
+	FinalTotal  int64 `json:"final_total"`
+	PlanTotal   int64 `json:"plan_total"`
+	RefundTotal int64 `json:"refund_total"`
+	// Saldo DSR vault ATM/ATM_CASH area ini; 0 bila dsr_missing.
+	SaldoDsr   int64 `json:"saldo_dsr"`
+	DsrMissing bool  `json:"dsr_missing"`
+	// Kebutuhan sebelum pembulatan; boleh negatif (surplus).
+	RawNeed  int64  `json:"raw_need"`
+	AreaNeed int64  `json:"area_need"`
+	Status   string `json:"status"`
+}
+
+// Input per ATM x denom dari file DMAA H (forecast) dan H-1 (plan). Derived: deleted + rewritten on recalculation while the order is calculated. Money = bigint IDR.
+type FinalOrderAtmLine struct {
+	ID           int64  `json:"id"`
+	FinalOrderID int64  `json:"final_order_id"`
+	TerminalID   string `json:"terminal_id"`
+	// Cabang kelolaan aktif pada T. NULL = atm_unassigned (tidak masuk area mana pun).
+	VendorBranchID *int64 `json:"vendor_branch_id"`
+	Denom          int32  `json:"denom"`
+	ForecastAmount int64  `json:"forecast_amount"`
+	PlanAmount     int64  `json:"plan_amount"`
+	RefundAmount   int64  `json:"refund_amount"`
 }
 
 type Holiday struct {
@@ -706,6 +781,10 @@ type MenuFeature struct {
 	IsActive  bool               `json:"is_active"`
 	CreatedAt pgtype.Timestamptz `json:"created_at"`
 	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
+	// Role yang boleh diberi izin key ini lewat PUT /api/v1/admin/roles/{id}/permissions. NULL = semua role internal. Terisi untuk key yang endpoint baca layarnya punya guard role tetap (data master, deviasi GR#3, auth) dan untuk Locked_Key; grant di luar daftar ditolak 422 role_not_assignable. Katalog hanya bisa mencabut akses di layar itu, tidak memperluasnya. Migrasi 046.
+	AssignableRoles []string `json:"assignable_roles"`
+	// Portal pemilik key katalog: main = CompanyPortal, vendor = VendorPortal (Portal_Cabang). Izin hanya boleh diberikan ke peran dengan roles.portal yang sama (422 role_not_assignable); assignable_roles hanya berlaku untuk main. Migrasi 047.
+	Portal string `json:"portal"`
 }
 
 // Temporary: pre-042 values for the documented rollback of 042_region_standardization.sql. Drop in a later migration once the release is confirmed.
@@ -836,6 +915,10 @@ type Role struct {
 	Description *string            `json:"description"`
 	CreatedAt   pgtype.Timestamptz `json:"created_at"`
 	UpdatedAt   pgtype.Timestamptz `json:"updated_at"`
+	// Portal pemilik peran: main = CompanyPortal (tab Portal Utama), vendor = VendorPortal (tab Portal Cabang), service = akun layanan (EXT-CLIENT, tidak tampil di tab mana pun). Dikunci ke prefix nama oleh roles_portal_prefix_chk (vendor <=> VENDOR-%), jadi cek prefix di kode tetap benar. Tidak bisa diubah setelah peran dibuat. Migrasi 047.
+	Portal string `json:"portal"`
+	// Cakupan pihak peran vendor: subset tidak kosong dari {replenish, vault} (replenish = pihak replenish Vendor Request, vault = pihak vault). Wajib untuk portal vendor, NULL untuk portal lain (roles_party_scope_portal_chk). Menggantikan daftar tetap vendorrole.PartyRoles/ForParty. Tidak bisa diubah setelah peran dibuat. Migrasi 047.
+	PartyScope []string `json:"party_scope"`
 }
 
 type RolePermission struct {
@@ -903,6 +986,19 @@ type UserLeave struct {
 	EndAt     pgtype.Timestamptz `json:"end_at"`
 	Reason    *string            `json:"reason"`
 	CreatedAt pgtype.Timestamptz `json:"created_at"`
+}
+
+// Vault assignment per vendor user (spec vendor-user-registration, migration 049). No rows = scope is the whole branch (users.vendor_branch_id) or the whole vendor. Link table: rows are deleted when the assignment is replaced; history lives in audit_logs. Read scope through user_vault_scope(), never this table directly.
+type UserVendorVault struct {
+	ID     int64 `json:"id"`
+	UserID int64 `json:"user_id"`
+	// Copy of users.vendor_branch_id at write time; FK user_vendor_vaults_user_branch_fk keeps it equal to the user's current branch, so the branch cannot change while rows remain.
+	VendorBranchID int64 `json:"vendor_branch_id"`
+	// Assigned vault. Trigger trg_user_vendor_vaults_branch_chk requires it to belong to vendor_branch_id when written; a vault moved or disabled later stays stored and is ignored by user_vault_scope().
+	VendorVaultID int64              `json:"vendor_vault_id"`
+	CreatedAt     pgtype.Timestamptz `json:"created_at"`
+	// Admin (APPACCESS/ADMIN) user who wrote the row.
+	CreatedBy int64 `json:"created_by"`
 }
 
 type Vendor struct {

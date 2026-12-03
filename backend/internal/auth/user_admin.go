@@ -201,6 +201,11 @@ func (s *UserAdminService) Create(ctx context.Context, actorID int64, actorRole 
 	authSource := strings.TrimSpace(req.AuthSource)
 	employeeID := strings.TrimSpace(req.EmployeeID)
 
+	// Vendor users are created only through the User Vendor menu, which also
+	// sets the vault scope (vendor-user-registration R9.3).
+	if vendorrole.IsVendor(role) {
+		return db.CreateUserAdminRow{}, errVendorUserElsewhere
+	}
 	if username == "" {
 		return db.CreateUserAdminRow{}, &auth.ValidationError{Field: "username", Message: "wajib diisi"}
 	}
@@ -298,6 +303,9 @@ func (s *UserAdminService) Update(ctx context.Context, actorID int64, actorRole 
 	if changesImmutable(req, before) {
 		return db.UpdateUserAdminRow{}, ErrImmutableField
 	}
+	if changesVendorScope(req, before) {
+		return db.UpdateUserAdminRow{}, errVendorUserElsewhere
+	}
 
 	fullName := strings.TrimSpace(req.FullName)
 	email := strings.TrimSpace(req.Email)
@@ -371,6 +379,24 @@ func changesImmutable(req UpdateUserRequest, before *db.GetUserAdminByIDRow) boo
 		(req.AuthSource != nil && strings.TrimSpace(*req.AuthSource) != before.AuthSource)
 }
 
+// errVendorUserElsewhere rejects vendor-user role/vendor/branch management on
+// the general Admin Users API (vendor-user-registration R9.3, R9.4). A
+// ValidationError so the handler answers 422 with field "role".
+var errVendorUserElsewhere = &auth.ValidationError{Field: "role", Message: "user vendor dikelola lewat menu User Vendor"}
+
+// changesVendorScope reports an update that would change the role, vendor or
+// branch of a vendor user, or turn a non-vendor user into one (R9.4). Other
+// fields (name, email, ...) of a vendor user stay editable here.
+func changesVendorScope(req UpdateUserRequest, before *db.GetUserAdminByIDRow) bool {
+	role := strings.TrimSpace(req.Role)
+	if !vendorrole.IsVendor(before.Role) {
+		return vendorrole.IsVendor(role)
+	}
+	return !strings.EqualFold(role, before.Role) ||
+		!samePtr(req.VendorID, before.VendorID) ||
+		(req.VendorBranchIDSet && !samePtr(req.VendorBranchID, before.VendorBranchID))
+}
+
 // uniqueOnUpdate re-checks uniqueness only for values that actually changed.
 func (s *UserAdminService) uniqueOnUpdate(ctx context.Context, id int64, before *db.GetUserAdminByIDRow, email, employeeID string) error {
 	if email != before.Email {
@@ -407,6 +433,11 @@ func vendorFields(role, authSource string, vendorID, branchID *int64) error {
 	if !vendorrole.IsVendor(role) {
 		if branchID != nil {
 			return &ReferenceError{Field: "vendor_branch_id", Message: "hanya untuk role vendor"}
+		}
+		// A vendor user (local, vendor_id set) may not hold a main-portal role (Req 2.5).
+		// LDAP + vendor_id keeps its own error (ErrLdapFieldsNotAllowed in localCredentials).
+		if vendorID != nil && authSource != userrules.AuthSourceLDAP {
+			return &ReferenceError{Field: "vendor_id", Message: "hanya untuk role vendor"}
 		}
 		return nil
 	}

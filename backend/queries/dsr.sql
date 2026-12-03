@@ -30,6 +30,9 @@ WHERE checksum = sqlc.arg('checksum')::text;
 -- name: GetDsrUploadByIDForVendor :one
 -- Vendor scoping enforced here too (not just middleware/service layer) -- a vendor
 -- JWT can never fetch another vendor's upload id even via a crafted request.
+-- Vault scope (vendor-user-registration R8.1-8.3): only uploads whose vault is in
+-- user_vault_scope(user_id), or legacy uploads (vendor_vault_id NULL) for a
+-- vendor-wide user. Out of scope = no row = 404, same as another vendor's id.
 SELECT id, filename, checksum, vendor, report_date, daily_status_date, rencana_isi_plan_date,
        daily_status, daily_row_count, daily_error_count,
        rencana_isi_status, rencana_isi_row_count, rencana_isi_error_count,
@@ -38,7 +41,9 @@ SELECT id, filename, checksum, vendor, report_date, daily_status_date, rencana_i
        error_message, processed_at, created_at
 FROM dsr_uploads
 WHERE id = sqlc.arg('id')::bigint
-  AND vendor = sqlc.arg('vendor')::text;
+  AND vendor = sqlc.arg('vendor')::text
+  AND (vendor_vault_id IN (SELECT s.vendor_vault_id FROM public.user_vault_scope(sqlc.arg('user_id')::bigint) s)
+       OR (vendor_vault_id IS NULL AND public.user_vault_scope_is_vendor_wide(sqlc.arg('user_id')::bigint)));
 
 -- name: ListDsrDailyRowErrors :many
 -- Rows with a broken (#REF!/unparseable) denom cell -- the documented ingest
@@ -82,11 +87,14 @@ ORDER BY row_no;
 -- name: ListDsrUploadsByVendor :many
 -- One row per uploaded workbook for this vendor, newest first. Both sheets'
 -- statuses come back on the same row -- no per-date follow-up query needed.
+-- Same vault-scope filter as GetDsrUploadByIDForVendor (R8.1, R8.3).
 SELECT id, report_date, daily_status, rencana_isi_status
 FROM dsr_uploads
 WHERE vendor = sqlc.arg('vendor')::text
   AND (sqlc.arg('date_from')::text = '' OR report_date >= sqlc.arg('date_from')::date)
   AND (sqlc.arg('date_to')::text = '' OR report_date <= sqlc.arg('date_to')::date)
+  AND (vendor_vault_id IN (SELECT s.vendor_vault_id FROM public.user_vault_scope(sqlc.arg('user_id')::bigint) s)
+       OR (vendor_vault_id IS NULL AND public.user_vault_scope_is_vendor_wide(sqlc.arg('user_id')::bigint)))
 ORDER BY report_date DESC
 LIMIT sqlc.arg('page_size')::int OFFSET (sqlc.arg('page')::int - 1) * sqlc.arg('page_size')::int;
 
@@ -96,4 +104,6 @@ SELECT COUNT(*)
 FROM dsr_uploads
 WHERE vendor = sqlc.arg('vendor')::text
   AND (sqlc.arg('date_from')::text = '' OR report_date >= sqlc.arg('date_from')::date)
-  AND (sqlc.arg('date_to')::text = '' OR report_date <= sqlc.arg('date_to')::date);
+  AND (sqlc.arg('date_to')::text = '' OR report_date <= sqlc.arg('date_to')::date)
+  AND (vendor_vault_id IN (SELECT s.vendor_vault_id FROM public.user_vault_scope(sqlc.arg('user_id')::bigint) s)
+       OR (vendor_vault_id IS NULL AND public.user_vault_scope_is_vendor_wide(sqlc.arg('user_id')::bigint)));

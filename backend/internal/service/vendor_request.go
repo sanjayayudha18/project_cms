@@ -281,7 +281,15 @@ type ForecastRow struct {
 	// atm-visit-quota FR5: sisa kunjungan; nil = ATM has no quota row yet.
 	VisitRemaining  *int32
 	VisitQuotaTotal *int32
+	// final-replenish-order Req 7.1: FinalStatus is none|calculated|finalized
+	// (none = no Final_Order for this date, or before the start date). FinalAmount =
+	// active adjustment, else the order's forecast; nil = no line for this ATM x denom.
+	FinalAmount *int64
+	FinalStatus string
 }
+
+// finalStatusNone: the Forecast Browser date has no Final_Order to show.
+const finalStatusNone = "none"
 
 // BrowseForecastResult is the paginated forecast-browse response.
 type BrowseForecastResult struct {
@@ -432,6 +440,8 @@ type VendorRequestService struct {
 	pool     VendorRequestPool
 	read     VendorRequestRepository // db.New(pool): read-only queries, no tx needed
 	notifier Notifier                // nil = no notifications (tests, or not wired)
+	// finalOrderStart = FINAL_ORDER_START_DATE (UTC midnight); nil = feature off (Req 7.4).
+	finalOrderStart *time.Time
 }
 
 // NewVendorRequestService creates a VendorRequestService wrapping the given
@@ -458,6 +468,18 @@ type Notifier interface {
 func (s *VendorRequestService) WithNotifier(n Notifier) *VendorRequestService {
 	s.notifier = n
 	return s
+}
+
+// WithFinalOrderStart sets FINAL_ORDER_START_DATE (final-replenish-order Req 7);
+// nil keeps the behaviour from before that feature.
+func (s *VendorRequestService) WithFinalOrderStart(start *time.Time) *VendorRequestService {
+	s.finalOrderStart = start
+	return s
+}
+
+// usesFinalOrder reports whether forecast date t falls under Final_Order (Req 7.1, 7.4).
+func (s *VendorRequestService) usesFinalOrder(t time.Time) bool {
+	return s.finalOrderStart != nil && !t.Before(*s.finalOrderStart)
 }
 
 // --- State machine -----------------------------------------------------

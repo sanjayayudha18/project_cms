@@ -169,6 +169,17 @@ export async function apiClient<T = unknown>(config: RequestConfig): Promise<Api
   return { data, status: response.status };
 }
 
+/** Authenticated GET for binary downloads (same 401 refresh as apiClient). */
+export async function apiBlob(path: string): Promise<Blob> {
+  const response = await executeRequest({ method: "GET", path });
+
+  if (!response.ok) {
+    throw await parseApiError(response);
+  }
+
+  return response.blob();
+}
+
 // ─── Convenience Methods ──────────────────────────────────────────────────────
 
 export const api = {

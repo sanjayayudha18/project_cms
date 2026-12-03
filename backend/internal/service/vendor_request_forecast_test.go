@@ -286,6 +286,49 @@ func TestBrowseForecast_MapsIsRequested(t *testing.T) {
 	}
 }
 
+// TestBrowseForecast_FinalOrder covers final-replenish-order Req 7.1/7.4:
+// adjustment (even 0) wins over the order forecast; before the start date, or
+// with the setting empty, the row never shows a final order.
+func TestBrowseForecast_FinalOrder(t *testing.T) {
+	i64 := func(v int64) *int64 { return &v }
+	day := func(d int) *time.Time {
+		v := time.Date(2027, 1, d, 0, 0, 0, 0, time.UTC)
+		return &v
+	}
+	calculated, finalized := "calculated", "finalized"
+	tests := []struct {
+		name       string
+		start      *time.Time
+		row        db.ListForecastForDateRow
+		wantAmount *int64
+		wantStatus string
+	}{
+		{"adjustment wins", day(15), db.ListForecastForDateRow{FinalOrderStatus: &finalized, FinalForecastAmount: i64(100), FinalAdjustmentAmount: i64(50)}, i64(50), "finalized"},
+		{"zero adjustment wins", day(14), db.ListForecastForDateRow{FinalOrderStatus: &calculated, FinalForecastAmount: i64(100), FinalAdjustmentAmount: i64(0)}, i64(0), "calculated"},
+		{"order forecast", day(15), db.ListForecastForDateRow{FinalOrderStatus: &calculated, FinalForecastAmount: i64(100)}, i64(100), "calculated"},
+		{"order without this line", day(15), db.ListForecastForDateRow{FinalOrderStatus: &finalized}, nil, "finalized"},
+		{"no order", day(15), db.ListForecastForDateRow{}, nil, "none"},
+		{"before start date", day(16), db.ListForecastForDateRow{FinalOrderStatus: &finalized, FinalForecastAmount: i64(100)}, nil, "none"},
+		{"setting empty", nil, db.ListForecastForDateRow{FinalOrderStatus: &finalized, FinalForecastAmount: i64(100)}, nil, "none"},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			svc := (&VendorRequestService{read: &fakeForecastRepo{listRows: []db.ListForecastForDateRow{tc.row}, total: 1}}).WithFinalOrderStart(tc.start)
+			result, err := svc.BrowseForecast(context.Background(), BrowseForecastParams{ForecastDate: "2027-01-15", Page: 1, PageSize: 10})
+			if err != nil {
+				t.Fatalf("BrowseForecast: %v", err)
+			}
+			got := result.Data[0]
+			if got.FinalStatus != tc.wantStatus {
+				t.Errorf("FinalStatus = %q, want %q", got.FinalStatus, tc.wantStatus)
+			}
+			if (got.FinalAmount == nil) != (tc.wantAmount == nil) || (got.FinalAmount != nil && *got.FinalAmount != *tc.wantAmount) {
+				t.Errorf("FinalAmount = %v, want %v", got.FinalAmount, tc.wantAmount)
+			}
+		})
+	}
+}
+
 // TestForecastSummary_TotalsAreSumOfGroups covers forecast-browser-summary
 // FR1: unrequested = atm - requested per group, totals = Σ groups, and the
 // "" vendor group feeds unassigned_atm_count.

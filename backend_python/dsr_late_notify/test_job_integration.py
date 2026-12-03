@@ -79,6 +79,8 @@ class DsrLateNotifyTest(unittest.IsolatedAsyncioTestCase):
         self.conn = await asyncpg.connect(DATABASE_URL)
         self.tx = self.conn.transaction()
         await self.tx.start()
+        # Isolate from baseline vaults mapped by migration 048_dsr_location_seed.sql (rolled back in asyncTearDown).
+        await self.conn.execute("UPDATE dsr_location_vault_maps SET is_active = false WHERE is_active")
         self.tag = uuid.uuid4().hex[:8].upper()
         self.ids = await seed(self.conn, self.tag)
         self.branch_key = {v: k for k, v in self.ids["branch"].items()}

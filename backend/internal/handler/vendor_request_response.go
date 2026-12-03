@@ -65,6 +65,9 @@ type forecastRowResponse struct {
 	// atm-visit-quota (FR5): sisa kunjungan, null = belum ada baris kuota.
 	VisitRemaining  *int32 `json:"visit_remaining"`
 	VisitQuotaTotal *int32 `json:"visit_quota_total"`
+	// final-replenish-order (Req 7.1): whole IDR, null = no final line for this ATM x denom.
+	FinalAmount *int64 `json:"final_amount"`
+	FinalStatus string `json:"final_status"`
 }
 
 type forecastResponse struct {
@@ -92,6 +95,8 @@ func toForecastResponse(result *service.BrowseForecastResult) forecastResponse {
 			IsRequested:     row.IsRequested,
 			VisitRemaining:  row.VisitRemaining,
 			VisitQuotaTotal: row.VisitQuotaTotal,
+			FinalAmount:     row.FinalAmount,
+			FinalStatus:     row.FinalStatus,
 		}
 	}
 	return forecastResponse{

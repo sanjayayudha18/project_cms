@@ -9,7 +9,6 @@
  * roleDomain/roleLevel) -- see backend/migrations/002_cms_tables.sql.
  */
 
-import { BackLink } from "@/components/ui/BackLink";
 import { FilterSelect } from "@/components/ui/FilterSelect";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -64,9 +63,11 @@ export function RbacUsersPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <BackLink to="/settings" label="Kembali ke Pengaturan" />
       <PageHeader
-        eyebrow="Pengaturan"
+        breadcrumbs={[
+          { label: "Pengaturan", to: "/settings", ariaLabel: "Kembali ke Pengaturan" },
+          { label: "Hierarki Pengguna" },
+        ]}
         title="Hierarki Pengguna"
         description="Supervisor menyetujui pengajuan; pengguna biasa membuat pengajuan. Atur level persetujuan supervisor, dan atasan pengguna biasa."
       />

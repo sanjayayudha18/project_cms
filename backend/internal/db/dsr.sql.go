@@ -17,17 +17,25 @@ FROM dsr_uploads
 WHERE vendor = $1::text
   AND ($2::text = '' OR report_date >= $2::date)
   AND ($3::text = '' OR report_date <= $3::date)
+  AND (vendor_vault_id IN (SELECT s.vendor_vault_id FROM public.user_vault_scope($4::bigint) s)
+       OR (vendor_vault_id IS NULL AND public.user_vault_scope_is_vendor_wide($4::bigint)))
 `
 
 type CountDsrUploadsByVendorParams struct {
 	Vendor   string `json:"vendor"`
 	DateFrom string `json:"date_from"`
 	DateTo   string `json:"date_to"`
+	UserID   int64  `json:"user_id"`
 }
 
 // Mirrors ListDsrUploadsByVendor's filters for pagination total.
 func (q *Queries) CountDsrUploadsByVendor(ctx context.Context, arg CountDsrUploadsByVendorParams) (int64, error) {
-	row := q.db.QueryRow(ctx, countDsrUploadsByVendor, arg.Vendor, arg.DateFrom, arg.DateTo)
+	row := q.db.QueryRow(ctx, countDsrUploadsByVendor,
+		arg.Vendor,
+		arg.DateFrom,
+		arg.DateTo,
+		arg.UserID,
+	)
 	var count int64
 	err := row.Scan(&count)
 	return count, err
@@ -107,11 +115,14 @@ SELECT id, filename, checksum, vendor, report_date, daily_status_date, rencana_i
 FROM dsr_uploads
 WHERE id = $1::bigint
   AND vendor = $2::text
+  AND (vendor_vault_id IN (SELECT s.vendor_vault_id FROM public.user_vault_scope($3::bigint) s)
+       OR (vendor_vault_id IS NULL AND public.user_vault_scope_is_vendor_wide($3::bigint)))
 `
 
 type GetDsrUploadByIDForVendorParams struct {
 	ID     int64  `json:"id"`
 	Vendor string `json:"vendor"`
+	UserID int64  `json:"user_id"`
 }
 
 type GetDsrUploadByIDForVendorRow struct {
@@ -140,8 +151,11 @@ type GetDsrUploadByIDForVendorRow struct {
 
 // Vendor scoping enforced here too (not just middleware/service layer) -- a vendor
 // JWT can never fetch another vendor's upload id even via a crafted request.
+// Vault scope (vendor-user-registration R8.1-8.3): only uploads whose vault is in
+// user_vault_scope(user_id), or legacy uploads (vendor_vault_id NULL) for a
+// vendor-wide user. Out of scope = no row = 404, same as another vendor's id.
 func (q *Queries) GetDsrUploadByIDForVendor(ctx context.Context, arg GetDsrUploadByIDForVendorParams) (GetDsrUploadByIDForVendorRow, error) {
-	row := q.db.QueryRow(ctx, getDsrUploadByIDForVendor, arg.ID, arg.Vendor)
+	row := q.db.QueryRow(ctx, getDsrUploadByIDForVendor, arg.ID, arg.Vendor, arg.UserID)
 	var i GetDsrUploadByIDForVendorRow
 	err := row.Scan(
 		&i.ID,
@@ -403,14 +417,17 @@ FROM dsr_uploads
 WHERE vendor = $1::text
   AND ($2::text = '' OR report_date >= $2::date)
   AND ($3::text = '' OR report_date <= $3::date)
+  AND (vendor_vault_id IN (SELECT s.vendor_vault_id FROM public.user_vault_scope($4::bigint) s)
+       OR (vendor_vault_id IS NULL AND public.user_vault_scope_is_vendor_wide($4::bigint)))
 ORDER BY report_date DESC
-LIMIT $5::int OFFSET ($4::int - 1) * $5::int
+LIMIT $6::int OFFSET ($5::int - 1) * $6::int
 `
 
 type ListDsrUploadsByVendorParams struct {
 	Vendor   string `json:"vendor"`
 	DateFrom string `json:"date_from"`
 	DateTo   string `json:"date_to"`
+	UserID   int64  `json:"user_id"`
 	Page     int32  `json:"page"`
 	PageSize int32  `json:"page_size"`
 }
@@ -424,11 +441,13 @@ type ListDsrUploadsByVendorRow struct {
 
 // One row per uploaded workbook for this vendor, newest first. Both sheets'
 // statuses come back on the same row -- no per-date follow-up query needed.
+// Same vault-scope filter as GetDsrUploadByIDForVendor (R8.1, R8.3).
 func (q *Queries) ListDsrUploadsByVendor(ctx context.Context, arg ListDsrUploadsByVendorParams) ([]ListDsrUploadsByVendorRow, error) {
 	rows, err := q.db.Query(ctx, listDsrUploadsByVendor,
 		arg.Vendor,
 		arg.DateFrom,
 		arg.DateTo,
+		arg.UserID,
 		arg.Page,
 		arg.PageSize,
 	)

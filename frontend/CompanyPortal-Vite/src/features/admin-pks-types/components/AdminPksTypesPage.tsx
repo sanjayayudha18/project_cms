@@ -1,4 +1,3 @@
-import { BackLink } from "@/components/ui/BackLink";
 import { Button } from "@/components/ui/Button";
 import { ConfirmActionDialog } from "@/components/ui/ConfirmActionDialog";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -123,12 +122,11 @@ export function AdminPksTypesPage() {
 
   return (
     <div className="flex flex-col gap-6 p-6">
-      <div className="self-start">
-        <BackLink to="/settings" label="Kembali ke Pengaturan" />
-      </div>
-
       <PageHeader
-        eyebrow="Pengaturan"
+        breadcrumbs={[
+          { label: "Pengaturan", to: "/settings", ariaLabel: "Kembali ke Pengaturan" },
+          { label: "Type PKS" },
+        ]}
         title="Type PKS"
         description="Kelola master type perjanjian kerja sama (PKS) vendor."
         actions={<Button onClick={handleOpenCreate}>Tambah Type PKS</Button>}

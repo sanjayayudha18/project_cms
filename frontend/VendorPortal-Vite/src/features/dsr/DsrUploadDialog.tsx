@@ -1,7 +1,9 @@
 import { Button } from "@/components/ui/Button";
+import { DsrTemplateButton } from "@/features/dsr/DsrTemplateButton";
 import {
   type DsrConfirmResponse,
   type DsrDryRunResponse,
+  type Issue,
   confirmDsrUpload,
   uploadDsrFile,
 } from "@/features/dsr/dsrUploadApi";
@@ -69,6 +71,7 @@ export function DsrUploadDialog({ onClose, onConfirmed }: DsrUploadDialogProps) 
   };
 
   const busy = stage === "uploading" || stage === "confirming";
+  const isRejected = (preview?.validation?.errors.length ?? 0) > 0;
 
   // Escape closes the dialog like the overlay click, but not mid-upload/confirm.
   useEffect(() => {
@@ -119,6 +122,7 @@ export function DsrUploadDialog({ onClose, onConfirmed }: DsrUploadDialogProps) 
                 disimpan.
               </p>
               <Button onClick={() => inputRef.current?.click()}>Pilih File</Button>
+              <DsrTemplateButton />
               <input
                 ref={inputRef}
                 type="file"
@@ -147,6 +151,7 @@ export function DsrUploadDialog({ onClose, onConfirmed }: DsrUploadDialogProps) 
               <Button variant="secondary" onClick={handleRetry}>
                 Coba Lagi
               </Button>
+              <DsrTemplateButton />
             </div>
           )}
 
@@ -173,7 +178,9 @@ export function DsrUploadDialog({ onClose, onConfirmed }: DsrUploadDialogProps) 
             <Button variant="secondary" onClick={handleRetry}>
               Batal / Ganti File
             </Button>
-            <Button onClick={() => void handleConfirm()}>Konfirmasi & Simpan</Button>
+            {!isRejected && (
+              <Button onClick={() => void handleConfirm()}>Konfirmasi & Simpan</Button>
+            )}
           </div>
         )}
       </div>
@@ -181,11 +188,70 @@ export function DsrUploadDialog({ onClose, onConfirmed }: DsrUploadDialogProps) 
   );
 }
 
+function issueLocation({ sheet, row, column }: Issue): string {
+  return [sheet && `Sheet ${sheet}`, row && `baris ${row}`, column && `kolom ${column}`]
+    .filter(Boolean)
+    .join(", ");
+}
+
+function IssueList({
+  role,
+  title,
+  issues,
+}: {
+  readonly role: "alert" | "status";
+  readonly title: string;
+  readonly issues: readonly Issue[];
+}) {
+  return (
+    <div role={role} className="w-full text-sm">
+      <p className="flex items-center gap-2 font-semibold">
+        <AlertTriangle className="size-4 shrink-0" aria-hidden="true" />
+        {title}
+      </p>
+      <ul className="mt-2 list-disc space-y-1 pl-6">
+        {issues.map((issue) => {
+          const location = issueLocation(issue);
+          return (
+            <li key={`${issue.code}|${location}|${issue.message}`}>
+              {location && <span className="font-medium">{location}: </span>}
+              {issue.message}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 function DsrPreviewReview({ preview }: { readonly preview: DsrDryRunResponse }) {
-  const { daily, rencana_isi: rencanaIsi } = preview;
+  const { daily, rencana_isi: rencanaIsi, validation } = preview;
+  const errors = validation?.errors ?? [];
+  const warnings = validation?.warnings ?? [];
 
   return (
     <div className="flex flex-col gap-6">
+      {errors.length > 0 && (
+        <div className="flex flex-col items-center gap-3 rounded-md bg-danger-bg p-3 text-danger-fg">
+          <IssueList
+            role="alert"
+            title="File ditolak. Perbaiki kesalahan berikut, lalu unggah ulang."
+            issues={errors}
+          />
+          <DsrTemplateButton />
+        </div>
+      )}
+
+      {warnings.length > 0 && (
+        <div className="rounded-md bg-warning-bg p-3 text-warning-fg">
+          <IssueList
+            role="status"
+            title={errors.length > 0 ? "Peringatan" : "Peringatan (data tetap bisa disimpan)"}
+            issues={warnings}
+          />
+        </div>
+      )}
+
       <div className="rounded-md bg-neutral-50 p-3 text-sm text-neutral-600">
         <p>
           <span className="font-medium">Vendor:</span> {preview.vendor_name}
@@ -205,7 +271,7 @@ function DsrPreviewReview({ preview }: { readonly preview: DsrDryRunResponse }) 
           <p className="text-sm text-danger-fg">Gagal membaca sheet Daily: {daily.error}</p>
         ) : (
           <>
-            {(daily.error_count ?? 0) > 0 && (
+            {!validation && (daily.error_count ?? 0) > 0 && (
               <p className="mb-2 flex items-center gap-1 text-sm text-warning-fg">
                 <AlertTriangle className="size-4" aria-hidden="true" />
                 {daily.error_count} sel bermasalah (nilai tidak terbaca) — tetap bisa disimpan.
